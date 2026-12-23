@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Ernest Boakye — Graphic Designer, Networking &amp; IT Expert, Virtual Assistant</title>
+  <meta name="description" content="Portfolio of Ernest Boakye: Graphic Design, Cisco Networking &amp; IT Support, and ALX Virtual Assistance based in Accra, Ghana.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F5257'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23fff' font-family='sans-serif' font-weight='800' font-size='28'%3EEB%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    (function () {
+      var t = localStorage.getItem('eb-theme');
+      if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+  </div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" aria-label="Ernest Boakye Home">
+        <span class="brand-mark">EB</span>
+        <span>Ernest Boakye</span>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="#home" class="nav-link active">Home</a></li>
+          <li><a href="#services" class="nav-link">Services</a></li>
+          <li><a href="#designs" class="nav-link">Designs</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#testimonials" class="nav-link">Testimonials</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle color theme" title="Toggle Light/Dark Mode">
+          <svg id="iconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg id="iconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <a href="#contact" class="nav-cta">Hire Me</a>
+        <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Open menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <button class="icon-btn drawer-close" id="drawerClose" aria-label="Close menu">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <a href="#home">Home</a>
+    <a href="#services">Services</a>
+    <a href="#designs">Designs</a>
+    <a href="#about">About</a>
+    <a href="#testimonials">Testimonials</a>
+    <a href="#contact">Contact</a>
+  </div>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div class="reveal" style="--delay: 40ms;">
+          <div class="eyebrow">
+            <span class="status-dot"></span>
+            <span id="heroLocation">Accra, Ghana &bull; Available Worldwide</span>
+          </div>
+          <h1 class="hero-title" id="heroTitle">
+            Crafting Visuals &amp; <span class="serif-italic">Reliable</span> Digital Systems.
+          </h1>
+          <div class="role-rotator">
+            <span id="heroNamePrefix">Ernest Boakye &mdash;</span>
+            <span class="role-dynamic" id="roleDynamic">Graphic Designer</span>
+          </div>
+          <p class="hero-desc" id="heroDesc"></p>
+          <div class="hero-actions">
+            <a href="#designs" class="btn btn-primary">
+              Explore My Designs
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </a>
+            <a id="heroCvLink" href="https://docs.google.com/document/d/1373iipCDg1QybuY1lAdkcWVq2ZpEyH8f6VcVw_jtUcI/edit?usp=sharing" target="_blank" rel="noopener" class="btn btn-secondary">
+              View CV
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+            </a>
+            <a href="https://wa.me/233501836303" target="_blank" rel="noopener" class="btn btn-whatsapp">
+              WhatsApp Me
+            </a>
+          </div>
+          <div class="social-row">
+            <a href="https://www.behance.net/ernestboakye5" target="_blank" rel="noopener" class="social-pill">Behance</a>
+            <a href="https://www.instagram.com/ernestotrends?igsh=MXFvYzUyYWF0eGJ2" target="_blank" rel="noopener" class="social-pill">Instagram</a>
+            <a href="https://www.tiktok.com/@ernesto1z2" target="_blank" rel="noopener" class="social-pill">TikTok</a>
+            <a href="https://x.com/erne34888" target="_blank" rel="noopener" class="social-pill">X / Twitter</a>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal" style="--delay: 160ms;">
+          <div class="portrait-frame" id="portraitFrame">
+            <div class="portrait-ring-wrap">
+              <div class="orbit-ring" aria-hidden="true"></div>
+              <img class="portrait-avatar" id="heroAvatar" src="assets/ernest-portrait.jpg" alt="Ernest Boakye Portrait">
+            </div>
+            <div class="portrait-caption">
+              <div>
+                <strong>Ernest Boakye</strong>
+                <span id="heroBadgeSub">Design &bull; Networking &bull; VA</span>
+              </div>
+              <span class="badge-float" id="heroStatBadge">50+ Projects</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="marquee-wrap" aria-hidden="true">
+        <div class="marquee-track">
+          <span class="marquee-item"><span class="marquee-dot"></span>Brand Identity &amp; Logos</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Cisco Networking Support</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Router &amp; Wi-Fi Setup</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Social Media Flyers</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Hardware &amp; System Support</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>ALX Virtual Assistance</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Brand Identity &amp; Logos</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Cisco Networking Support</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Router &amp; Wi-Fi Setup</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Social Media Flyers</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Hardware &amp; System Support</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>ALX Virtual Assistance</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="section section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-kicker">What I Do</span>
+            <h2 class="section-title">Services Built for Impact</h2>
+          </div>
+          <p class="section-sub">
+            Visual design, enterprise networking &amp; IT support, and executive virtual assistance—crafted to keep your brand sharp and your systems online.
+          </p>
+        </div>
+
+        <div class="services-grid" id="servicesGrid"></div>
+
+        <div class="process-strip reveal" style="--delay: 120ms;">
+          <div class="process-step">
+            <span>Step 01</span>
+            <h4>Discover &amp; Audit</h4>
+            <p>We align on your visual brand goals, network/IT bottlenecks, or daily operational workflow.</p>
+          </div>
+          <div class="process-step">
+            <span>Step 02</span>
+            <h4>Design &amp; Configure</h4>
+            <p>I craft high-converting visuals or deploy secure Cisco-backed networks and hardware setups.</p>
+          </div>
+          <div class="process-step">
+            <span>Step 03</span>
+            <h4>Publish &amp; Support</h4>
+            <p>Print-ready assets, documented IT infrastructure, and responsive ongoing support.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Designs Section -->
+    <section id="designs" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-kicker">Portfolio Showcase</span>
+            <h2 class="section-title">Selected Graphic Designs</h2>
+          </div>
+          <p class="section-sub">
+            Click any design to inspect it in full detail. Filter by industry to explore flyers, product packaging, and brand campaigns.
+          </p>
+        </div>
+
+        <div class="filter-bar reveal" id="filterBar" role="tablist" aria-label="Filter designs by category"></div>
+        <div class="works-grid" id="worksGrid"></div>
+      </div>
+    </section>
+
+    <!-- About & Credentials Section -->
+    <section id="about" class="section section-alt">
+      <div class="container about-grid">
+        <div class="about-copy reveal">
+          <span class="section-kicker">About Me</span>
+          <h2 class="section-title" style="margin-bottom: 18px;">Bridging Creativity &amp; Technical Precision</h2>
+          <p id="aboutBio1"></p>
+          <p id="aboutBio2"></p>
+
+          <div class="certs-grid">
+            <div class="cert-card">
+              <div class="cert-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <div>
+                <strong>CISCO Networking</strong>
+                <span>Network &amp; Switch Support</span>
+              </div>
+            </div>
+            <div class="cert-card">
+              <div class="cert-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/></svg>
+              </div>
+              <div>
+                <strong>CISCO Hardware</strong>
+                <span>Hardware Basics</span>
+              </div>
+            </div>
+            <div class="cert-card">
+              <div class="cert-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+              </div>
+              <div>
+                <strong>ALX Africa</strong>
+                <span>Virtual Assistant</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stats-panel reveal" style="--delay: 140ms;" id="statsPanel"></div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-kicker">Client Feedback</span>
+            <h2 class="section-title">Trusted by Growing Brands</h2>
+          </div>
+          <p class="section-sub">Real words from founders and business owners across graphic design, branding, and support engagements.</p>
+        </div>
+        <div class="testimonials-grid" id="testimonialsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-kicker">Get In Touch</span>
+            <h2 class="section-title">Let's Build Something Memorable</h2>
+          </div>
+          <p class="section-sub">Have a brand design, networking/IT support need, or virtual assistance role in mind? Reach out directly.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-cards reveal">
+            <a id="contactEmailLink" href="mailto:boakyeernestkweku@gmail.com" class="contact-item">
+              <div class="contact-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              </div>
+              <div>
+                <h4>Email</h4>
+                <p id="contactEmailText">boakyeernestkweku@gmail.com</p>
+              </div>
+            </a>
+
+            <a href="https://wa.me/233501836303" target="_blank" rel="noopener" class="contact-item">
+              <div class="contact-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div>
+                <h4>WhatsApp</h4>
+                <p id="contactPhoneText">+233 50 183 6303</p>
+              </div>
+            </a>
+
+            <div class="contact-item">
+              <div class="contact-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div>
+                <h4>Location</h4>
+                <p id="contactLocationText">Accra, Ghana (Available Remotely Worldwide)</p>
+              </div>
+            </div>
+          </div>
+
+          <form class="contact-form-card reveal" id="contactForm" style="--delay: 120ms;">
+            <div class="form-row">
+              <div class="field">
+                <label for="cName">Your Name</label>
+                <input type="text" id="cName" required placeholder="e.g. Kwame Mensah">
+              </div>
+              <div class="field">
+                <label for="cEmail">Email Address</label>
+                <input type="email" id="cEmail" required placeholder="you@company.com">
+              </div>
+            </div>
+            <div class="field">
+              <label for="cService">Service Needed</label>
+              <select id="cService" required>
+                <option value="">Select a service...</option>
+                <option value="Graphic Design">Graphic Design &amp; Branding</option>
+                <option value="Networking & IT Support">Networking &amp; IT Support</option>
+                <option value="Virtual Assistant Services">Virtual Assistant Services</option>
+                <option value="Multiple Services">Multiple Services</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="cMessage">Project Details</label>
+              <textarea id="cMessage" rows="4" required placeholder="Tell me about your project, network setup, or timeline..."></textarea>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Send via Email</button>
+              <button type="button" id="whatsappDirectBtn" class="btn btn-whatsapp">Send via WhatsApp</button>
+            </div>
+            <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Ernest Boakye. Crafted with care in Accra, Ghana.</p>
+      <div class="social-row">
+        <a href="https://www.behance.net/ernestboakye5" target="_blank" rel="noopener" class="social-pill">Behance</a>
+        <a href="https://www.instagram.com/ernestotrends?igsh=MXFvYzUyYWF0eGJ2" target="_blank" rel="noopener" class="social-pill">Instagram</a>
+        <a href="https://www.tiktok.com/@ernesto1z2" target="_blank" rel="noopener" class="social-pill">TikTok</a>
+        <button type="button" class="admin-trigger" id="openAdminBtn" title="Superadmin Control Panel">Superadmin</button>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+  </button>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+    <div class="lightbox-dialog">
+      <div class="lightbox-media"><img id="lbImg" src="" alt=""></div>
+      <div class="lightbox-info">
+        <div>
+          <div class="lightbox-top">
+            <span class="work-cat" id="lbCat">Category</span>
+            <button class="icon-btn" id="lbClose" aria-label="Close preview">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+          </div>
+          <h3 id="lbTitle" style="margin: 10px 0 8px; font-size: 1.4rem;">Design Title</h3>
+          <p id="lbDesc" style="margin: 0; color: var(--ink-muted); font-size: 0.94rem;"></p>
+        </div>
+        <div class="lightbox-top" style="padding-top: 14px; border-top: 1px solid var(--border);">
+          <span id="lbCount" style="font-size: 0.85rem; font-weight: 700; color: var(--ink-muted);">1 / 10</span>
+          <div class="lightbox-nav">
+            <button class="icon-btn" id="lbPrev" aria-label="Previous design">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <button class="icon-btn" id="lbNext" aria-label="Next design">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Superadmin Passcode Modal -->
+  <div class="admin-modal" id="adminLoginModal" aria-hidden="true">
+    <div class="admin-login-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 style="margin:0;">Superadmin Access</h3>
+        <button class="icon-btn" id="closeLoginModal" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <p style="margin:0 0 16px; font-size:0.88rem; color:var(--ink-muted);">
+        Enter your Superadmin passcode to add, edit, delete, and publish portfolio content. Visitors only see published details.
+      </p>
+      <form id="adminLoginForm">
+        <div class="field">
+          <label for="adminPassInput">Passcode <span style="font-weight:500; color:var(--ink-muted);">(default: <code>ernest2026</code>)</span></label>
+          <input type="password" id="adminPassInput" required placeholder="Enter passcode">
+        </div>
+        <div id="adminLoginErr" style="color:var(--danger); font-size:0.82rem; font-weight:600; margin-bottom:10px; display:none;">Incorrect passcode.</div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Unlock Superadmin Studio</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Superadmin Studio Drawer -->
+  <div class="admin-drawer" id="adminDrawer" aria-hidden="true">
+    <div class="admin-panel">
+      <div class="admin-head">
+        <div>
+          <strong style="font-size:1.05rem;">Superadmin Control Studio</strong>
+          <div style="font-size:0.78rem; color:var(--ink-muted);">Edit drafts, then click <strong>Publish Live</strong> for viewers.</div>
+        </div>
+        <button class="icon-btn" id="closeAdminDrawer" aria-label="Close Studio">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="admin-tabs" id="adminTabs">
+        <button class="admin-tab active" data-tab="profile">Profile &amp; Hero</button>
+        <button class="admin-tab" data-tab="services">Services</button>
+        <button class="admin-tab" data-tab="designs">Designs</button>
+        <button class="admin-tab" data-tab="testimonials">Testimonials</button>
+        <button class="admin-tab" data-tab="preview">Live Preview</button>
+        <button class="admin-tab" data-tab="backup">Publish &amp; Backup</button>
+      </div>
+
+      <div class="admin-body" id="adminBody"></div>
+
+      <div class="admin-foot">
+        <button type="button" class="btn btn-secondary btn-sm" id="viewPublicBtn">Exit to Public View</button>
+        <button type="button" class="btn btn-primary btn-sm" id="publishAllBtn">Publish Changes Live</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Bar when Superadmin is logged in -->
+  <div class="admin-floating-bar" id="adminFloatingBar">
+    <span>Superadmin Mode</span>
+    <button type="button" class="btn btn-primary btn-sm" id="reopenStudioBtn">Open Studio</button>
+    <button type="button" class="btn btn-secondary btn-sm" id="logoutAdminBtn">Exit View</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
