@@ -1279,6 +1279,139 @@ button { font-family: inherit; cursor: pointer; }
 .toast.show { opacity: 1; transform: translateY(0); }
 
 /* ==========================================================================
+   Executive Motion & Eye-Catching Micro-Animations
+   ========================================================================== */
+.btn-primary,
+.nav-cta {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::after,
+.nav-cta::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(110deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.65s var(--ease-out);
+  pointer-events: none;
+}
+
+.btn-primary:hover::after,
+.nav-cta:hover::after {
+  left: 140%;
+}
+
+.portrait-ring-wrap::after {
+  content: "";
+  position: absolute;
+  width: 78%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1.5px solid color-mix(in srgb, var(--teal) 35%, transparent);
+  animation: spin-reverse 18s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes spin-reverse {
+  from { transform: rotate(360deg) scale(1); }
+  50% { transform: rotate(180deg) scale(1.03); }
+  to { transform: rotate(0deg) scale(1); }
+}
+
+.service-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, 0.22) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.75s var(--ease-out);
+  pointer-events: none;
+}
+
+.service-card:hover .service-cover::after {
+  transform: translateX(120%);
+}
+
+.service-list li {
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: opacity 0.45s var(--ease-out), transform 0.45s var(--ease-out);
+}
+
+.service-card.in-view .service-list li {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.service-card.in-view .service-list li:nth-child(1) { transition-delay: 120ms; }
+.service-card.in-view .service-list li:nth-child(2) { transition-delay: 200ms; }
+.service-card.in-view .service-list li:nth-child(3) { transition-delay: 280ms; }
+.service-card.in-view .service-list li:nth-child(4) { transition-delay: 360ms; }
+
+.process-step {
+  position: relative;
+}
+
+.process-step::before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  top: 4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 0 var(--accent-soft);
+  transition: transform 0.3s var(--ease-spring);
+}
+
+.process-step:hover::before {
+  transform: scale(1.35);
+  animation: pulse-ring 1.6s infinite;
+}
+
+.work-card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--teal), var(--accent-bright));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.38s var(--ease-out);
+}
+
+.work-card:hover::after {
+  transform: scaleX(1);
+}
+
+.work-card.pop-in {
+  animation: card-pop 0.45s var(--ease-spring) both;
+}
+
+@keyframes card-pop {
+  from { opacity: 0; transform: translateY(14px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.cert-card:hover .cert-icon {
+  transform: scale(1.12) rotate(6deg);
+  transition: transform 0.3s var(--ease-spring);
+}
+
+.quote-card:hover .quote-mark {
+  transform: translateY(-4px) scale(1.08);
+  transition: transform 0.3s var(--ease-spring);
+}
+
+/* ==========================================================================
    Responsive: Portrait & Landscape Modes
    ========================================================================== */
 @media (max-width: 960px) {

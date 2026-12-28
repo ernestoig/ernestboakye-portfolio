@@ -232,12 +232,23 @@
       </article>
     `).join('');
 
-    // Spotlight pointer move
+    // Spotlight + subtle 3D tilt on service cards
+    const isFinePointer = window.matchMedia('(pointer: fine)').matches;
     srvGrid.querySelectorAll('.service-card').forEach((card) => {
       card.addEventListener('pointermove', (e) => {
         const rect = card.getBoundingClientRect();
-        card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-        card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        card.style.setProperty('--mx', `${x}px`);
+        card.style.setProperty('--my', `${y}px`);
+        if (isFinePointer) {
+          const rx = ((y / rect.height) - 0.5) * -5;
+          const ry = ((x / rect.width) - 0.5) * 5;
+          card.style.transform = `translateY(-8px) perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+        }
+      });
+      card.addEventListener('pointerleave', () => {
+        card.style.transform = '';
       });
     });
 
@@ -258,18 +269,26 @@
       btn.addEventListener('click', () => {
         activeFilter = btn.getAttribute('data-filter');
         filterBar.querySelectorAll('.filter-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        let visIdx = 0;
         document.querySelectorAll('.work-card').forEach((card) => {
           const match = activeFilter === 'all' || card.getAttribute('data-category') === activeFilter;
           card.classList.toggle('is-hidden', !match);
+          card.classList.remove('pop-in');
+          if (match) {
+            card.style.animationDelay = `${visIdx * 45}ms`;
+            void card.offsetWidth;
+            card.classList.add('pop-in');
+            visIdx++;
+          }
         });
       });
     });
 
     const worksGrid = document.getElementById('worksGrid');
-    worksGrid.innerHTML = data.designs.map((d) => {
+    worksGrid.innerHTML = data.designs.map((d, idx) => {
       const hidden = activeFilter !== 'all' && d.category !== activeFilter;
       return `
-        <article class="work-card reveal ${hidden ? 'is-hidden' : ''}" tabindex="0" data-id="${esc(d.id)}" data-category="${esc(d.category)}">
+        <article class="work-card reveal ${hidden ? 'is-hidden' : ''}" style="--delay: ${(idx % 4) * 65}ms;" tabindex="0" data-id="${esc(d.id)}" data-category="${esc(d.category)}">
           <div class="work-thumb ${d.landscape ? 'landscape-thumb' : ''}">
             <img src="${esc(d.image)}" alt="${esc(d.title)}" loading="lazy">
             <span class="work-hover-badge" aria-hidden="true">+</span>
