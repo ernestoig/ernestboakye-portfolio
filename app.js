@@ -241,10 +241,48 @@
       </article>
     `).join('');
 
-    // Spotlight + subtle 3D tilt on service cards
+    // Spotlight + subtle 3D tilt + tap-to-twist-pop / tap-again-to-go-down on all service cards
     const isFinePointer = window.matchMedia('(pointer: fine)').matches;
-    srvGrid.querySelectorAll('.service-card').forEach((card) => {
+    const allServiceCards = Array.from(srvGrid.querySelectorAll('.service-card'));
+
+    function settleServiceCard(card) {
+      if (!card.classList.contains('is-popped')) return;
+      card.classList.remove('is-popped');
+      card.classList.add('is-settling');
+      card.setAttribute('aria-pressed', 'false');
+      card.addEventListener('animationend', () => card.classList.remove('is-settling'), { once: true });
+    }
+
+    allServiceCards.forEach((card) => {
+      card.setAttribute('tabindex', '0');
+      card.setAttribute('role', 'button');
+      card.setAttribute('aria-pressed', 'false');
+
+      const togglePop = () => {
+        const wasPopped = card.classList.contains('is-popped');
+        allServiceCards.forEach((other) => {
+          if (other !== card) settleServiceCard(other);
+        });
+        if (wasPopped) {
+          settleServiceCard(card);
+        } else {
+          card.classList.remove('is-settling');
+          card.style.transform = '';
+          card.classList.add('is-popped');
+          card.setAttribute('aria-pressed', 'true');
+        }
+      };
+
+      card.addEventListener('click', togglePop);
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          togglePop();
+        }
+      });
+
       card.addEventListener('pointermove', (e) => {
+        if (card.classList.contains('is-popped')) return;
         const rect = card.getBoundingClientRect();
         const x = e.clientX - rect.left;
         const y = e.clientY - rect.top;
@@ -257,7 +295,7 @@
         }
       });
       card.addEventListener('pointerleave', () => {
-        card.style.transform = '';
+        if (!card.classList.contains('is-popped')) card.style.transform = '';
       });
     });
 
@@ -397,6 +435,7 @@
   document.getElementById('lbClose').addEventListener('click', closeLightbox);
   document.getElementById('lbPrev').addEventListener('click', () => renderLightbox(lbIndex - 1));
   document.getElementById('lbNext').addEventListener('click', () => renderLightbox(lbIndex + 1));
+  lbImg.addEventListener('click', closeLightbox);
   lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
 
   // ==========================================================================

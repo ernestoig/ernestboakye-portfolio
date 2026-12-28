@@ -1411,6 +1411,72 @@ button { font-family: inherit; cursor: pointer; }
   transition: transform 0.3s var(--ease-spring);
 }
 
+/* Stylish 3D Twist Pop-Up & Tap-Down for All Services ("What I Do") */
+.service-card {
+  cursor: pointer;
+  transform-style: preserve-3d;
+}
+
+.service-card.is-popped {
+  z-index: 15;
+  border-color: var(--accent);
+  box-shadow: 0 28px 64px rgba(15, 82, 87, 0.24), 0 0 0 2px var(--accent-soft);
+  animation: service-twist-pop 0.68s var(--ease-spring) forwards;
+}
+
+.service-card.is-settling {
+  animation: service-twist-down 0.52s var(--ease-out) forwards;
+}
+
+@keyframes service-twist-pop {
+  0% {
+    transform: perspective(1000px) rotateY(0deg) rotateX(0deg) scale(1) translateY(0);
+  }
+  45% {
+    transform: perspective(1000px) rotateY(180deg) rotateX(6deg) scale(1.06) translateY(-14px);
+  }
+  100% {
+    transform: perspective(1000px) rotateY(360deg) rotateX(0deg) scale(1.03) translateY(-10px);
+  }
+}
+
+@keyframes service-twist-down {
+  0% {
+    transform: perspective(1000px) rotateY(360deg) scale(1.03) translateY(-10px);
+  }
+  50% {
+    transform: perspective(1000px) rotateY(180deg) scale(0.98) translateY(-2px);
+  }
+  100% {
+    transform: perspective(1000px) rotateY(0deg) scale(1) translateY(0);
+  }
+}
+
+/* Lightbox 3D Twist Pop-Up & Tap-Image-to-Close */
+.lightbox-media img {
+  cursor: zoom-out;
+  transition: transform 0.35s var(--ease-spring);
+}
+
+.lightbox-media img:hover {
+  transform: scale(1.015);
+}
+
+.lightbox.open .lightbox-dialog {
+  animation: lightbox-twist-in 0.5s var(--ease-spring) forwards;
+}
+
+@keyframes lightbox-twist-in {
+  0% {
+    opacity: 0;
+    transform: perspective(1200px) rotateY(-14deg) scale(0.88) translateY(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1200px) rotateY(0deg) scale(1) translateY(0);
+  }
+}
+
 /* ==========================================================================
    Responsive: Portrait & Landscape Modes
    ========================================================================== */
