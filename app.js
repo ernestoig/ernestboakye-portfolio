@@ -15,6 +15,7 @@
       location: 'Accra, Ghana • Available Worldwide',
       heroDesc: 'A multidisciplinary creative and IT specialist blending bold brand design, Cisco-certified networking & hardware support, and ALX-certified virtual assistance to help ambitious businesses stand out and stay connected.',
       cvUrl: 'https://docs.google.com/document/d/1373iipCDg1QybuY1lAdkcWVq2ZpEyH8f6VcVw_jtUcI/edit?usp=sharing',
+      logo: 'assets/ernest-portrait.jpg',
       avatar: 'assets/ernest-portrait.jpg',
       badgeSub: 'Design • Networking • VA',
       statBadge: '50+ Projects',
@@ -192,6 +193,8 @@
     document.getElementById('heroLocation').textContent = p.location;
     document.getElementById('heroDesc').textContent = p.heroDesc;
     document.getElementById('heroCvLink').href = p.cvUrl;
+    const brandLogoEl = document.getElementById('brandLogoImg');
+    if (brandLogoEl) brandLogoEl.src = p.logo || p.avatar || 'assets/ernest-portrait.jpg';
     document.getElementById('heroAvatar').src = p.avatar;
     document.getElementById('heroBadgeSub').textContent = p.badgeSub;
     document.getElementById('heroStatBadge').textContent = p.statBadge;
@@ -423,7 +426,18 @@
         <div class="field"><label>Hero Bio</label><textarea id="admHeroDesc" rows="3">${esc(pr.heroDesc)}</textarea></div>
         <div class="field"><label>Portrait Badge Subtitle</label><input id="admBadgeSub" value="${esc(pr.badgeSub)}"></div>
         <div class="field"><label>Hero Stat Pill</label><input id="admStatBadge" value="${esc(pr.statBadge)}"></div>
-        <div class="field"><label>Update Profile Photo (Upload)</label><input type="file" id="admAvatarFile" accept="image/*"></div>
+        <div class="form-row">
+          <div class="field">
+            <label>Small Navbar Logo (Upload)</label>
+            <input type="file" id="admLogoFile" accept="image/*">
+            <img id="admLogoPreview" class="upload-preview-thumb visible" src="${esc(pr.logo || pr.avatar)}" alt="Navbar Logo Preview" style="max-height:72px; width:72px; object-fit:cover;">
+          </div>
+          <div class="field">
+            <label>Hero Profile Photo (Upload)</label>
+            <input type="file" id="admAvatarFile" accept="image/*">
+            <img id="admAvatarPreview" class="upload-preview-thumb visible" src="${esc(pr.avatar)}" alt="Profile Photo Preview" style="max-height:72px; width:72px; object-fit:cover; border-radius:50%;">
+          </div>
+        </div>
         <div class="field"><label>About Paragraph 1</label><textarea id="admAbout1" rows="3">${esc(pr.about1)}</textarea></div>
         <div class="field"><label>About Paragraph 2</label><textarea id="admAbout2" rows="3">${esc(pr.about2)}</textarea></div>
         <div class="form-row">
@@ -432,10 +446,21 @@
         </div>
         <button type="button" class="btn btn-secondary btn-sm" id="saveProfileDraft">Save Profile to Draft</button>
       `;
+      document.getElementById('admLogoFile').addEventListener('change', (e) => {
+        if (e.target.files[0]) {
+          fileToDataUrl(e.target.files[0], (url) => {
+            draftData.profile.logo = url;
+            document.getElementById('admLogoPreview').src = url;
+            saveDraft();
+            showToast('New navbar logo staged in draft.');
+          });
+        }
+      });
       document.getElementById('admAvatarFile').addEventListener('change', (e) => {
         if (e.target.files[0]) {
           fileToDataUrl(e.target.files[0], (url) => {
             draftData.profile.avatar = url;
+            document.getElementById('admAvatarPreview').src = url;
             saveDraft();
             showToast('New profile photo staged in draft.');
           });
