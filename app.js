@@ -233,7 +233,8 @@
     const footerLogoEl = document.getElementById('footerLogoImg');
     if (footerLogoEl) footerLogoEl.src = p.logo || p.avatar || 'assets/ernest-portrait.jpg';
     document.getElementById('heroAvatar').src = p.avatar;
-    document.getElementById('heroBadgeSub').textContent = p.badgeSub;
+    const badgeSubEl = document.getElementById('heroBadgeSub');
+    if (badgeSubEl) badgeSubEl.textContent = p.badgeSub;
     document.getElementById('heroStatBadge').textContent = p.statBadge;
     document.getElementById('aboutBio1').textContent = p.about1;
     document.getElementById('aboutBio2').textContent = p.about2;
@@ -252,105 +253,105 @@
     }
     window.__serviceSlideTimers = [];
 
-    // Render Services with Multi-Image Auto-Flipping Carousel
+    // Render Services as Interactive Expandable Accordion (Jenny Scott Style + Auto-Flipping Images)
     const srvGrid = document.getElementById('servicesGrid');
+    const activeSrvIdx = typeof window.__activeSrvIdx === 'number' && data.services[window.__activeSrvIdx] ? window.__activeSrvIdx : 0;
+
     srvGrid.innerHTML = data.services.map((s, idx) => {
       const imgs = getServiceImages(s);
+      const isExpanded = idx === activeSrvIdx;
+      const numLabel = String(idx + 1).padStart(2, '0') + '.';
       return `
-      <article class="service-card reveal" style="--delay: ${idx * 90}ms; --target-width: ${Number(s.meterValue) || 95}%;">
-        <div class="service-cover" data-slide-count="${imgs.length}">
-          ${imgs.map((src, i) => `<img class="service-slide ${i === 0 ? 'active' : ''}" src="${esc(src)}" alt="${esc(s.title)} ${i + 1}" loading="lazy">`).join('')}
-          <div class="service-cover-scrim"></div>
-          <span class="service-tag-float">${esc(s.tag)}</span>
-          ${imgs.length > 1 ? `<span class="service-count-pill">1 / ${imgs.length}</span>` : ''}
-          ${imgs.length > 1 ? `<div class="service-dots">${imgs.map((_, i) => `<span class="service-dot ${i === 0 ? 'active' : ''}"></span>`).join('')}</div>` : ''}
+      <article class="service-row-card reveal ${isExpanded ? 'is-expanded' : ''}" data-srv-idx="${idx}" style="--delay: ${idx * 70}ms;">
+        <div class="service-row-head" role="button" tabindex="0" aria-expanded="${isExpanded}">
+          <div class="service-row-left">
+            <span class="service-row-num">${numLabel}</span>
+            <h3 class="service-row-title">${esc(s.title)}</h3>
+          </div>
+          <button type="button" class="service-row-arrow" data-open-modal="${idx}" aria-label="Open ${esc(s.title)} details" title="Open Full Showcase">&#8599;</button>
         </div>
-        <div class="service-body">
-          <div class="service-top">
-            <div class="service-icon-box">${getServiceSvg(s.icon)}</div>
-            <span class="service-num">${esc(s.num)}</span>
+        <div class="service-row-body">
+          <div class="service-row-inner">
+            <div class="service-row-info">
+              <div class="service-pill-tags">
+                ${(s.features || []).map((f) => `<span class="srv-pill-tag">${esc(f)}</span>`).join('')}
+              </div>
+              <p class="service-row-desc">${esc(s.desc)}</p>
+              <div class="service-row-actions">
+                <button type="button" class="btn btn-primary btn-sm" data-open-modal="${idx}">View Showcase &amp; Images &rarr;</button>
+                <span class="srv-meter-badge">${esc(s.meterLabel || 'Quality')}: ${Number(s.meterValue) || 95}%</span>
+              </div>
+            </div>
+            <div class="service-cover service-row-media" data-open-modal="${idx}" title="Click to open pop-up">
+              ${imgs.map((src, i) => `<img class="service-slide ${i === 0 ? 'active' : ''}" src="${esc(src)}" alt="${esc(s.title)} ${i + 1}" loading="lazy">`).join('')}
+              <span class="service-tag-float">${esc(s.tag)}</span>
+              ${imgs.length > 1 ? `<span class="service-count-pill">1 / ${imgs.length}</span>` : ''}
+              ${imgs.length > 1 ? `<div class="service-dots">${imgs.map((_, i) => `<span class="service-dot ${i === 0 ? 'active' : ''}"></span>`).join('')}</div>` : ''}
+            </div>
           </div>
-          <h3>${esc(s.title)}</h3>
-          <p>${esc(s.desc)}</p>
-          <ul class="service-list">
-            ${(s.features || []).map((f) => `<li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>${esc(f)}</li>`).join('')}
-          </ul>
-          <div class="capability-meter">
-            <div class="meter-head"><span>${esc(s.meterLabel || 'Quality')}</span><span>${Number(s.meterValue) || 95}%</span></div>
-            <div class="meter-track"><div class="meter-fill"></div></div>
-          </div>
-          <span class="service-view-more">View more &rarr;</span>
         </div>
       </article>
     `;
     }).join('');
 
-    // Start continuous auto-flipping for services with 2+ images
-    srvGrid.querySelectorAll('.service-card').forEach((card, cardIdx) => {
+    const allRowCards = Array.from(srvGrid.querySelectorAll('.service-row-card'));
+
+    // Auto-flipping carousel for every service row with 2+ images
+    allRowCards.forEach((card, cardIdx) => {
       const slides = card.querySelectorAll('.service-slide');
-      if (slides.length <= 1) return;
-      const dots = card.querySelectorAll('.service-dot');
-      const pill = card.querySelector('.service-count-pill');
-      let cur = 0;
-      let paused = false;
-      card.addEventListener('pointerenter', () => { paused = true; });
-      card.addEventListener('pointerleave', () => { paused = false; });
+      if (slides.length > 1) {
+        const dots = card.querySelectorAll('.service-dot');
+        const pill = card.querySelector('.service-count-pill');
+        let cur = 0;
+        let paused = false;
+        card.addEventListener('pointerenter', () => { paused = true; });
+        card.addEventListener('pointerleave', () => { paused = false; });
 
-      const timer = setInterval(() => {
-        if (paused) return;
-        slides[cur].classList.remove('active');
-        if (dots[cur]) dots[cur].classList.remove('active');
-        cur = (cur + 1) % slides.length;
-        slides[cur].classList.add('active');
-        if (dots[cur]) dots[cur].classList.add('active');
-        if (pill) pill.textContent = `${cur + 1} / ${slides.length}`;
-      }, 2800 + (cardIdx * 450));
-      window.__serviceSlideTimers.push(timer);
-    });
+        const timer = setInterval(() => {
+          if (paused) return;
+          slides[cur].classList.remove('active');
+          if (dots[cur]) dots[cur].classList.remove('active');
+          cur = (cur + 1) % slides.length;
+          slides[cur].classList.add('active');
+          if (dots[cur]) dots[cur].classList.add('active');
+          if (pill) pill.textContent = `${cur + 1} / ${slides.length}`;
+        }, 2600 + (cardIdx * 400));
+        window.__serviceSlideTimers.push(timer);
+      }
 
-    // Material Ripple + Spotlight + 3D Tilt + Service Showcase Pop-Up Modal
-    const isFinePointer = window.matchMedia('(pointer: fine)').matches;
-    const allServiceCards = Array.from(srvGrid.querySelectorAll('.service-card'));
+      // Expand / collapse accordion row on header click
+      const head = card.querySelector('.service-row-head');
+      const toggleRow = () => {
+        const wasOpen = card.classList.contains('is-expanded');
+        allRowCards.forEach((other) => {
+          other.classList.remove('is-expanded');
+          other.querySelector('.service-row-head').setAttribute('aria-expanded', 'false');
+        });
+        if (!wasOpen) {
+          card.classList.add('is-expanded');
+          head.setAttribute('aria-expanded', 'true');
+          window.__activeSrvIdx = cardIdx;
+        }
+      };
 
-    allServiceCards.forEach((card, idx) => {
-      card.setAttribute('tabindex', '0');
-      card.setAttribute('role', 'button');
-
-      card.addEventListener('click', (e) => {
-        const rect = card.getBoundingClientRect();
-        const ripple = document.createElement('span');
-        const size = Math.max(rect.width, rect.height);
-        ripple.className = 'ripple-wave';
-        ripple.style.width = ripple.style.height = `${size}px`;
-        ripple.style.left = `${(e.clientX || rect.left + rect.width / 2) - rect.left - size / 2}px`;
-        ripple.style.top = `${(e.clientY || rect.top + rect.height / 2) - rect.top - size / 2}px`;
-        card.appendChild(ripple);
-        setTimeout(() => ripple.remove(), 620);
-
-        openServiceModal(data.services[idx]);
+      head.addEventListener('click', (e) => {
+        if (e.target.closest('[data-open-modal]')) return;
+        toggleRow();
       });
-
-      card.addEventListener('keydown', (e) => {
+      head.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
-          openServiceModal(data.services[idx]);
+          toggleRow();
         }
       });
+    });
 
-      card.addEventListener('pointermove', (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        card.style.setProperty('--mx', `${x}px`);
-        card.style.setProperty('--my', `${y}px`);
-        if (isFinePointer) {
-          const rx = ((y / rect.height) - 0.5) * -5;
-          const ry = ((x / rect.width) - 0.5) * 5;
-          card.style.transform = `translateY(-8px) perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg)`;
-        }
-      });
-      card.addEventListener('pointerleave', () => {
-        card.style.transform = '';
+    // Open Material 3 Service Showcase Pop-Up Modal on arrow/button/image click
+    srvGrid.querySelectorAll('[data-open-modal]').forEach((el) => {
+      el.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const idx = Number(el.getAttribute('data-open-modal'));
+        openServiceModal(data.services[idx]);
       });
     });
 
@@ -1232,7 +1233,7 @@
   drawer.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setDrawer(false)));
 
   const roleEl = document.getElementById('roleDynamic');
-  const roles = ['Graphic Designer', 'Networking & IT Expert', 'Virtual Assistant', 'Content Creator'];
+  const roles = ['Graphic Designer', 'Content Creator', 'Technical IT Specialist', 'Virtual Assistant'];
   let rIdx = 0;
   setInterval(() => {
     roleEl.classList.add('switching');
