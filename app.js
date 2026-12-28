@@ -7,8 +7,15 @@
 (function () {
   const PUBLISHED_KEY = 'eb-published-data-v2';
   const DRAFT_KEY = 'eb-draft-data-v2';
-  const PASS_KEY = 'eb-admin-passcode';
+  const PASS_HASH_KEY = 'eb-admin-pass-hash';
+  const DEFAULT_PASS_HASH = 'cc8530f4ab298a3fbf47ff5765f63ba52b7a611b29f9cc6ae131511ba0c4e56f';
   const ADMIN_SESSION_KEY = 'eb-admin-unlocked';
+
+  async function sha256Hex(text) {
+    const bytes = new TextEncoder().encode(text);
+    const digest = await crypto.subtle.digest('SHA-256', bytes);
+    return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, '0')).join('');
+  }
 
   const DEFAULT_DATA = {
     profile: {
@@ -449,14 +456,14 @@
         <div class="field"><label>Hero Stat Pill</label><input id="admStatBadge" value="${esc(pr.statBadge)}"></div>
         <div class="form-row">
           <div class="field">
-            <label>Small Navbar Logo (Upload)</label>
+            <label>Top-Left Brand Logo (Upload)</label>
             <input type="file" id="admLogoFile" accept="image/*">
-            <img id="admLogoPreview" class="upload-preview-thumb visible" src="${esc(pr.logo || pr.avatar)}" alt="Navbar Logo Preview" style="max-height:72px; width:72px; object-fit:cover;">
+            <img id="admLogoPreview" class="upload-preview-thumb visible" src="${esc(pr.logo || pr.avatar)}" alt="Top-Left Logo Preview" style="max-height:72px; width:72px; object-fit:cover;">
           </div>
           <div class="field">
-            <label>Hero Profile Photo (Upload)</label>
+            <label>Hero Center Photo — 50+ Card (Upload)</label>
             <input type="file" id="admAvatarFile" accept="image/*">
-            <img id="admAvatarPreview" class="upload-preview-thumb visible" src="${esc(pr.avatar)}" alt="Profile Photo Preview" style="max-height:72px; width:72px; object-fit:cover; border-radius:50%;">
+            <img id="admAvatarPreview" class="upload-preview-thumb visible" src="${esc(pr.avatar)}" alt="Hero Center Photo Preview" style="max-height:72px; width:72px; object-fit:cover; border-radius:50%;">
           </div>
         </div>
         <div class="field"><label>About Paragraph 1</label><textarea id="admAbout1" rows="3">${esc(pr.about1)}</textarea></div>
@@ -752,11 +759,13 @@
           Note: Changes are saved locally in your browser. Visitors in Public View Mode only see content after you click <strong>Publish Changes Live</strong>.
         </p>
       `;
-      document.getElementById('savePassBtn').addEventListener('click', () => {
+      document.getElementById('savePassBtn').addEventListener('click', async () => {
         const v = document.getElementById('newPasscode').value.trim();
         if (v.length >= 4) {
-          localStorage.setItem(PASS_KEY, v);
-          showToast('Superadmin passcode updated.');
+          const hashed = await sha256Hex(v);
+          localStorage.setItem(PASS_HASH_KEY, hashed);
+          document.getElementById('newPasscode').value = '';
+          showToast('Superadmin passcode updated securely.');
         } else showToast('Use at least 4 characters.');
       });
       document.getElementById('exportJsonBtn').addEventListener('click', () => {
@@ -778,7 +787,20 @@
     }
   }
 
-  document.getElementById('openAdminBtn').addEventListener('click', openAdminFlow);
+  let tapCount = 0;
+  let tapTimer = null;
+  const footerYear = document.getElementById('footerYear');
+  if (footerYear) {
+    footerYear.addEventListener('click', () => {
+      tapCount++;
+      clearTimeout(tapTimer);
+      tapTimer = setTimeout(() => { tapCount = 0; }, 1200);
+      if (tapCount >= 5) {
+        tapCount = 0;
+        openAdminFlow();
+      }
+    });
+  }
   document.getElementById('closeLoginModal').addEventListener('click', () => loginModal.classList.remove('open'));
   document.getElementById('closeAdminDrawer').addEventListener('click', closeAdminStudio);
   document.getElementById('reopenStudioBtn').addEventListener('click', openAdminFlow);
@@ -798,14 +820,16 @@
     showToast('Exited Superadmin Mode.');
   });
 
-  document.getElementById('adminLoginForm').addEventListener('submit', (e) => {
+  document.getElementById('adminLoginForm').addEventListener('submit', async (e) => {
     e.preventDefault();
-    const expected = localStorage.getItem(PASS_KEY) || 'ernest2026';
+    const expectedHash = localStorage.getItem(PASS_HASH_KEY) || DEFAULT_PASS_HASH;
     const val = document.getElementById('adminPassInput').value;
-    if (val === expected) {
+    const inputHash = await sha256Hex(val);
+    if (inputHash === expectedHash) {
       isAdminUnlocked = true;
       sessionStorage.setItem(ADMIN_SESSION_KEY, 'true');
       document.getElementById('adminLoginErr').style.display = 'none';
+      document.getElementById('adminPassInput').value = '';
       loginModal.classList.remove('open');
       openAdminFlow();
     } else {
