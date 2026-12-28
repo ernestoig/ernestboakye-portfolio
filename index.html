@@ -383,6 +383,32 @@
     </div>
   </div>
 
+  <!-- Service Showcase Pop-Up Modal (Material 3 Motion) -->
+  <div class="service-modal" id="serviceModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="smTitle">
+    <div class="service-modal-card">
+      <div class="service-modal-media">
+        <img id="smImg" src="" alt="">
+        <span class="service-tag-float" id="smTag">Service</span>
+        <button class="icon-btn service-modal-close" id="smClose" aria-label="Close service details">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="service-modal-body">
+        <div class="service-num" id="smNum">01 / CREATIVE</div>
+        <h3 id="smTitle">Service Title</h3>
+        <p id="smDesc"></p>
+        <ul class="service-list" id="smList"></ul>
+        <div class="service-modal-foot">
+          <div class="capability-meter" style="flex:1; margin:0; padding:0; border:none;">
+            <div class="meter-head"><span id="smMeterLabel">Quality</span><span id="smMeterVal">96%</span></div>
+            <div class="meter-track"><div class="meter-fill" id="smMeterFill"></div></div>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="smBookBtn">Request This Service</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Superadmin Passcode Modal -->
   <div class="admin-modal" id="adminLoginModal" aria-hidden="true">
     <div class="admin-login-box">

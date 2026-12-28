@@ -241,48 +241,36 @@
       </article>
     `).join('');
 
-    // Spotlight + subtle 3D tilt + tap-to-twist-pop / tap-again-to-go-down on all service cards
+    // Material Ripple + Spotlight + 3D Tilt + Service Showcase Pop-Up Modal
     const isFinePointer = window.matchMedia('(pointer: fine)').matches;
     const allServiceCards = Array.from(srvGrid.querySelectorAll('.service-card'));
 
-    function settleServiceCard(card) {
-      if (!card.classList.contains('is-popped')) return;
-      card.classList.remove('is-popped');
-      card.classList.add('is-settling');
-      card.setAttribute('aria-pressed', 'false');
-      card.addEventListener('animationend', () => card.classList.remove('is-settling'), { once: true });
-    }
-
-    allServiceCards.forEach((card) => {
+    allServiceCards.forEach((card, idx) => {
       card.setAttribute('tabindex', '0');
       card.setAttribute('role', 'button');
-      card.setAttribute('aria-pressed', 'false');
 
-      const togglePop = () => {
-        const wasPopped = card.classList.contains('is-popped');
-        allServiceCards.forEach((other) => {
-          if (other !== card) settleServiceCard(other);
-        });
-        if (wasPopped) {
-          settleServiceCard(card);
-        } else {
-          card.classList.remove('is-settling');
-          card.style.transform = '';
-          card.classList.add('is-popped');
-          card.setAttribute('aria-pressed', 'true');
-        }
-      };
+      card.addEventListener('click', (e) => {
+        const rect = card.getBoundingClientRect();
+        const ripple = document.createElement('span');
+        const size = Math.max(rect.width, rect.height);
+        ripple.className = 'ripple-wave';
+        ripple.style.width = ripple.style.height = `${size}px`;
+        ripple.style.left = `${(e.clientX || rect.left + rect.width / 2) - rect.left - size / 2}px`;
+        ripple.style.top = `${(e.clientY || rect.top + rect.height / 2) - rect.top - size / 2}px`;
+        card.appendChild(ripple);
+        setTimeout(() => ripple.remove(), 620);
 
-      card.addEventListener('click', togglePop);
+        openServiceModal(data.services[idx]);
+      });
+
       card.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
-          togglePop();
+          openServiceModal(data.services[idx]);
         }
       });
 
       card.addEventListener('pointermove', (e) => {
-        if (card.classList.contains('is-popped')) return;
         const rect = card.getBoundingClientRect();
         const x = e.clientX - rect.left;
         const y = e.clientY - rect.top;
@@ -295,7 +283,7 @@
         }
       });
       card.addEventListener('pointerleave', () => {
-        if (!card.classList.contains('is-popped')) card.style.transform = '';
+        card.style.transform = '';
       });
     });
 
@@ -437,6 +425,65 @@
   document.getElementById('lbNext').addEventListener('click', () => renderLightbox(lbIndex + 1));
   lbImg.addEventListener('click', closeLightbox);
   lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+
+  // ==========================================================================
+  // Service Showcase Pop-Up Modal (Google Material 3 Motion)
+  // ==========================================================================
+  const serviceModal = document.getElementById('serviceModal');
+  const smImg = document.getElementById('smImg');
+  const smTag = document.getElementById('smTag');
+  const smNum = document.getElementById('smNum');
+  const smTitle = document.getElementById('smTitle');
+  const smDesc = document.getElementById('smDesc');
+  const smList = document.getElementById('smList');
+  const smMeterLabel = document.getElementById('smMeterLabel');
+  const smMeterVal = document.getElementById('smMeterVal');
+  const smMeterFill = document.getElementById('smMeterFill');
+  let activeModalService = '';
+
+  function openServiceModal(srv) {
+    if (!srv || !serviceModal) return;
+    activeModalService = srv.title;
+    smImg.src = srv.image;
+    smImg.alt = srv.title;
+    smTag.textContent = srv.tag || 'Service';
+    smNum.textContent = srv.num || '';
+    smTitle.textContent = srv.title;
+    smDesc.textContent = srv.desc;
+    smList.innerHTML = (srv.features || []).map((f) =>
+      `<li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>${esc(f)}</li>`
+    ).join('');
+    smMeterLabel.textContent = srv.meterLabel || 'Quality';
+    const pct = Number(srv.meterValue) || 95;
+    smMeterVal.textContent = `${pct}%`;
+    smMeterFill.style.width = '0%';
+    serviceModal.classList.add('open');
+    serviceModal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    requestAnimationFrame(() => {
+      smMeterFill.style.width = `${pct}%`;
+    });
+  }
+
+  function closeServiceModal() {
+    if (!serviceModal) return;
+    serviceModal.classList.remove('open');
+    serviceModal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  document.getElementById('smClose').addEventListener('click', closeServiceModal);
+  smImg.addEventListener('click', closeServiceModal);
+  serviceModal.addEventListener('click', (e) => { if (e.target === serviceModal) closeServiceModal(); });
+  document.getElementById('smBookBtn').addEventListener('click', () => {
+    closeServiceModal();
+    const sel = document.getElementById('cService');
+    if (sel && activeModalService) {
+      const match = Array.from(sel.options).find((o) => activeModalService.toLowerCase().includes(o.value.toLowerCase()) && o.value);
+      if (match) sel.value = match.value;
+    }
+    document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+  });
 
   // ==========================================================================
   // Superadmin Studio (Add / Edit / Delete / Publish)
@@ -983,7 +1030,7 @@
   });
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') { closeLightbox(); setDrawer(false); loginModal.classList.remove('open'); }
+    if (e.key === 'Escape') { closeLightbox(); closeServiceModal(); setDrawer(false); loginModal.classList.remove('open'); }
     if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') { e.preventDefault(); openAdminFlow(); }
     if (lightbox.classList.contains('open')) {
       if (e.key === 'ArrowLeft') renderLightbox(lbIndex - 1);

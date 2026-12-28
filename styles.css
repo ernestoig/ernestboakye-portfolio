@@ -1411,48 +1411,132 @@ button { font-family: inherit; cursor: pointer; }
   transition: transform 0.3s var(--ease-spring);
 }
 
-/* Stylish 3D Twist Pop-Up & Tap-Down for All Services ("What I Do") */
+/* Google Material 3 Expressive Service Cards & Pop-Up Modal */
 .service-card {
   cursor: pointer;
-  transform-style: preserve-3d;
+  transition: transform 0.38s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.38s cubic-bezier(0.2, 0, 0, 1), border-color 0.3s ease;
 }
 
-.service-card.is-popped {
-  z-index: 15;
-  border-color: var(--accent);
-  box-shadow: 0 28px 64px rgba(15, 82, 87, 0.24), 0 0 0 2px var(--accent-soft);
-  animation: service-twist-pop 0.68s var(--ease-spring) forwards;
+.service-card:active {
+  transform: scale(0.985) !important;
 }
 
-.service-card.is-settling {
-  animation: service-twist-down 0.52s var(--ease-out) forwards;
+.ripple-wave {
+  position: absolute;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--teal) 24%, transparent);
+  transform: scale(0);
+  animation: material-ripple 0.6s cubic-bezier(0.2, 0, 0, 1) forwards;
+  pointer-events: none;
+  z-index: 3;
 }
 
-@keyframes service-twist-pop {
-  0% {
-    transform: perspective(1000px) rotateY(0deg) rotateX(0deg) scale(1) translateY(0);
-  }
-  45% {
-    transform: perspective(1000px) rotateY(180deg) rotateX(6deg) scale(1.06) translateY(-14px);
-  }
-  100% {
-    transform: perspective(1000px) rotateY(360deg) rotateX(0deg) scale(1.03) translateY(-10px);
-  }
-}
-
-@keyframes service-twist-down {
-  0% {
-    transform: perspective(1000px) rotateY(360deg) scale(1.03) translateY(-10px);
-  }
-  50% {
-    transform: perspective(1000px) rotateY(180deg) scale(0.98) translateY(-2px);
-  }
-  100% {
-    transform: perspective(1000px) rotateY(0deg) scale(1) translateY(0);
+@keyframes material-ripple {
+  to {
+    transform: scale(3.2);
+    opacity: 0;
   }
 }
 
-/* Lightbox 3D Twist Pop-Up & Tap-Image-to-Close */
+.service-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1550;
+  background: rgba(10, 12, 16, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(14px, 3vw, 28px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.service-modal.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.service-modal-card {
+  width: min(640px, 100%);
+  max-height: 90dvh;
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.35);
+  transform: scale(0.88) translateY(28px);
+  opacity: 0;
+  transition: transform 0.44s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.32s ease;
+}
+
+.service-modal.open .service-modal-card {
+  transform: scale(1) translateY(0);
+  opacity: 1;
+}
+
+.service-modal-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--surface-alt);
+  overflow: hidden;
+}
+
+.service-modal-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  cursor: zoom-out;
+  transition: transform 0.55s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.service-modal.open .service-modal-media img:hover {
+  transform: scale(1.03);
+}
+
+.service-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: rgba(20, 20, 19, 0.72);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(8px);
+}
+
+.service-modal-body {
+  padding: clamp(20px, 3vw, 30px);
+}
+
+.service-modal-body h3 {
+  margin: 6px 0 10px;
+  font-size: clamp(1.3rem, 2.4vw, 1.65rem);
+  letter-spacing: -0.025em;
+}
+
+.service-modal-body p {
+  margin: 0 0 18px;
+  color: var(--ink-muted);
+  font-size: 0.96rem;
+}
+
+.service-modal.open .service-list li {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.service-modal-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+/* Lightbox Material Pop-Up & Tap-Image-to-Close */
 .lightbox-media img {
   cursor: zoom-out;
   transition: transform 0.35s var(--ease-spring);
@@ -1463,17 +1547,17 @@ button { font-family: inherit; cursor: pointer; }
 }
 
 .lightbox.open .lightbox-dialog {
-  animation: lightbox-twist-in 0.5s var(--ease-spring) forwards;
+  animation: lightbox-pop-in 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-@keyframes lightbox-twist-in {
+@keyframes lightbox-pop-in {
   0% {
     opacity: 0;
-    transform: perspective(1200px) rotateY(-14deg) scale(0.88) translateY(18px);
+    transform: scale(0.9) translateY(20px);
   }
   100% {
     opacity: 1;
-    transform: perspective(1200px) rotateY(0deg) scale(1) translateY(0);
+    transform: scale(1) translateY(0);
   }
 }
 
