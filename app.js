@@ -5,8 +5,8 @@
    ========================================================================== */
 
 (function () {
-  const PUBLISHED_KEY = 'eb-published-data-v2';
-  const DRAFT_KEY = 'eb-draft-data-v2';
+  const PUBLISHED_KEY = 'eb-published-data-v3';
+  const DRAFT_KEY = 'eb-draft-data-v3';
   const PASS_HASH_KEY = 'eb-admin-pass-hash';
   const DEFAULT_PASS_HASH = 'cc8530f4ab298a3fbf47ff5765f63ba52b7a611b29f9cc6ae131511ba0c4e56f';
   const ADMIN_SESSION_KEY = 'eb-admin-unlocked';
@@ -96,6 +96,24 @@
           'Email & Calendar Coordination',
           'Content Creation & Scheduling',
           'Client & Customer Communication'
+        ]
+      },
+      {
+        id: 'srv-content',
+        num: '04 / MEDIA & WRITING',
+        tag: 'Content Creation',
+        title: 'Content Creation & Writing',
+        desc: 'Engaging social media storytelling, short-form video concepts, motivational copy, and brand messaging that connect with audiences.',
+        image: 'assets/ernest-banner.jpg',
+        images: ['assets/ernest-banner.jpg', 'assets/service-design.jpg', 'assets/service-va.jpg'],
+        icon: 'pen',
+        meterLabel: 'Audience Engagement',
+        meterValue: 97,
+        features: [
+          'Social Media Content & Reels',
+          'Brand Copywriting & Storytelling',
+          'Campaign Scripting & Captions',
+          'Motivational & Educational Media'
         ]
       }
     ],
@@ -187,7 +205,7 @@
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+    }, { threshold: 0.04, rootMargin: '0px 0px -10px 0px' });
 
     document.querySelectorAll('.reveal, [data-count]').forEach((el) => observer.observe(el));
   }
