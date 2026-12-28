@@ -195,6 +195,8 @@
     document.getElementById('heroCvLink').href = p.cvUrl;
     const brandLogoEl = document.getElementById('brandLogoImg');
     if (brandLogoEl) brandLogoEl.src = p.logo || p.avatar || 'assets/ernest-portrait.jpg';
+    const footerLogoEl = document.getElementById('footerLogoImg');
+    if (footerLogoEl) footerLogoEl.src = p.logo || p.avatar || 'assets/ernest-portrait.jpg';
     document.getElementById('heroAvatar').src = p.avatar;
     document.getElementById('heroBadgeSub').textContent = p.badgeSub;
     document.getElementById('heroStatBadge').textContent = p.statBadge;
