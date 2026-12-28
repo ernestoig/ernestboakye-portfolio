@@ -3,26 +3,26 @@
    ========================================================================== */
 
 :root {
-  --bg: #F4F4F2;
+  --bg: #F3F6F8;
   --surface: #FFFFFF;
-  --surface-alt: #EAEAE6;
-  --ink: #141414;
-  --ink-muted: #555555;
-  --border: #DCDCD6;
-  --accent: #D4FF2A;
-  --accent-bright: #E2FF66;
+  --surface-alt: #E6ECF0;
+  --ink: #0D141C;
+  --ink-muted: #4C5B6B;
+  --border: #D2DCE4;
+  --accent: #A3D900;
+  --accent-bright: #D4FF2A;
   --accent-soft: rgba(212, 255, 42, 0.22);
-  --teal: #1034E6;
-  --teal-soft: rgba(16, 52, 230, 0.10);
+  --teal: #1D354A;
+  --teal-soft: rgba(29, 53, 74, 0.12);
   --danger: #DC2626;
   --danger-soft: rgba(220, 38, 38, 0.1);
-  --shadow-sm: 0 2px 10px rgba(16, 20, 38, 0.05);
-  --shadow-md: 0 12px 32px rgba(16, 20, 38, 0.09);
-  --shadow-lg: 0 24px 56px rgba(16, 20, 38, 0.16);
+  --shadow-sm: 0 2px 10px rgba(10, 15, 20, 0.06);
+  --shadow-md: 0 12px 32px rgba(10, 15, 20, 0.1);
+  --shadow-lg: 0 24px 56px rgba(10, 15, 20, 0.18);
   --radius-sm: 10px;
   --radius-md: 18px;
   --radius-lg: 26px;
-  --nav-h: 72px;
+  --nav-h: 68px;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -30,22 +30,22 @@
 }
 
 [data-theme="dark"] {
-  --bg: #121212;
-  --surface: #1B1B1B;
-  --surface-alt: #242424;
+  --bg: #0A0D10;
+  --surface: #121820;
+  --surface-alt: #18202A;
   --ink: #FFFFFF;
-  --ink-muted: #C8C8C8;
-  --border: #2E2E2E;
+  --ink-muted: #C4CED8;
+  --border: #232E3B;
   --accent: #D4FF2A;
-  --accent-bright: #E2FF66;
+  --accent-bright: #E4FF66;
   --accent-soft: rgba(212, 255, 42, 0.18);
-  --teal: #3B62FF;
-  --teal-soft: rgba(59, 98, 255, 0.16);
+  --teal: #D4FF2A;
+  --teal-soft: rgba(212, 255, 42, 0.12);
   --danger: #F87171;
   --danger-soft: rgba(248, 113, 113, 0.14);
-  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.44);
-  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.62);
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.68);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -3513,6 +3513,326 @@ button { font-family: inherit; cursor: pointer; }
   }
   .aurelia-left .social-row,
   .aurelia-cta-stack {
+    justify-content: center;
+  }
+}
+
+/* ==========================================================================
+   Cinematic Slate & Electric Lime Studio Layout + Help Agent
+   ========================================================================== */
+.navbar {
+  background: rgba(13, 21, 30, 0.72) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.navbar.scrolled {
+  background: rgba(10, 14, 18, 0.92) !important;
+}
+
+.navbar .nav-cta {
+  background: transparent !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.navbar .nav-cta:hover {
+  border-color: #D4FF2A;
+  color: #D4FF2A !important;
+}
+
+.padel-hero {
+  background: radial-gradient(circle at 50% 18%, #284056 0%, #152330 48%, #0A0E12 100%);
+  color: #FFFFFF;
+  padding-top: calc(var(--nav-h) + clamp(24px, 4vw, 48px)) !important;
+  padding-bottom: 0 !important;
+  position: relative;
+  overflow: hidden;
+}
+
+.padel-hero-inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: clamp(24px, 3.5vw, 40px);
+}
+
+.padel-portrait-stage {
+  position: relative;
+  width: min(260px, 65vw);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  margin-bottom: -24px;
+  z-index: 1;
+}
+
+.padel-halo {
+  position: absolute;
+  inset: -14%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(212, 255, 42, 0.24) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.padel-hero-avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid rgba(212, 255, 42, 0.65);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+}
+
+.padel-trio-title {
+  position: relative;
+  z-index: 2;
+  margin: 0 0 14px;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: clamp(10px, 3vw, 28px);
+  font-size: clamp(2.1rem, 6.2vw, 5rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.96;
+  text-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+.padel-captions-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: clamp(22px, 3.5vw, 36px);
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.padel-cap strong {
+  display: block;
+  font-size: 0.88rem;
+  color: #FFFFFF;
+}
+
+.padel-cap span {
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.74);
+}
+
+.padel-cap .role-dynamic {
+  background: rgba(212, 255, 42, 0.16);
+  color: #D4FF2A;
+  padding: 2px 10px;
+  border-radius: 6px;
+  display: inline-block;
+  margin-bottom: 3px;
+}
+
+.padel-bottom-bar {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  position: relative;
+  z-index: 2;
+}
+
+.padel-glass-card {
+  background: rgba(20, 30, 40, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(12px);
+  border-radius: 16px;
+  padding: 14px 18px;
+  min-width: 220px;
+}
+
+.padel-glass-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  font-size: 0.82rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.padel-dots-icon { color: #D4FF2A; }
+
+.padel-glass-nums {
+  display: flex;
+  gap: 24px;
+}
+
+.padel-glass-nums strong {
+  display: block;
+  font-size: 1.5rem;
+  color: #D4FF2A;
+  line-height: 1;
+}
+
+.padel-glass-nums span {
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.padel-bottom-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.padel-underline-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.86rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #D4FF2A;
+  padding-bottom: 6px;
+  border-bottom: 1.5px solid #D4FF2A;
+  transition: gap 0.25s var(--ease-spring), opacity 0.2s ease;
+}
+
+.padel-underline-cta.light {
+  color: #FFFFFF;
+  border-bottom-color: rgba(255, 255, 255, 0.45);
+}
+
+.padel-underline-cta:hover {
+  gap: 16px;
+}
+
+.padel-marquee {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+  margin: 0 !important;
+}
+
+.padel-marquee .marquee-item {
+  color: rgba(255, 255, 255, 0.7) !important;
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+}
+
+.padel-statement-band {
+  background: radial-gradient(circle at 50% 45%, #374A12 0%, #1B250B 45%, #0A0D10 100%);
+  color: #FFFFFF;
+  padding: clamp(48px, 7vw, 88px) 0;
+  text-align: center;
+}
+
+.padel-statement-inner {
+  max-width: 720px;
+  margin-inline: auto;
+}
+
+.padel-dot-matrix {
+  color: #D4FF2A;
+  letter-spacing: 0.35em;
+  font-size: 0.85rem;
+  margin-bottom: 16px;
+}
+
+.padel-statement-title {
+  margin: 0 0 14px;
+  font-size: clamp(1.6rem, 3.6vw, 2.7rem);
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.padel-statement-desc {
+  margin-inline: auto;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.padel-services-section {
+  background: #0A0D10 !important;
+  color: #FFFFFF;
+}
+
+.padel-swipe-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.aurelia-srv-card {
+  background: linear-gradient(160deg, #16222E 0%, #0E141B 100%) !important;
+  border: 1px solid #22303F !important;
+}
+
+.aurelia-srv-card.is-featured {
+  background: linear-gradient(160deg, #21374A 0%, #12202C 100%) !important;
+  border-color: rgba(212, 255, 42, 0.45) !important;
+}
+
+.padel-elevate-band {
+  background: linear-gradient(135deg, #142230 0%, #0D1722 50%, #0A0D10 100%);
+  padding: clamp(44px, 6vw, 76px) 0;
+  border-top: 1px solid #1E2A36;
+  border-bottom: 1px solid #1E2A36;
+}
+
+.padel-elevate-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.padel-elevate-words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(12px, 3vw, 32px);
+  font-size: clamp(2rem, 4.8vw, 3.8rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #FFFFFF;
+}
+
+/* Slate & Electric Lime Help Agent */
+.aaron-fab {
+  background: #142230 !important;
+  border: 2px solid #D4FF2A !important;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45) !important;
+}
+
+.aaron-head {
+  background: #142230 !important;
+  border-bottom: 1px solid #233446;
+}
+
+.aaron-msg.user {
+  background: #1D354A !important;
+}
+
+@media (max-width: 760px) {
+  .padel-trio-title {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 4px;
+  }
+  .padel-captions-row {
+    grid-template-columns: 1fr;
+  }
+  .padel-bottom-bar {
     justify-content: center;
   }
 }
