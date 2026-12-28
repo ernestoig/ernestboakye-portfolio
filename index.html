@@ -71,138 +71,123 @@
   </div>
 
   <main>
-    <!-- Hero Section -->
+    <!-- Hero Section (3-Column Atmospheric Espresso-Caramel Agency Layout) -->
     <section id="home" class="hero">
-      <div class="container hero-grid">
-        <div class="reveal" style="--delay: 40ms;">
-          <div class="eyebrow">
-            <span class="status-dot"></span>
-            <span id="heroLocation">Accra, Ghana &bull; Available Worldwide</span>
-          </div>
-          <h1 class="hero-title" id="heroTitle">
-            Crafting Visuals &amp; <span class="serif-italic">Reliable</span> Digital Systems.
-          </h1>
-          <svg class="hero-swoosh" viewBox="0 0 260 18" fill="none" aria-hidden="true">
-            <path d="M4 13C72 4 176 3 256 11" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
-          </svg>
-          <div class="role-rotator">
-            <span id="heroNamePrefix">Ernest Boakye &mdash;</span>
-            <span class="role-dynamic" id="roleDynamic">Graphic Designer</span>
-          </div>
-          <p class="hero-desc" id="heroDesc"></p>
-          <div class="hero-actions">
-            <a href="#designs" class="btn btn-primary">
-              Explore My Designs
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-            </a>
-            <a id="heroCvLink" href="https://docs.google.com/document/d/1373iipCDg1QybuY1lAdkcWVq2ZpEyH8f6VcVw_jtUcI/edit?usp=sharing" target="_blank" rel="noopener" class="btn btn-secondary">
-              View CV
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
-            </a>
-            <a href="https://wa.me/233501836303" target="_blank" rel="noopener" class="btn btn-whatsapp">
-              WhatsApp Me
-            </a>
-          </div>
-          <div class="social-row">
-            <a href="https://www.behance.net/ernestboakye5" target="_blank" rel="noopener" class="social-pill">Behance</a>
-            <a href="https://www.instagram.com/ernestotrends?igsh=MXFvYzUyYWF0eGJ2" target="_blank" rel="noopener" class="social-pill">Instagram</a>
-            <a href="https://www.tiktok.com/@ernestomyguy?_r=1&_t=ZS-9CTMWc68ziA" target="_blank" rel="noopener" class="social-pill">TikTok</a>
-            <a href="https://x.com/erne34888" target="_blank" rel="noopener" class="social-pill">X / Twitter</a>
-          </div>
-        </div>
-
-        <div class="hero-visual reveal" style="--delay: 160ms;">
-          <div class="portrait-frame" id="portraitFrame">
-            <div class="portrait-ring-wrap">
-              <div class="orbit-ring" aria-hidden="true"></div>
-              <img class="portrait-avatar" id="heroAvatar" src="assets/ernest-portrait.jpg" alt="Ernest Boakye Portrait">
-            </div>
-            <div class="portrait-caption">
-              <div>
-                <strong>Ernest Boakye</strong>
-                <span id="heroBadgeSub">Design &bull; Networking &bull; VA</span>
+      <div class="container">
+        <div class="hero-stage">
+          <div class="hero-3col">
+            <!-- Left: Intro & Bold Stacked Headline -->
+            <div class="hero-col-left reveal" style="--delay: 40ms;">
+              <div class="eyebrow hero-eyebrow">
+                <span class="status-dot"></span>
+                <span id="heroLocation">Accra, Ghana &bull; Available Worldwide</span>
               </div>
-              <span class="badge-float" id="heroStatBadge">50+ Projects</span>
+              <p class="hero-hey">Hey, I'm Ernest Boakye</p>
+              <h1 class="hero-title" id="heroTitle">
+                Creative Design &amp; <span class="serif-italic">IT</span> Experts
+              </h1>
+              <div class="role-rotator">
+                <span id="heroNamePrefix">Specialist in</span>
+                <span class="role-dynamic" id="roleDynamic">Graphic Designer</span>
+              </div>
+              <div class="hero-actions">
+                <a href="#designs" class="btn btn-hero-white">
+                  Explore Designs
+                  <span class="hero-arrow-circle" aria-hidden="true">&rarr;</span>
+                </a>
+                <a id="heroCvLink" href="https://docs.google.com/document/d/1373iipCDg1QybuY1lAdkcWVq2ZpEyH8f6VcVw_jtUcI/edit?usp=sharing" target="_blank" rel="noopener" class="btn btn-hero-ghost">
+                  View CV
+                </a>
+              </div>
+            </div>
+
+            <!-- Center: Portrait Showcase (50+ Projects Card) -->
+            <div class="hero-visual reveal" style="--delay: 120ms;">
+              <div class="portrait-frame" id="portraitFrame">
+                <div class="portrait-ring-wrap">
+                  <div class="orbit-ring" aria-hidden="true"></div>
+                  <img class="portrait-avatar" id="heroAvatar" src="assets/ernest-portrait.jpg" alt="Ernest Boakye Portrait">
+                </div>
+                <div class="portrait-caption">
+                  <div>
+                    <strong>Ernest Boakye</strong>
+                    <span id="heroBadgeSub">Design &bull; Networking &bull; VA</span>
+                  </div>
+                  <span class="badge-float" id="heroStatBadge">50+ Projects</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Value Proposition & Direct Actions -->
+            <div class="hero-col-right reveal" style="--delay: 200ms;">
+              <h2 class="hero-right-lead">Turning attention into action.</h2>
+              <p class="hero-desc" id="heroDesc"></p>
+              <div class="hero-right-actions">
+                <a href="https://wa.me/233501836303" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">WhatsApp Me</a>
+                <a href="#contact" class="btn btn-hero-ghost btn-sm">Get in touch &rarr;</a>
+              </div>
+              <div class="social-row">
+                <a href="https://www.behance.net/ernestboakye5" target="_blank" rel="noopener" class="social-pill hero-social-pill">Behance</a>
+                <a href="https://www.instagram.com/ernestotrends?igsh=MXFvYzUyYWF0eGJ2" target="_blank" rel="noopener" class="social-pill hero-social-pill">Instagram</a>
+                <a href="https://www.tiktok.com/@ernestomyguy?_r=1&_t=ZS-9CTMWc68ziA" target="_blank" rel="noopener" class="social-pill hero-social-pill">TikTok</a>
+                <a href="https://x.com/erne34888" target="_blank" rel="noopener" class="social-pill hero-social-pill">X</a>
+              </div>
             </div>
           </div>
-        </div>
-      </div>
 
-      <div class="marquee-wrap" aria-hidden="true">
-        <div class="marquee-track">
-          <span class="marquee-item"><span class="marquee-dot"></span>Brand Identity &amp; Logos</span>
-          <span class="marquee-item"><span class="marquee-dot"></span>Cisco Networking Support</span>
-          <span class="marquee-item"><span class="marquee-dot"></span>Router &amp; Wi-Fi Setup</span>
-          <span class="marquee-item"><span class="marquee-dot"></span>Social Media Flyers</span>
-          <span class="marquee-item"><span class="marquee-dot"></span>Hardware &amp; System Support</span>
-          <span class="marquee-item"><span class="marquee-dot"></span>ALX Virtual Assistance</span>
-          <span class="marquee-item"><span class="marquee-dot"></span>Brand Identity &amp; Logos</span>
-          <span class="marquee-item"><span class="marquee-dot"></span>Cisco Networking Support</span>
-          <span class="marquee-item"><span class="marquee-dot"></span>Router &amp; Wi-Fi Setup</span>
-          <span class="marquee-item"><span class="marquee-dot"></span>Social Media Flyers</span>
-          <span class="marquee-item"><span class="marquee-dot"></span>Hardware &amp; System Support</span>
-          <span class="marquee-item"><span class="marquee-dot"></span>ALX Virtual Assistance</span>
+          <!-- Bottom 4-Column Numbered Capabilities Strip -->
+          <div class="hero-pillars reveal" style="--delay: 260ms;">
+            <a href="#services" class="hero-pillar">
+              <span class="pillar-num">#01</span>
+              <strong>Graphic Design &amp; Branding</strong>
+            </a>
+            <a href="#services" class="hero-pillar">
+              <span class="pillar-num">#02</span>
+              <strong>Cisco Networking &amp; IT</strong>
+            </a>
+            <a href="#designs" class="hero-pillar">
+              <span class="pillar-num">#03</span>
+              <strong>Flyers &amp; Packaging</strong>
+            </a>
+            <a href="#services" class="hero-pillar">
+              <span class="pillar-num">#04</span>
+              <strong>Virtual Assistance</strong>
+            </a>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Signature Showcase Band (Curved Espresso Frame + Stamp Cards) -->
-    <section class="showcase-band" aria-label="Featured Showcase">
-      <div class="container">
-        <div class="stamp-grid">
-          <a href="#designs" class="stamp-card reveal" style="--delay: 40ms;">
-            <div class="stamp-frame">
-              <img src="assets/sisi-pop.jpg" alt="Sisi Pop Promotional Flyer" loading="lazy">
-            </div>
-            <span class="stamp-bar"></span>
-          </a>
-          <a href="#designs" class="stamp-card reveal" style="--delay: 120ms;">
-            <div class="stamp-frame">
-              <img src="assets/chop-slow.png" alt="Chop Slow Food Campaign" loading="lazy">
-            </div>
-            <span class="stamp-bar"></span>
-          </a>
-          <a href="#designs" class="stamp-card reveal" style="--delay: 200ms;">
-            <div class="stamp-frame">
-              <img src="assets/sharp-minds.png" alt="Fuel Your Sharp Minds Poster" loading="lazy">
-            </div>
-            <span class="stamp-bar"></span>
-          </a>
+    <!-- Trusted / Credentials Dark Strip -->
+    <section class="trusted-strip" aria-label="Certifications and Trust">
+      <div class="container trusted-inner">
+        <span class="trusted-label">Certified &amp; Trusted<br>Across Brands</span>
+        <div class="trusted-logos">
+          <span class="trusted-item">CISCO Networking</span>
+          <span class="trusted-item">CISCO Hardware</span>
+          <span class="trusted-item">ALX Virtual Assistant</span>
+          <span class="trusted-item">50+ Projects</span>
+          <span class="trusted-item">30+ Happy Clients</span>
         </div>
+      </div>
+    </section>
 
-        <div class="showcase-bottom">
-          <div class="stamp-services-card reveal" style="--delay: 80ms;">
-            <ul>
-              <li><a href="#services"><span class="arrow-bullet">&raquo;</span> Flyer &amp; Poster Design</a></li>
-              <li><a href="#services"><span class="arrow-bullet">&raquo;</span> Brand Identity &amp; Logos</a></li>
-              <li><a href="#services"><span class="arrow-bullet">&raquo;</span> Cisco Networking &amp; IT</a></li>
-              <li><a href="#services"><span class="arrow-bullet">&raquo;</span> Virtual Assistant Ops</a></li>
-            </ul>
-          </div>
-
-          <div class="hire-band-card reveal" style="--delay: 160ms;">
-            <div class="hire-pill-head">
-              <span>Let's make every impression count</span>
-              <strong>Hire me now.</strong>
-            </div>
-            <div class="hire-links-grid">
-              <a href="https://wa.me/233501836303" target="_blank" rel="noopener" class="hire-contact-pill">
-                <span class="hire-icon">WA</span>
-                <span>+233 50 183 6303</span>
-              </a>
-              <a href="https://x.com/erne34888" target="_blank" rel="noopener" class="hire-contact-pill">
-                <span class="hire-icon">X</span>
-                <span>@erne34888</span>
-              </a>
-              <a href="https://www.instagram.com/ernestotrends?igsh=MXFvYzUyYWF0eGJ2" target="_blank" rel="noopener" class="hire-contact-pill">
-                <span class="hire-icon">IG</span>
-                <span>@ernestotrends</span>
-              </a>
-              <a href="https://www.tiktok.com/@ernestomyguy?_r=1&_t=ZS-9CTMWc68ziA" target="_blank" rel="noopener" class="hire-contact-pill">
-                <span class="hire-icon">TT</span>
-                <span>@ernestomyguy</span>
-              </a>
-            </div>
+    <!-- Our Approach Split Section -->
+    <section class="approach-section">
+      <div class="container approach-grid">
+        <div class="reveal">
+          <span class="section-kicker">My Approach</span>
+          <h2 class="approach-title">Smart Design.<br>Reliable Systems.<br>Meaningful Growth.</h2>
+        </div>
+        <div class="approach-right reveal" style="--delay: 120ms;">
+          <p>
+            I combine bold visual storytelling, Cisco-backed networking &amp; IT precision, and streamlined virtual operations to help your brand stand out and run without friction.
+          </p>
+          <div class="approach-cta-row">
+            <span>Let's Build Your Brand Together</span>
+            <a href="#contact" class="btn btn-primary btn-sm">
+              Get in touch &rarr;
+            </a>
           </div>
         </div>
       </div>
