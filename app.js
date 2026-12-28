@@ -237,6 +237,7 @@
             <div class="meter-head"><span>${esc(s.meterLabel || 'Quality')}</span><span>${Number(s.meterValue) || 95}%</span></div>
             <div class="meter-track"><div class="meter-fill"></div></div>
           </div>
+          <span class="service-view-more">View more &rarr;</span>
         </div>
       </article>
     `).join('');

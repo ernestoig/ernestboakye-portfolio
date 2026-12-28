@@ -1561,6 +1561,138 @@ button { font-family: inherit; cursor: pointer; }
   }
 }
 
+.service-view-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--teal);
+  transition: gap 0.25s var(--ease-spring), color 0.2s ease;
+}
+
+.service-card:hover .service-view-more {
+  gap: 10px;
+  color: var(--accent);
+}
+
+/* Why Choose Me Editorial Bento Strip */
+.why-block {
+  margin-top: clamp(32px, 5vw, 56px);
+}
+
+.why-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.why-title {
+  margin: 0;
+  font-size: clamp(1.35rem, 2.6vw, 1.95rem);
+  letter-spacing: -0.025em;
+}
+
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 16px;
+}
+
+.why-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.35s var(--ease-spring), box-shadow 0.35s ease, border-color 0.3s ease;
+}
+
+.why-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--teal);
+}
+
+.why-card.featured {
+  background: var(--teal);
+  color: #FFFFFF;
+  border-color: transparent;
+}
+
+[data-theme="dark"] .why-card.featured {
+  color: #0E0F11;
+}
+
+.why-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--teal-soft);
+  color: var(--teal);
+  display: grid;
+  place-items: center;
+  transition: transform 0.3s var(--ease-spring);
+}
+
+.why-card.featured .why-icon {
+  background: rgba(255, 255, 255, 0.16);
+  color: inherit;
+}
+
+.why-card:hover .why-icon {
+  transform: scale(1.1) rotate(-5deg);
+}
+
+.why-card h4 {
+  margin: 4px 0 0;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+}
+
+.why-card p {
+  margin: 0;
+  font-size: 0.87rem;
+  color: var(--ink-muted);
+  flex: 1;
+}
+
+.why-card.featured p {
+  color: inherit;
+  opacity: 0.9;
+}
+
+.why-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--ink);
+  font-size: 0.8rem;
+  font-weight: 700;
+  width: fit-content;
+  transition: transform 0.25s var(--ease-spring), background-color 0.25s ease;
+}
+
+.why-card.featured .why-pill {
+  background: #FFFFFF;
+  color: #0F5257;
+}
+
+.why-pill:hover {
+  transform: translateX(3px);
+}
+
 /* ==========================================================================
    Responsive: Portrait & Landscape Modes
    ========================================================================== */
