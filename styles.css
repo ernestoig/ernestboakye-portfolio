@@ -2163,15 +2163,57 @@ button { font-family: inherit; cursor: pointer; }
 }
 
 .hero-stage .portrait-frame {
-  background: rgba(255, 255, 255, 0.07);
-  border-color: rgba(255, 255, 255, 0.18);
-  backdrop-filter: blur(12px);
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 6px;
   color: #FFFFFF;
   width: min(330px, 100%);
 }
 
 .hero-stage .portrait-ring-wrap {
-  background: radial-gradient(circle at 50% 45%, rgba(16, 185, 129, 0.26), rgba(9, 12, 11, 0.65));
+  background: radial-gradient(circle at 50% 45%, rgba(16, 185, 129, 0.34), transparent 72%);
+  border-radius: 50%;
+}
+
+.hero-stage .portrait-caption {
+  background: rgba(10, 14, 12, 0.55);
+  border: 1px solid rgba(52, 211, 153, 0.24);
+  backdrop-filter: blur(10px);
+  border-radius: 999px;
+  padding: 8px 14px;
+  margin-top: 10px;
+}
+
+.btn-emerald-pill {
+  background: #10B981;
+  color: #FFFFFF;
+  border-radius: 999px;
+  padding: 7px 8px 7px 18px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  box-shadow: 0 8px 22px rgba(16, 185, 129, 0.28);
+}
+
+.btn-emerald-pill:hover {
+  transform: translateY(-2px);
+  background: #059669;
+}
+
+.emerald-arrow-circle {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  color: #059669;
+  display: grid;
+  place-items: center;
+  font-size: 0.85rem;
+  transition: transform 0.25s var(--ease-spring);
+}
+
+.btn-emerald-pill:hover .emerald-arrow-circle {
+  transform: translateX(3px);
 }
 
 .hero-stage .portrait-caption span {
