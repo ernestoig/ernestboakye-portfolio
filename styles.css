@@ -3953,6 +3953,245 @@ button { font-family: inherit; cursor: pointer; }
   }
 }
 
+/* Banklio-Inspired Mist-to-White Metrics & Digital Credential Showcase */
+.banklio-band {
+  background: linear-gradient(180deg, #C9D5DC 0%, #EFF3F5 26%, #FFFFFF 100%);
+  color: #0D141C;
+  padding: clamp(40px, 6vw, 76px) 0;
+}
+
+.banklio-top-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding-bottom: clamp(24px, 3.5vw, 40px);
+}
+
+.banklio-trust strong {
+  display: block;
+  font-size: 1.45rem;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.banklio-trust p {
+  margin: 0;
+  max-width: 44ch;
+  font-size: 0.9rem;
+  color: #4C5B6B;
+}
+
+.banklio-partner-label {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #4C5B6B;
+  margin-bottom: 8px;
+}
+
+.banklio-partner-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.banklio-partner-pills span {
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: #F4F7F9;
+  border: 1px solid #D8E1E8;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #152330;
+}
+
+.banklio-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  padding: 26px 0;
+  border-top: 1px solid #E2E8ED;
+  border-bottom: 1px solid #E2E8ED;
+  margin-bottom: clamp(28px, 4vw, 48px);
+}
+
+.banklio-metric {
+  padding-inline: clamp(10px, 2vw, 24px);
+  border-right: 1px solid #E2E8ED;
+}
+
+.banklio-metric:last-child {
+  border-right: none;
+}
+
+.banklio-metric strong {
+  display: block;
+  font-size: clamp(2rem, 4.2vw, 3.1rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: #0D141C;
+  line-height: 1.05;
+}
+
+.banklio-metric span {
+  font-size: 0.84rem;
+  color: #4C5B6B;
+  font-weight: 600;
+}
+
+.banklio-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(24px, 4vw, 52px);
+}
+
+.banklio-copy h3 {
+  margin: 0 0 14px;
+  font-size: clamp(1.65rem, 3vw, 2.35rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.banklio-copy ul {
+  margin: 0 0 22px;
+  padding-left: 18px;
+  display: grid;
+  gap: 8px;
+  color: #4C5B6B;
+  font-size: 0.94rem;
+}
+
+.btn-banklio-lime {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 20px;
+  border-radius: 999px;
+  background: #D4FF2A;
+  color: #0D141C;
+  font-weight: 800;
+  font-size: 0.88rem;
+  box-shadow: 0 10px 24px rgba(163, 217, 0, 0.28);
+  transition: transform 0.25s var(--ease-spring);
+}
+
+.btn-banklio-lime:hover {
+  transform: translateY(-2px);
+}
+
+.banklio-cards-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.banklio-card-primary {
+  width: min(370px, 100%);
+  border-radius: 20px;
+  padding: 22px;
+  background: linear-gradient(135deg, #0D151E 0%, #1F3447 55%, #2D4A3E 100%);
+  color: #FFFFFF;
+  box-shadow: 0 22px 48px rgba(13, 21, 30, 0.25);
+  border: 1px solid rgba(212, 255, 42, 0.35);
+  transition: transform 0.38s var(--ease-spring);
+}
+
+.banklio-card-primary:hover {
+  transform: translateY(-6px) rotate(-1deg);
+}
+
+.banklio-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  margin-bottom: 24px;
+}
+
+.banklio-card-chip {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #D4FF2A;
+  color: #0D141C;
+  font-size: 0.68rem;
+}
+
+.banklio-card-num {
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #D4FF2A;
+  margin-bottom: 22px;
+}
+
+.banklio-card-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.banklio-card-foot small {
+  display: block;
+  font-size: 0.64rem;
+  opacity: 0.7;
+  letter-spacing: 0.08em;
+}
+
+.banklio-card-foot strong {
+  font-size: 0.85rem;
+}
+
+.banklio-card-mini {
+  background: #FFFFFF;
+  border: 1px solid #DCE4EB;
+  border-radius: 16px;
+  padding: 14px 18px;
+  box-shadow: 0 14px 32px rgba(13, 21, 30, 0.1);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.banklio-mini-label {
+  font-size: 0.75rem;
+  color: #4C5B6B;
+}
+
+.banklio-mini-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #E9F9B8;
+  color: #0D141C;
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+
+@media (max-width: 780px) {
+  .banklio-metrics,
+  .banklio-split {
+    grid-template-columns: 1fr;
+  }
+  .banklio-metric {
+    border-right: none;
+    border-bottom: 1px solid #E2E8ED;
+    padding-bottom: 14px;
+  }
+  .banklio-metric:last-child {
+    border-bottom: none;
+  }
+  .banklio-cards-stage {
+    align-items: center;
+  }
+}
+
 /* ==========================================================================
    Responsive: Portrait & Landscape Modes
    ========================================================================== */
