@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Ernest Boakye — Design. Precision. Result.</title>
+  <title>Ernest Boakye — Graphic Designer, Content Creator &amp; Technical IT</title>
   <meta name="description" content="Portfolio of Ernest Boakye: Graphic Design, Content Creation, Technical IT &amp; Cisco Networking, and Virtual Assistance based in Accra, Ghana.">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D141C'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23D4FF2A' font-family='sans-serif' font-weight='800' font-size='28'%3EEB%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E4D2D'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23B6F23A' font-family='sans-serif' font-weight='800' font-size='28'%3EEB%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -21,31 +21,31 @@
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <!-- Minimalist Centered-Brand Header -->
+  <!-- Top Forest Green Navigation -->
   <header class="navbar" id="navbar">
     <div class="container nav-inner">
+      <a href="#home" class="brand" aria-label="Ernest Boakye Home">
+        <span class="brand-mark"><img id="brandLogoImg" src="assets/ernest-portrait.jpg" alt="Ernest Boakye Logo"></span>
+        <span>Ernest Boakye</span>
+      </a>
+
       <nav aria-label="Primary Navigation">
         <ul class="nav-links">
           <li><a href="#home" class="nav-link active">Home</a></li>
-          <li><a href="#services" class="nav-link">Services</a></li>
           <li><a href="#designs" class="nav-link">Portfolio</a></li>
+          <li><a href="#services" class="nav-link">Services</a></li>
           <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#testimonials" class="nav-link">Testimonials</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
         </ul>
       </nav>
-
-      <a href="#home" class="brand" aria-label="Ernest Boakye Home">
-        <span class="brand-mark"><img id="brandLogoImg" src="assets/ernest-portrait.jpg" alt="Ernest Boakye Logo"></span>
-        <span>ERNEST STUDIO</span>
-      </a>
 
       <div class="nav-actions">
         <button class="icon-btn" id="themeToggle" aria-label="Toggle color theme" title="Toggle Light/Dark Mode">
           <svg id="iconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
           <svg id="iconMoon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
         </button>
-        <a href="https://wa.me/233501836303" target="_blank" rel="noopener" class="nav-cta">
-          <span>+233 50 183 6303</span>
-        </a>
+        <a href="#contact" class="nav-cta">Get Started</a>
         <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Open menu">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
@@ -59,151 +59,104 @@
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
     </button>
     <a href="#home">Home</a>
-    <a href="#services">Services</a>
     <a href="#designs">Portfolio</a>
+    <a href="#services">Services</a>
     <a href="#about">About</a>
-    <a href="#testimonials">Reviews</a>
+    <a href="#testimonials">Testimonials</a>
     <a href="#contact">Contact</a>
   </div>
 
   <main>
-    <!-- Hero Section (Cinematic Slate-Steel + Electric Lime 3-Word Split) -->
-    <section id="home" class="hero padel-hero">
-      <div class="container padel-hero-inner">
-        <div class="padel-portrait-stage reveal" style="--delay: 80ms;" id="portraitFrame">
-          <div class="padel-halo" aria-hidden="true"></div>
-          <img class="padel-hero-avatar" id="heroAvatar" src="assets/ernest-portrait.jpg" alt="Ernest Boakye Portrait">
-        </div>
-
-        <h1 class="padel-trio-title reveal" id="heroTitle" style="--delay: 40ms;">
-          <span>Design.</span>
-          <span class="lime-text">Discipline.</span>
-          <span>Result.</span>
-        </h1>
-
-        <div class="padel-captions-row reveal" style="--delay: 140ms;">
-          <div class="padel-cap">
-            <strong>Creative Visuals</strong>
-            <span>Brand identities &amp; high-impact flyers</span>
-          </div>
-          <div class="padel-cap">
-            <strong id="roleDynamic" class="role-dynamic">Graphic Designer</strong>
+    <!-- Hero Section (SalesSync Deep Forest Green + Lime Halo) -->
+    <section id="home" class="hero sales-hero">
+      <div class="container sales-hero-grid">
+        <div class="sales-hero-left reveal" style="--delay: 40ms;">
+          <div class="eyebrow sales-eyebrow">
+            <span class="status-dot"></span>
             <span id="heroLocation">Accra, Ghana &bull; Available Worldwide</span>
           </div>
-          <div class="padel-cap">
-            <strong>Technical &amp; Content</strong>
-            <span>Cisco IT, Content Creation &amp; VA</span>
+          <h1 class="sales-hero-title" id="heroTitle">
+            Elevate Your Brand,<br>Power Your Tech
+          </h1>
+          <div class="role-rotator sales-rotator">
+            <span id="roleDynamic" class="role-dynamic">Graphic Designer</span>
+            <span>&bull; Content Creator &bull; Technical IT</span>
+          </div>
+          <p class="hero-desc sales-hero-desc" id="heroDesc"></p>
+
+          <div class="sales-cta-pill-bar">
+            <a href="#contact" class="btn-sales-lime">Start a Project</a>
+            <a href="#designs" class="btn-sales-ghost">Explore Designs</a>
+            <a id="heroCvLink" href="https://docs.google.com/document/d/1373iipCDg1QybuY1lAdkcWVq2ZpEyH8f6VcVw_jtUcI/edit?usp=sharing" target="_blank" rel="noopener" class="btn-sales-ghost">View CV</a>
           </div>
         </div>
 
-        <div class="padel-bottom-bar reveal" style="--delay: 200ms;">
-          <div class="padel-glass-card">
-            <div class="padel-glass-top">
-              <span>Ernest Boakye<br>Creative &amp; IT</span>
-              <span class="padel-dots-icon" aria-hidden="true">&#10022;</span>
-            </div>
-            <div class="padel-glass-nums">
-              <div><strong id="heroStatBadge">50+</strong><span>Projects</span></div>
-              <div><strong>4.9</strong><span>Client Rating</span></div>
-            </div>
+        <div class="sales-hero-right reveal" style="--delay: 140ms;" id="portraitFrame">
+          <div class="sales-lime-circle" aria-hidden="true"></div>
+          <img class="sales-hero-avatar" id="heroAvatar" src="assets/ernest-portrait.jpg" alt="Ernest Boakye Portrait">
+          <div class="sales-float-badge top">
+            <strong id="heroStatBadge">50+</strong>
+            <span>Projects Done</span>
           </div>
-
-          <div class="padel-bottom-actions">
-            <span class="padel-signature" aria-hidden="true">Ernest Boakye</span>
-            <a href="#designs" class="padel-underline-cta">
-              EXPLORE PORTFOLIO <span>&#8599;</span>
-            </a>
-            <a href="#contact" class="padel-underline-cta">
-              BOOK A SESSION <span>&#8599;</span>
-            </a>
+          <div class="sales-float-badge bottom">
+            <strong>96%</strong>
+            <span>Client Satisfaction</span>
           </div>
         </div>
       </div>
 
-      <!-- Subtle Frosted Marquee -->
-      <div class="marquee-wrap padel-marquee" aria-hidden="true">
-        <div class="marquee-track">
-          <span class="marquee-item">ERNEST BOAKYE STUDIO</span>
-          <span class="marquee-item">GRAPHIC DESIGN</span>
-          <span class="marquee-item">CONTENT CREATOR</span>
-          <span class="marquee-item">TECHNICAL IT &amp; CISCO</span>
-          <span class="marquee-item">VIRTUAL ASSISTANT</span>
-          <span class="marquee-item">ERNEST BOAKYE STUDIO</span>
-          <span class="marquee-item">GRAPHIC DESIGN</span>
-          <span class="marquee-item">CONTENT CREATOR</span>
-          <span class="marquee-item">TECHNICAL IT &amp; CISCO</span>
-          <span class="marquee-item">VIRTUAL ASSISTANT</span>
+      <!-- Trusted / Credentials Forest Strip -->
+      <div class="sales-trusted-bar">
+        <div class="container sales-trusted-inner">
+          <span>CISCO Networking</span>
+          <span>CISCO Hardware</span>
+          <span>ALX Virtual Assistant</span>
+          <span>Content Creation</span>
+          <span>Brand Design</span>
         </div>
       </div>
     </section>
 
-    <!-- Atmospheric Centerpiece Statement -->
-    <section class="padel-statement-band">
-      <div class="container padel-statement-inner reveal">
-        <div class="padel-dot-matrix" aria-hidden="true">&#9679; &#9679; &#9679;</div>
-        <h2 class="padel-statement-title">
-          EXPERIENCE THE TRUE ENERGY OF CREATIVE &amp; TECHNICAL CRAFT
-        </h2>
-        <p class="hero-desc padel-statement-desc" id="heroDesc"></p>
-        <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:18px; margin-top:20px;">
-          <a href="#contact" class="padel-underline-cta">HIRE ERNEST <span>&#8599;</span></a>
-          <a id="heroCvLink" href="https://docs.google.com/document/d/1373iipCDg1QybuY1lAdkcWVq2ZpEyH8f6VcVw_jtUcI/edit?usp=sharing" target="_blank" rel="noopener" class="padel-underline-cta light">VIEW CV <span>&#8599;</span></a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Services Section (Dark Cards + Electric Lime Stats + Auto-Flipping Images) -->
-    <section id="services" class="section padel-services-section">
+    <!-- Selected Designs Section (Clean White Editorial Bento) -->
+    <section id="designs" class="section sales-light-section">
       <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <span class="section-kicker lime-kicker">Capabilities</span>
-            <h2 class="section-title" style="color:#FFFFFF;">WORK LIKE A PRO</h2>
-          </div>
-          <a href="#contact" class="padel-swipe-hint">Tap Any Card To Explore <span class="aurelia-srv-arrow">&rarr;</span></a>
+        <div class="section-head reveal" style="justify-content:center; text-align:center; flex-direction:column; align-items:center;">
+          <span class="sales-pill-kicker">Portfolio Showcase</span>
+          <h2 class="section-title">Selected Graphic Designs</h2>
+          <p class="section-sub">
+            Click any design to inspect it in full detail. Filter by industry to explore flyers, product packaging, and brand campaigns.
+          </p>
+        </div>
+
+        <div class="filter-bar reveal" id="filterBar" style="justify-content:center;" role="tablist" aria-label="Filter designs by category"></div>
+        <div class="works-grid" id="worksGrid"></div>
+
+        <!-- 3-Column Clean Metrics Row (SalesSync Style) -->
+        <div class="sales-metrics-row reveal" id="statsPanel"></div>
+      </div>
+    </section>
+
+    <!-- Services Section (Deep Forest Green Cards + Auto-Flipping Images) -->
+    <section id="services" class="section sales-services-section">
+      <div class="container">
+        <div class="section-head reveal" style="justify-content:center; text-align:center; flex-direction:column; align-items:center;">
+          <span class="sales-pill-kicker">What I Do</span>
+          <h2 class="section-title">Powerful Services to Drive Growth</h2>
+          <p class="section-sub">
+            Tap any service card to explore its flipping gallery, deliverables, and request a consultation.
+          </p>
         </div>
 
         <div class="services-grid aurelia-services-grid" id="servicesGrid"></div>
       </div>
     </section>
 
-    <!-- Elevated Banner ("Elevate Your Brand & Tech") -->
-    <section class="padel-elevate-band">
-      <div class="container padel-elevate-inner reveal">
-        <div class="padel-elevate-words">
-          <span>Elevate</span>
-          <span class="lime-text">Your</span>
-          <span>Brand</span>
-          <span class="lime-text">Craft</span>
-        </div>
-        <a href="#designs" class="padel-underline-cta">VIEW ALL DESIGNS <span>&#8599;</span></a>
-      </div>
-    </section>
-
-    <!-- Selected Designs / Portfolio Section -->
-    <section id="designs" class="section">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <span class="section-kicker lime-kicker">Portfolio Showcase</span>
-            <h2 class="section-title">SELECTED DESIGNS</h2>
-          </div>
-          <p class="section-sub">
-            Click any design to inspect it in full detail. Filter by industry to explore flyers, product packaging, and brand campaigns.
-          </p>
-        </div>
-
-        <div class="filter-bar reveal" id="filterBar" role="tablist" aria-label="Filter designs by category"></div>
-        <div class="works-grid" id="worksGrid"></div>
-      </div>
-    </section>
-
-    <!-- About & Certifications Section -->
-    <section id="about" class="section section-alt">
+    <!-- About & Credentials Section -->
+    <section id="about" class="section sales-light-section">
       <div class="container about-grid">
         <div class="about-copy reveal">
-          <span class="section-kicker lime-kicker">About Me</span>
-          <h2 class="section-title" style="margin-bottom: 16px;">CREATIVITY &amp; TECHNICAL PRECISION</h2>
+          <span class="sales-pill-kicker">About Me</span>
+          <h2 class="section-title" style="margin-bottom: 16px;">Make Data-Driven &amp; Creative Decisions</h2>
           <p id="aboutBio1"></p>
           <p id="aboutBio2"></p>
 
@@ -232,31 +185,42 @@
           </div>
         </div>
 
-        <div class="stats-panel reveal" style="--delay: 140ms;" id="statsPanel"></div>
+        <div class="sales-about-card reveal" style="--delay: 140ms;">
+          <div class="sales-about-head">
+            <img src="assets/ernest-banner.jpg" alt="Ernest Boakye Creative & IT" style="width:100%; border-radius:14px; object-fit:cover;">
+          </div>
+          <div style="padding-top:14px; display:flex; justify-content:space-between; align-items:center; gap:12px;">
+            <div>
+              <strong style="display:block;">Ernest Boakye</strong>
+              <span style="font-size:0.82rem; color:var(--ink-muted);">Designer &bull; Content Creator &bull; Technical IT</span>
+            </div>
+            <a href="#contact" class="btn-sales-lime">Hire Me</a>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- Testimonials Section -->
-    <section id="testimonials" class="section">
+    <!-- Testimonials Section (Forest Green Band) -->
+    <section id="testimonials" class="section sales-testimonials-band">
       <div class="container">
         <div class="section-head reveal">
           <div>
-            <span class="section-kicker lime-kicker">Client Reviews</span>
-            <h2 class="section-title">TRUSTED BY GROWING BRANDS</h2>
+            <span class="sales-pill-kicker">Client Reviews</span>
+            <h2 class="section-title" style="color:#FFFFFF;">TESTIMONIALS</h2>
           </div>
-          <p class="section-sub">Real feedback from clients across graphic design, content creation, and technical IT support.</p>
+          <p class="section-sub" style="color:rgba(255,255,255,0.82);">Real feedback from clients across graphic design, content creation, and technical IT support.</p>
         </div>
         <div class="testimonials-grid" id="testimonialsGrid"></div>
       </div>
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" class="section section-alt">
+    <section id="contact" class="section sales-light-section">
       <div class="container">
         <div class="section-head reveal">
           <div>
-            <span class="section-kicker lime-kicker">Get In Touch</span>
-            <h2 class="section-title">RESERVE A CONSULTATION</h2>
+            <span class="sales-pill-kicker">Get In Touch</span>
+            <h2 class="section-title">Discover How We Can Work Together</h2>
           </div>
           <p class="section-sub">Need a graphic design, content creator, technical IT/networking setup, or virtual assistant? Reach out directly.</p>
         </div>
@@ -331,8 +295,8 @@
     </section>
   </main>
 
-  <!-- Footer -->
-  <footer class="footer">
+  <!-- Forest Green Footer -->
+  <footer class="footer sales-footer">
     <div class="container footer-inner">
       <div style="display:flex; align-items:center; gap:10px;">
         <span class="brand-mark"><img id="footerLogoImg" src="assets/ernest-portrait.jpg" alt="Ernest Boakye Logo"></span>
