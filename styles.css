@@ -3,26 +3,26 @@
    ========================================================================== */
 
 :root {
-  --bg: #F6F3EC;
+  --bg: #F4F4F2;
   --surface: #FFFFFF;
-  --surface-alt: #ECE8DF;
-  --ink: #14110E;
-  --ink-muted: #5C554C;
-  --border: #E2DDD2;
-  --accent: #F59E0B;
-  --accent-bright: #FBBF24;
-  --accent-soft: rgba(245, 158, 11, 0.15);
-  --teal: #F59E0B;
-  --teal-soft: rgba(245, 158, 11, 0.12);
+  --surface-alt: #EAEAE6;
+  --ink: #141414;
+  --ink-muted: #555555;
+  --border: #DCDCD6;
+  --accent: #D4FF2A;
+  --accent-bright: #E2FF66;
+  --accent-soft: rgba(212, 255, 42, 0.22);
+  --teal: #1034E6;
+  --teal-soft: rgba(16, 52, 230, 0.10);
   --danger: #DC2626;
   --danger-soft: rgba(220, 38, 38, 0.1);
-  --shadow-sm: 0 2px 10px rgba(20, 17, 14, 0.05);
-  --shadow-md: 0 12px 32px rgba(20, 17, 14, 0.08);
-  --shadow-lg: 0 24px 56px rgba(20, 17, 14, 0.14);
+  --shadow-sm: 0 2px 10px rgba(16, 20, 38, 0.05);
+  --shadow-md: 0 12px 32px rgba(16, 20, 38, 0.09);
+  --shadow-lg: 0 24px 56px rgba(16, 20, 38, 0.16);
   --radius-sm: 10px;
   --radius-md: 18px;
   --radius-lg: 26px;
-  --nav-h: 78px;
+  --nav-h: 72px;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -30,17 +30,17 @@
 }
 
 [data-theme="dark"] {
-  --bg: #0E0C0A;
-  --surface: #171411;
-  --surface-alt: #211C17;
+  --bg: #121212;
+  --surface: #1B1B1B;
+  --surface-alt: #242424;
   --ink: #FFFFFF;
-  --ink-muted: #CFC8BE;
-  --border: #2C2620;
-  --accent: #F59E0B;
-  --accent-bright: #FBBF24;
-  --accent-soft: rgba(245, 158, 11, 0.18);
-  --teal: #F59E0B;
-  --teal-soft: rgba(245, 158, 11, 0.14);
+  --ink-muted: #C8C8C8;
+  --border: #2E2E2E;
+  --accent: #D4FF2A;
+  --accent-bright: #E2FF66;
+  --accent-soft: rgba(212, 255, 42, 0.18);
+  --teal: #3B62FF;
+  --teal-soft: rgba(59, 98, 255, 0.16);
   --danger: #F87171;
   --danger-soft: rgba(248, 113, 113, 0.14);
   --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.3);
@@ -3020,6 +3020,499 @@ button { font-family: inherit; cursor: pointer; }
     align-items: center;
   }
   .skill-tags-wrap {
+    justify-content: center;
+  }
+}
+
+/* ==========================================================================
+   Aurelia Creative Studio (Cobalt Blue + Acid Lime + Charcoal) & Aaron AI
+   ========================================================================== */
+.navbar {
+  padding-top: 0 !important;
+  height: var(--nav-h) !important;
+  background: #1034E6 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+
+.navbar.scrolled {
+  background: rgba(16, 52, 230, 0.94) !important;
+  backdrop-filter: blur(12px) !important;
+}
+
+.navbar .brand { color: #FFFFFF !important; }
+.navbar .nav-links { background: transparent !important; border: none !important; box-shadow: none !important; }
+.navbar .nav-link { color: rgba(255, 255, 255, 0.84) !important; }
+.navbar .nav-link:hover,
+.navbar .nav-link.active { color: #D4FF2A !important; background: rgba(255, 255, 255, 0.1) !important; }
+.navbar .icon-btn { background: rgba(255, 255, 255, 0.12) !important; border-color: rgba(255, 255, 255, 0.24) !important; color: #FFFFFF !important; }
+.navbar .nav-cta {
+  background: #D4FF2A !important;
+  color: #141414 !important;
+  font-weight: 800;
+  padding: 8px 16px;
+}
+.nav-phone-dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #1034E6;
+  color: #FFFFFF;
+  display: grid;
+  place-items: center;
+  font-size: 0.8rem;
+}
+
+.aurelia-hero {
+  background: radial-gradient(circle at 75% 22%, #1E46FF 0%, #1034E6 48%, #0A22A8 100%);
+  color: #FFFFFF;
+  padding-top: calc(var(--nav-h) + clamp(28px, 4vw, 52px)) !important;
+  padding-bottom: 0 !important;
+  overflow: hidden;
+  position: relative;
+}
+
+.aurelia-hero-grid {
+  display: grid;
+  grid-template-columns: 0.82fr 1.25fr 0.93fr;
+  align-items: center;
+  gap: clamp(20px, 3vw, 36px);
+  padding-bottom: clamp(26px, 4vw, 44px);
+}
+
+.aurelia-eyebrow {
+  color: #D4FF2A;
+  margin-bottom: 18px;
+}
+
+.aurelia-stat-stack {
+  display: grid;
+  gap: 16px;
+}
+
+.aurelia-stat strong {
+  display: block;
+  font-size: clamp(1.7rem, 2.8vw, 2.35rem);
+  font-weight: 800;
+  line-height: 1;
+  color: #FFFFFF;
+}
+
+.aurelia-stat span {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.aurelia-pill {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.25);
+  color: #FFFFFF;
+}
+
+.aurelia-pill:hover {
+  background: #D4FF2A;
+  color: #141414;
+  border-color: #D4FF2A;
+}
+
+.aurelia-center {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.aurelia-bg-word {
+  position: absolute;
+  top: 4%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: clamp(3.2rem, 8vw, 6.4rem);
+  font-weight: 900;
+  line-height: 0.88;
+  letter-spacing: -0.04em;
+  color: #D4FF2A;
+  opacity: 0.92;
+  pointer-events: none;
+  z-index: 0;
+  user-select: none;
+}
+
+.aurelia-portrait-wrap {
+  position: relative;
+  width: min(285px, 76%);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  z-index: 1;
+  margin-top: clamp(24px, 4vw, 44px);
+}
+
+.aurelia-avatar {
+  width: 100% !important;
+  border: 5px solid #D4FF2A !important;
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.35) !important;
+}
+
+.aurelia-main-title {
+  margin: 14px 0 6px;
+  font-size: clamp(1.85rem, 3.6vw, 2.85rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: #FFFFFF;
+  position: relative;
+  z-index: 2;
+}
+
+.lime-text { color: #D4FF2A; }
+.cobalt-text { color: #1034E6; }
+[data-theme="dark"] .cobalt-text { color: #5C7CFA; }
+
+.aurelia-rotator {
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.88);
+  margin-bottom: 0;
+}
+
+.aurelia-rotator .role-dynamic {
+  background: #D4FF2A;
+  color: #141414;
+  font-weight: 800;
+}
+
+.aurelia-spark {
+  font-size: 2rem;
+  color: #D4FF2A;
+  margin-bottom: 10px;
+}
+
+.aurelia-desc {
+  color: rgba(255, 255, 255, 0.9) !important;
+  font-size: 0.94rem;
+  margin-bottom: 20px;
+}
+
+.aurelia-cta-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.btn-lime {
+  background: #D4FF2A;
+  color: #141414;
+  font-weight: 800;
+  border-radius: 999px;
+}
+
+.btn-lime:hover {
+  transform: translateY(-2px);
+  background: #E2FF66;
+}
+
+/* Tilted Acid Lime Marquee */
+.aurelia-marquee {
+  background: #D4FF2A !important;
+  border: none !important;
+  transform: rotate(-1.2deg) scale(1.03);
+  margin: 10px 0 18px !important;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.18);
+}
+
+.aurelia-marquee .marquee-item {
+  color: #141414 !important;
+  font-weight: 800;
+}
+
+.aurelia-marquee .marquee-star {
+  color: #1034E6 !important;
+}
+
+/* Aurelia Dark Charcoal Services Section */
+.aurelia-services-section {
+  background: #1A1A1A !important;
+  color: #FFFFFF;
+}
+
+.lime-kicker {
+  color: #D4FF2A !important;
+}
+
+.aurelia-services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 20px;
+}
+
+.aurelia-srv-card {
+  background: #222222;
+  border: 1px solid #303030;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: transform 0.35s var(--ease-spring), border-color 0.3s ease, box-shadow 0.35s ease;
+}
+
+.aurelia-srv-card.is-featured {
+  background: #1034E6;
+  border-color: #2E52FF;
+}
+
+.aurelia-srv-card:hover {
+  transform: translateY(-8px);
+  border-color: #D4FF2A;
+  box-shadow: 0 22px 44px rgba(0, 0, 0, 0.42);
+}
+
+.aurelia-srv-head {
+  padding: 20px 20px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.aurelia-srv-head h3 {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  color: #FFFFFF;
+}
+
+.aurelia-srv-arrow {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #D4FF2A;
+  color: #141414;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  flex-shrink: 0;
+  transition: transform 0.25s var(--ease-spring);
+}
+
+.aurelia-srv-card:hover .aurelia-srv-arrow {
+  transform: scale(1.12) rotate(12deg);
+}
+
+.aurelia-srv-desc {
+  padding: 0 20px 16px;
+  margin: 0;
+  font-size: 0.87rem;
+  color: rgba(255, 255, 255, 0.82);
+  flex: 1;
+}
+
+.aurelia-srv-media {
+  margin: 0 14px 14px;
+  border-radius: 12px;
+  aspect-ratio: 16 / 10;
+}
+
+.aurelia-about-section {
+  background: var(--bg);
+}
+
+/* ==========================================================================
+   Aaron AI Assistant Floating Widget
+   ========================================================================== */
+.aaron-widget {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 1450;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.aaron-fab {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  border: 2px solid #D4FF2A;
+  background: #1034E6;
+  color: #FFFFFF;
+  font-weight: 800;
+  font-size: 0.88rem;
+  box-shadow: 0 14px 32px rgba(16, 52, 230, 0.36);
+  transition: transform 0.28s var(--ease-spring);
+}
+
+.aaron-fab:hover { transform: translateY(-3px) scale(1.03); }
+
+.aaron-fab-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #D4FF2A;
+  animation: pulse-ring 2s infinite;
+}
+
+.aaron-panel {
+  width: min(360px, calc(100vw - 32px));
+  max-height: min(500px, 74dvh);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  animation: lightbox-pop-in 0.3s var(--ease-spring) forwards;
+}
+
+.aaron-panel.open { display: flex; }
+
+.aaron-head {
+  background: #1034E6;
+  color: #FFFFFF;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.aaron-head-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.aaron-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #D4FF2A;
+  color: #141414;
+  font-weight: 900;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.aaron-head-info strong { display: block; font-size: 0.92rem; line-height: 1.2; }
+.aaron-head-info span { font-size: 0.74rem; color: rgba(255, 255, 255, 0.82); }
+
+.aaron-close {
+  width: 32px;
+  height: 32px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  border: none;
+  font-size: 1.2rem;
+}
+
+.aaron-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  background: var(--bg);
+}
+
+.aaron-msg {
+  max-width: 86%;
+  padding: 10px 13px;
+  border-radius: 14px;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.aaron-msg.bot {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  justify-self: start;
+  border-bottom-left-radius: 4px;
+}
+
+.aaron-msg.user {
+  background: #1034E6;
+  color: #FFFFFF;
+  justify-self: end;
+  border-bottom-right-radius: 4px;
+}
+
+.aaron-quick-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.aaron-chip {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--ink);
+  font-size: 0.73rem;
+  font-weight: 700;
+}
+
+.aaron-chip:hover {
+  border-color: #1034E6;
+  color: #1034E6;
+}
+
+.aaron-form {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.aaron-form input {
+  flex: 1;
+  padding: 9px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 0.85rem;
+}
+
+.aaron-send {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: #D4FF2A;
+  color: #141414;
+  font-weight: 900;
+}
+
+@media (max-width: 960px) {
+  .aurelia-hero-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .aurelia-stat-stack {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .aurelia-left .social-row,
+  .aurelia-cta-stack {
     justify-content: center;
   }
 }

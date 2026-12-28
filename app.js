@@ -253,51 +253,30 @@
     }
     window.__serviceSlideTimers = [];
 
-    // Render Services as Interactive Expandable Accordion (Jenny Scott Style + Auto-Flipping Images)
+    // Render Services (Aurelia Dark Charcoal + Cobalt Featured Card + Auto-Flipping Images)
     const srvGrid = document.getElementById('servicesGrid');
-    const activeSrvIdx = typeof window.__activeSrvIdx === 'number' && data.services[window.__activeSrvIdx] ? window.__activeSrvIdx : 0;
-
     srvGrid.innerHTML = data.services.map((s, idx) => {
       const imgs = getServiceImages(s);
-      const isExpanded = idx === activeSrvIdx;
-      const numLabel = String(idx + 1).padStart(2, '0') + '.';
+      const featuredClass = idx === 1 ? 'is-featured' : '';
       return `
-      <article class="service-row-card reveal ${isExpanded ? 'is-expanded' : ''}" data-srv-idx="${idx}" style="--delay: ${idx * 70}ms;">
-        <div class="service-row-head" role="button" tabindex="0" aria-expanded="${isExpanded}">
-          <div class="service-row-left">
-            <span class="service-row-num">${numLabel}</span>
-            <h3 class="service-row-title">${esc(s.title)}</h3>
-          </div>
-          <button type="button" class="service-row-arrow" data-open-modal="${idx}" aria-label="Open ${esc(s.title)} details" title="Open Full Showcase">&#8599;</button>
+      <article class="aurelia-srv-card reveal ${featuredClass}" data-srv-idx="${idx}" tabindex="0" role="button" style="--delay: ${idx * 80}ms;">
+        <div class="aurelia-srv-head">
+          <h3>${esc(s.title)}</h3>
+          <span class="aurelia-srv-arrow" aria-hidden="true">&#8599;</span>
         </div>
-        <div class="service-row-body">
-          <div class="service-row-inner">
-            <div class="service-row-info">
-              <div class="service-pill-tags">
-                ${(s.features || []).map((f) => `<span class="srv-pill-tag">${esc(f)}</span>`).join('')}
-              </div>
-              <p class="service-row-desc">${esc(s.desc)}</p>
-              <div class="service-row-actions">
-                <button type="button" class="btn btn-primary btn-sm" data-open-modal="${idx}">View Showcase &amp; Images &rarr;</button>
-                <span class="srv-meter-badge">${esc(s.meterLabel || 'Quality')}: ${Number(s.meterValue) || 95}%</span>
-              </div>
-            </div>
-            <div class="service-cover service-row-media" data-open-modal="${idx}" title="Click to open pop-up">
-              ${imgs.map((src, i) => `<img class="service-slide ${i === 0 ? 'active' : ''}" src="${esc(src)}" alt="${esc(s.title)} ${i + 1}" loading="lazy">`).join('')}
-              <span class="service-tag-float">${esc(s.tag)}</span>
-              ${imgs.length > 1 ? `<span class="service-count-pill">1 / ${imgs.length}</span>` : ''}
-              ${imgs.length > 1 ? `<div class="service-dots">${imgs.map((_, i) => `<span class="service-dot ${i === 0 ? 'active' : ''}"></span>`).join('')}</div>` : ''}
-            </div>
-          </div>
+        <p class="aurelia-srv-desc">${esc(s.desc)}</p>
+        <div class="service-cover aurelia-srv-media" data-slide-count="${imgs.length}">
+          ${imgs.map((src, i) => `<img class="service-slide ${i === 0 ? 'active' : ''}" src="${esc(src)}" alt="${esc(s.title)} ${i + 1}" loading="lazy">`).join('')}
+          <div class="service-cover-scrim"></div>
+          <span class="service-tag-float">${esc(s.tag)}</span>
+          ${imgs.length > 1 ? `<span class="service-count-pill">1 / ${imgs.length}</span>` : ''}
+          ${imgs.length > 1 ? `<div class="service-dots">${imgs.map((_, i) => `<span class="service-dot ${i === 0 ? 'active' : ''}"></span>`).join('')}</div>` : ''}
         </div>
       </article>
     `;
     }).join('');
 
-    const allRowCards = Array.from(srvGrid.querySelectorAll('.service-row-card'));
-
-    // Auto-flipping carousel for every service row with 2+ images
-    allRowCards.forEach((card, cardIdx) => {
+    srvGrid.querySelectorAll('.aurelia-srv-card').forEach((card, cardIdx) => {
       const slides = card.querySelectorAll('.service-slide');
       if (slides.length > 1) {
         const dots = card.querySelectorAll('.service-dot');
@@ -319,39 +298,12 @@
         window.__serviceSlideTimers.push(timer);
       }
 
-      // Expand / collapse accordion row on header click
-      const head = card.querySelector('.service-row-head');
-      const toggleRow = () => {
-        const wasOpen = card.classList.contains('is-expanded');
-        allRowCards.forEach((other) => {
-          other.classList.remove('is-expanded');
-          other.querySelector('.service-row-head').setAttribute('aria-expanded', 'false');
-        });
-        if (!wasOpen) {
-          card.classList.add('is-expanded');
-          head.setAttribute('aria-expanded', 'true');
-          window.__activeSrvIdx = cardIdx;
-        }
-      };
-
-      head.addEventListener('click', (e) => {
-        if (e.target.closest('[data-open-modal]')) return;
-        toggleRow();
-      });
-      head.addEventListener('keydown', (e) => {
+      card.addEventListener('click', () => openServiceModal(data.services[cardIdx]));
+      card.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
-          toggleRow();
+          openServiceModal(data.services[cardIdx]);
         }
-      });
-    });
-
-    // Open Material 3 Service Showcase Pop-Up Modal on arrow/button/image click
-    srvGrid.querySelectorAll('[data-open-modal]').forEach((el) => {
-      el.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const idx = Number(el.getAttribute('data-open-modal'));
-        openServiceModal(data.services[idx]);
       });
     });
 
@@ -1287,6 +1239,84 @@
       if (e.key === 'ArrowRight') renderLightbox(lbIndex + 1);
     }
   });
+
+  // ==========================================================================
+  // Aaron AI Assistant Widget
+  // ==========================================================================
+  const aaronPanel = document.getElementById('aaronPanel');
+  const aaronToggle = document.getElementById('aaronToggle');
+  const aaronClose = document.getElementById('aaronClose');
+  const aaronMessages = document.getElementById('aaronMessages');
+  const aaronForm = document.getElementById('aaronForm');
+  const aaronInput = document.getElementById('aaronInput');
+
+  function addAaronMsg(text, sender) {
+    if (!aaronMessages) return;
+    const div = document.createElement('div');
+    div.className = `aaron-msg ${sender}`;
+    div.textContent = text;
+    aaronMessages.appendChild(div);
+    aaronMessages.scrollTop = aaronMessages.scrollHeight;
+  }
+
+  function getAaronReply(q) {
+    const low = q.toLowerCase();
+    const srvs = publishedData.services || [];
+    const pr = publishedData.profile;
+
+    if (low.includes('network') || low.includes('cisco') || low.includes('it') || low.includes('tech')) {
+      return `Ernest is certified in CISCO Networking and Hardware Basics. He handles router & switch setup, LAN/Wi-Fi infrastructure, hardware/software maintenance, and rapid IT troubleshooting. You can tap the "Networking & IT Support" card to view full details!`;
+    }
+    if (low.includes('content') || low.includes('creat') || low.includes('writ')) {
+      return `Ernest is a Content Creator & Writer! He creates social media reels/content, brand storytelling, campaign scripting, and motivational media. Check out his "Content Creation & Writing" service card for examples.`;
+    }
+    if (low.includes('design') || low.includes('logo') || low.includes('flyer') || low.includes('portfolio')) {
+      return `Ernest has ${publishedData.designs.length} featured designs in his portfolio—including food & beverage flyers, packaging, event posters, and brand identities. Scroll to the Selected Designs section or click any card to inspect it in full!`;
+    }
+    if (low.includes('va') || low.includes('virtual') || low.includes('assistant') || low.includes('admin')) {
+      return `Ernest is an ALX-certified Virtual Assistant offering administrative management, email & calendar coordination, content scheduling, and client communication.`;
+    }
+    if (low.includes('hire') || low.includes('contact') || low.includes('email') || low.includes('whatsapp') || low.includes('price') || low.includes('book')) {
+      return `You can hire Ernest directly via WhatsApp at ${pr.phone} or email ${pr.email}. He is based in ${pr.location} and works with clients worldwide!`;
+    }
+    if (low.includes('service') || low.includes('offer') || low.includes('do')) {
+      return `Ernest currently offers ${srvs.length} core services: ${srvs.map((s) => s.title).join(', ')}. Tap any service card to see its flipping gallery and book directly!`;
+    }
+    return `Hi! I'm Aaron, Ernest's AI assistant. Ernest specializes in Graphic Design, Content Creation, Technical IT & Cisco Networking, and Virtual Assistance. Ask me about any of his services, designs, or how to hire him!`;
+  }
+
+  if (aaronToggle && aaronPanel) {
+    addAaronMsg("Hi! I'm Aaron, Ernest's AI assistant. Ask me about his Graphic Design, Content Creation, Technical IT, or how to hire him!", 'bot');
+
+    aaronToggle.addEventListener('click', () => {
+      const open = !aaronPanel.classList.contains('open');
+      aaronPanel.classList.toggle('open', open);
+      aaronPanel.setAttribute('aria-hidden', String(!open));
+      if (open && aaronInput) aaronInput.focus();
+    });
+
+    aaronClose.addEventListener('click', () => {
+      aaronPanel.classList.remove('open');
+      aaronPanel.setAttribute('aria-hidden', 'true');
+    });
+
+    document.querySelectorAll('.aaron-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const q = chip.getAttribute('data-q');
+        addAaronMsg(q, 'user');
+        setTimeout(() => addAaronMsg(getAaronReply(q), 'bot'), 260);
+      });
+    });
+
+    aaronForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const q = aaronInput.value.trim();
+      if (!q) return;
+      aaronInput.value = '';
+      addAaronMsg(q, 'user');
+      setTimeout(() => addAaronMsg(getAaronReply(q), 'bot'), 260);
+    });
+  }
 
   renderPublicSite(publishedData);
   syncAdminBar();

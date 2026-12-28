@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Ernest Boakye — Graphic Designer, Content Creator &amp; Technical IT Expert</title>
   <meta name="description" content="Portfolio of Ernest Boakye: Graphic Design, Content Creation, Technical IT &amp; Cisco Networking, and Virtual Assistance based in Accra, Ghana.">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F59E0B'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%2314110E' font-family='sans-serif' font-weight='800' font-size='28'%3EEB%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231034E6'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23D4FF2A' font-family='sans-serif' font-weight='800' font-size='28'%3EEB%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -21,35 +21,37 @@
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <!-- Floating Dark Pill Navigation -->
+  <!-- Top Navigation (Aurelia Cobalt Header) -->
   <header class="navbar" id="navbar">
-    <div class="container">
-      <div class="nav-pill-shell">
-        <a href="#home" class="brand" aria-label="Ernest Boakye Home">
-          <span class="brand-mark"><img id="brandLogoImg" src="assets/ernest-portrait.jpg" alt="Ernest Boakye Logo"></span>
-          <span>Ernest.</span>
+    <div class="container nav-inner">
+      <a href="#home" class="brand" aria-label="Ernest Boakye Home">
+        <span class="brand-mark"><img id="brandLogoImg" src="assets/ernest-portrait.jpg" alt="Ernest Boakye Logo"></span>
+        <span>ERNEST.</span>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="#home" class="nav-link active">Home</a></li>
+          <li><a href="#services" class="nav-link">Services</a></li>
+          <li><a href="#designs" class="nav-link">Portfolio</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#testimonials" class="nav-link">Reviews</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle color theme" title="Toggle Light/Dark Mode">
+          <svg id="iconSun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg id="iconMoon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <a href="https://wa.me/233501836303" target="_blank" rel="noopener" class="nav-cta">
+          <span class="nav-phone-dot">+</span>
+          <span>+233 50 183 6303</span>
         </a>
-
-        <nav aria-label="Primary Navigation">
-          <ul class="nav-links">
-            <li><a href="#home" class="nav-link active">Home</a></li>
-            <li><a href="#services" class="nav-link">Services</a></li>
-            <li><a href="#designs" class="nav-link">Projects</a></li>
-            <li><a href="#about" class="nav-link">About Me</a></li>
-            <li><a href="#testimonials" class="nav-link">Testimonials</a></li>
-          </ul>
-        </nav>
-
-        <div class="nav-actions">
-          <button class="icon-btn" id="themeToggle" aria-label="Toggle color theme" title="Toggle Light/Dark Mode">
-            <svg id="iconSun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-            <svg id="iconMoon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-          </button>
-          <a href="#contact" class="nav-cta">Let's Talk</a>
-          <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Open menu">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-          </button>
-        </div>
+        <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Open menu">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
       </div>
     </div>
   </header>
@@ -61,160 +63,138 @@
     </button>
     <a href="#home">Home</a>
     <a href="#services">Services</a>
-    <a href="#designs">Projects</a>
-    <a href="#about">About Me</a>
-    <a href="#testimonials">Testimonials</a>
-    <a href="#contact">Let's Talk</a>
+    <a href="#designs">Portfolio</a>
+    <a href="#about">About</a>
+    <a href="#testimonials">Reviews</a>
+    <a href="#contact">Contact</a>
   </div>
 
   <main>
-    <!-- Hero Section (Jenny-Style Centered Editorial Showcase) -->
-    <section id="home" class="hero">
+    <!-- Hero Section (Aurelia Cobalt Blue + Acid Lime Studio) -->
+    <section id="home" class="hero aurelia-hero">
       <div class="container">
-        <div class="hero-top-center reveal" style="--delay: 40ms;">
-          <div class="eyebrow-pill">
-            <span class="status-dot"></span>
-            <span id="heroLocation">Accra, Ghana &bull; Available Worldwide</span>
-          </div>
-          <div class="hero-headline-row">
-            <h1 class="hero-title" id="heroTitle">
-              I'm <span class="accent-word">Ernest Boakye</span>
-            </h1>
-            <a href="#contact" class="hire-stamp" aria-label="Hire Ernest Boakye">
-              <span class="hire-stamp-ring">HIRE ME &bull; HIRE ME &bull;</span>
-              <span class="hire-stamp-arrow">&rarr;</span>
-            </a>
-          </div>
-          <p class="hero-subtitle-line">
-            <span id="roleDynamic" class="role-dynamic">Graphic Designer</span> &bull; Content Creator &bull; Technical IT Specialist
-          </p>
-        </div>
-
-        <div class="hero-3col-showcase">
-          <!-- Left: Socials + Client Trust -->
-          <div class="hero-side-left reveal" style="--delay: 100ms;">
-            <div class="side-label">Follow Me On</div>
-            <div class="social-circles">
-              <a href="https://www.behance.net/ernestboakye5" target="_blank" rel="noopener" class="social-circle" title="Behance">Be</a>
-              <a href="https://www.instagram.com/ernestotrends?igsh=MXFvYzUyYWF0eGJ2" target="_blank" rel="noopener" class="social-circle" title="Instagram">IG</a>
-              <a href="https://www.tiktok.com/@ernestomyguy?_r=1&_t=ZS-9CTMWc68ziA" target="_blank" rel="noopener" class="social-circle" title="TikTok">TT</a>
-              <a href="https://x.com/erne34888" target="_blank" rel="noopener" class="social-circle" title="X / Twitter">X</a>
+        <div class="aurelia-hero-grid">
+          <!-- Left Stats & Trust -->
+          <div class="aurelia-left reveal" style="--delay: 40ms;">
+            <div class="eyebrow aurelia-eyebrow">
+              <span class="status-dot"></span>
+              <span id="heroLocation">Accra, Ghana &bull; Available Worldwide</span>
             </div>
-            <div class="trust-badge-block">
-              <strong id="heroStatBadge">50+ Projects</strong>
-              <span>30+ Happy Clients (5.0 / 5)</span>
+            <div class="aurelia-stat-stack">
+              <div class="aurelia-stat">
+                <strong id="heroStatBadge">50+</strong>
+                <span>Projects Completed</span>
+              </div>
+              <div class="aurelia-stat">
+                <strong>30+</strong>
+                <span>Happy Clients</span>
+              </div>
+              <div class="aurelia-stat">
+                <strong>5+</strong>
+                <span>Years Experience</span>
+              </div>
+            </div>
+            <div class="social-row" style="margin-top: 14px;">
+              <a href="https://www.behance.net/ernestboakye5" target="_blank" rel="noopener" class="social-pill aurelia-pill">Behance</a>
+              <a href="https://www.instagram.com/ernestotrends?igsh=MXFvYzUyYWF0eGJ2" target="_blank" rel="noopener" class="social-pill aurelia-pill">Instagram</a>
+              <a href="https://www.tiktok.com/@ernestomyguy?_r=1&_t=ZS-9CTMWc68ziA" target="_blank" rel="noopener" class="social-pill aurelia-pill">TikTok</a>
             </div>
           </div>
 
-          <!-- Center: Portrait + Overlapping Dual Pill CTAs -->
-          <div class="hero-center-portrait reveal" style="--delay: 150ms;">
-            <div class="portrait-arch" id="portraitFrame">
+          <!-- Center: Huge Lime Display Type + Ernest Portrait -->
+          <div class="aurelia-center reveal" style="--delay: 100ms;">
+            <div class="aurelia-bg-word" aria-hidden="true">
+              <span>CREATIVE</span>
+              <span>STUDIO</span>
+            </div>
+            <div class="aurelia-portrait-wrap" id="portraitFrame">
               <div class="orbit-ring" aria-hidden="true"></div>
-              <img class="portrait-avatar" id="heroAvatar" src="assets/ernest-portrait.jpg" alt="Ernest Boakye Portrait">
+              <img class="portrait-avatar aurelia-avatar" id="heroAvatar" src="assets/ernest-portrait.jpg" alt="Ernest Boakye Portrait">
             </div>
-            <div class="hero-dual-pill">
-              <a href="#designs" class="pill-btn-gold">
-                Portfolio
-                <span class="pill-circle-dark">&rarr;</span>
-              </a>
-              <a href="#contact" class="pill-btn-white">Hire Me</a>
+            <h1 class="aurelia-main-title" id="heroTitle">
+              ERNEST <span class="lime-text">BOAKYE</span>
+            </h1>
+            <div class="role-rotator aurelia-rotator">
+              <span id="roleDynamic" class="role-dynamic">Graphic Designer</span>
+              <span>&bull; Content Creator &bull; Technical IT</span>
             </div>
           </div>
 
-          <!-- Right: Quote + Skill Tags -->
-          <div class="hero-side-right reveal" style="--delay: 200ms;">
-            <div class="mini-quote">
-              <span class="mini-quote-mark">&ldquo;</span>
-              <p id="heroDesc"></p>
-            </div>
-            <div class="skill-tags-wrap" id="heroSkillTags">
-              <span class="skill-tag dark">Graphic Design</span>
-              <span class="skill-tag gold">Content Creator</span>
-              <span class="skill-tag dark">Technical IT</span>
-              <span class="skill-tag gold">Cisco Networking</span>
-              <span class="skill-tag dark">Virtual Assistant</span>
+          <!-- Right: Bio + Get Started -->
+          <div class="aurelia-right reveal" style="--delay: 160ms;">
+            <div class="aurelia-spark" aria-hidden="true">&#10022;</div>
+            <p class="hero-desc aurelia-desc" id="heroDesc"></p>
+            <div class="aurelia-cta-stack">
+              <a href="#designs" class="btn btn-lime">
+                Explore Portfolio &rarr;
+              </a>
+              <a href="#contact" class="btn btn-hero-ghost">
+                Get Started &rarr;
+              </a>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Dark Marquee Strip -->
-      <div class="marquee-wrap" aria-hidden="true">
+      <!-- Tilted Acid Lime Marquee Strip -->
+      <div class="marquee-wrap aurelia-marquee" aria-hidden="true">
         <div class="marquee-track">
-          <span class="marquee-item"><span class="marquee-star">&#10022;</span>Graphic Design</span>
-          <span class="marquee-item"><span class="marquee-star">&#10022;</span>Content Creator</span>
-          <span class="marquee-item"><span class="marquee-star">&#10022;</span>Technical IT Support</span>
-          <span class="marquee-item"><span class="marquee-star">&#10022;</span>Cisco Networking</span>
-          <span class="marquee-item"><span class="marquee-star">&#10022;</span>Virtual Assistant</span>
-          <span class="marquee-item"><span class="marquee-star">&#10022;</span>Brand Identity</span>
-          <span class="marquee-item"><span class="marquee-star">&#10022;</span>Graphic Design</span>
-          <span class="marquee-item"><span class="marquee-star">&#10022;</span>Content Creator</span>
-          <span class="marquee-item"><span class="marquee-star">&#10022;</span>Technical IT Support</span>
-          <span class="marquee-item"><span class="marquee-star">&#10022;</span>Cisco Networking</span>
-          <span class="marquee-item"><span class="marquee-star">&#10022;</span>Virtual Assistant</span>
-          <span class="marquee-item"><span class="marquee-star">&#10022;</span>Brand Identity</span>
+          <span class="marquee-item"><span class="marquee-star">+</span>Graphic Design</span>
+          <span class="marquee-item"><span class="marquee-star">+</span>Content Creator</span>
+          <span class="marquee-item"><span class="marquee-star">+</span>Technical IT Support</span>
+          <span class="marquee-item"><span class="marquee-star">+</span>Cisco Networking</span>
+          <span class="marquee-item"><span class="marquee-star">+</span>Virtual Assistant</span>
+          <span class="marquee-item"><span class="marquee-star">+</span>Brand Identity</span>
+          <span class="marquee-item"><span class="marquee-star">+</span>Graphic Design</span>
+          <span class="marquee-item"><span class="marquee-star">+</span>Content Creator</span>
+          <span class="marquee-item"><span class="marquee-star">+</span>Technical IT Support</span>
+          <span class="marquee-item"><span class="marquee-star">+</span>Cisco Networking</span>
+          <span class="marquee-item"><span class="marquee-star">+</span>Virtual Assistant</span>
+          <span class="marquee-item"><span class="marquee-star">+</span>Brand Identity</span>
         </div>
       </div>
     </section>
 
-    <!-- Services Section (Interactive Expandable Accordion + Auto-Flipping Images) -->
-    <section id="services" class="section">
+    <!-- Services Section (Aurelia Dark Charcoal + Cobalt Featured Card + Auto-Flipping Images) -->
+    <section id="services" class="section aurelia-services-section">
       <div class="container">
         <div class="section-head reveal">
           <div>
-            <span class="section-kicker">My Services</span>
-            <h2 class="section-title">How I Bring <span class="accent-word">Ideas to Life</span></h2>
+            <span class="section-kicker lime-kicker">&#10022; What I Do</span>
+            <h2 class="section-title" style="color:#FFFFFF;">DESIGNING FOR SEAMLESS &amp; IMPACTFUL RESULTS.</h2>
           </div>
-          <a href="#contact" class="btn-pill-combo">
-            <span class="btn-pill-gold">Request a Service</span>
-            <span class="btn-pill-circle">&rarr;</span>
-          </a>
+          <a href="#contact" class="btn btn-lime btn-sm">All Services &rarr;</a>
         </div>
 
-        <div class="services-accordion" id="servicesGrid"></div>
+        <div class="services-grid aurelia-services-grid" id="servicesGrid"></div>
       </div>
     </section>
 
-    <!-- Dark About Section ("Who is Ernest Boakye?") -->
-    <section id="about" class="section about-dark-section">
-      <div class="container about-dark-grid">
-        <div class="about-visual reveal">
-          <div class="about-gold-backdrop">
-            <img src="assets/ernest-portrait.jpg" alt="Ernest Boakye" class="about-cutout-img">
-          </div>
-          <div class="about-floating-pills">
-            <span class="skill-tag dark">Graphic Design</span>
-            <span class="skill-tag gold">Content Creator</span>
-            <span class="skill-tag dark">Technical IT</span>
-            <span class="skill-tag gold">Cisco Networking</span>
-            <span class="skill-tag dark">Virtual Assistant</span>
-          </div>
-        </div>
-
-        <div class="about-copy reveal" style="--delay: 120ms;">
-          <span class="section-kicker">About Me</span>
-          <h2 class="section-title" style="color:#FFFFFF; margin-bottom:16px;">
-            Who is <span class="accent-word">Ernest Boakye?</span>
-          </h2>
+    <!-- About Section (Aurelia Light Stone "Who I Am — Creativity Meets Strategy") -->
+    <section id="about" class="section aurelia-about-section">
+      <div class="container about-grid">
+        <div class="about-copy reveal">
+          <span class="section-kicker">&#10022; Who I Am</span>
+          <h2 class="section-title" style="margin-bottom: 16px;">CREATIVITY MEETS <span class="cobalt-text">STRATEGY.</span></h2>
           <p id="aboutBio1"></p>
           <p id="aboutBio2"></p>
 
           <div class="certs-grid">
-            <div class="cert-card dark-cert">
+            <div class="cert-card">
               <div class="cert-icon">CIS</div>
               <div>
                 <strong>CISCO Networking</strong>
                 <span>Network &amp; Switch Support</span>
               </div>
             </div>
-            <div class="cert-card dark-cert">
+            <div class="cert-card">
               <div class="cert-icon">HW</div>
               <div>
                 <strong>CISCO Hardware</strong>
-                <span>Hardware &amp; Technical IT</span>
+                <span>Technical IT Support</span>
               </div>
             </div>
-            <div class="cert-card dark-cert">
+            <div class="cert-card">
               <div class="cert-icon">ALX</div>
               <div>
                 <strong>ALX Africa</strong>
@@ -223,24 +203,25 @@
             </div>
           </div>
 
-          <div class="about-actions-row">
-            <a id="heroCvLink" href="https://docs.google.com/document/d/1373iipCDg1QybuY1lAdkcWVq2ZpEyH8f6VcVw_jtUcI/edit?usp=sharing" target="_blank" rel="noopener" class="btn-pill-combo">
-              <span class="btn-pill-dark">Download / View CV</span>
-              <span class="btn-pill-circle gold">&rarr;</span>
+          <div style="margin-top: 22px; display:flex; flex-wrap:wrap; gap:12px;">
+            <a id="heroCvLink" href="https://docs.google.com/document/d/1373iipCDg1QybuY1lAdkcWVq2ZpEyH8f6VcVw_jtUcI/edit?usp=sharing" target="_blank" rel="noopener" class="btn btn-primary">
+              Download / View CV &rarr;
             </a>
-            <div class="stats-inline" id="statsPanel"></div>
+            <a href="#contact" class="btn btn-secondary">Hire Me</a>
           </div>
         </div>
+
+        <div class="stats-panel reveal" style="--delay: 140ms;" id="statsPanel"></div>
       </div>
     </section>
 
-    <!-- Selected Designs / Projects Section -->
-    <section id="designs" class="section">
+    <!-- Selected Designs / Portfolio Section -->
+    <section id="designs" class="section aurelia-designs-section">
       <div class="container">
         <div class="section-head reveal">
           <div>
-            <span class="section-kicker">Portfolio Showcase</span>
-            <h2 class="section-title">Selected <span class="accent-word">Graphic Designs</span></h2>
+            <span class="section-kicker">&#10022; Portfolio Showcase</span>
+            <h2 class="section-title">SELECTED <span class="cobalt-text">DESIGNS</span></h2>
           </div>
           <p class="section-sub">
             Click any design to inspect it in full detail. Filter by industry to explore flyers, product packaging, and brand campaigns.
@@ -257,10 +238,10 @@
       <div class="container">
         <div class="section-head reveal">
           <div>
-            <span class="section-kicker">Client Feedback</span>
-            <h2 class="section-title">Trusted by <span class="accent-word">Growing Brands</span></h2>
+            <span class="section-kicker">&#10022; Client Feedback</span>
+            <h2 class="section-title">WHAT CLIENTS <span class="cobalt-text">SAY</span></h2>
           </div>
-          <p class="section-sub">Real words from founders and business owners across graphic design, content creation, and technical support.</p>
+          <p class="section-sub">Real words from founders and business owners across graphic design, content creation, and technical IT support.</p>
         </div>
         <div class="testimonials-grid" id="testimonialsGrid"></div>
       </div>
@@ -271,8 +252,8 @@
       <div class="container">
         <div class="section-head reveal">
           <div>
-            <span class="section-kicker">Get In Touch</span>
-            <h2 class="section-title">Let's Build Something <span class="accent-word">Memorable</span></h2>
+            <span class="section-kicker">&#10022; Get In Touch</span>
+            <h2 class="section-title">LET'S CREATE SOMETHING <span class="cobalt-text">EXTRAORDINARY</span></h2>
           </div>
           <p class="section-sub">Need a graphic design, content creator, technical IT/networking setup, or virtual assistant? Reach out directly.</p>
         </div>
@@ -361,6 +342,37 @@
       </div>
     </div>
   </footer>
+
+  <!-- Aaron AI Assistant Widget -->
+  <div class="aaron-widget" id="aaronWidget">
+    <div class="aaron-panel" id="aaronPanel" aria-hidden="true">
+      <div class="aaron-head">
+        <div class="aaron-head-info">
+          <span class="aaron-avatar">A</span>
+          <div>
+            <strong>Aaron &mdash; AI Assistant</strong>
+            <span>Ask about Ernest's services, IT &amp; designs</span>
+          </div>
+        </div>
+        <button type="button" class="icon-btn aaron-close" id="aaronClose" aria-label="Close Aaron AI">&times;</button>
+      </div>
+      <div class="aaron-messages" id="aaronMessages"></div>
+      <div class="aaron-quick-chips" id="aaronChips">
+        <button type="button" class="aaron-chip" data-q="What services does Ernest offer?">Services</button>
+        <button type="button" class="aaron-chip" data-q="Tell me about Networking and Technical IT">Technical IT</button>
+        <button type="button" class="aaron-chip" data-q="Tell me about Content Creation">Content Creator</button>
+        <button type="button" class="aaron-chip" data-q="How can I hire Ernest?">Hire Ernest</button>
+      </div>
+      <form class="aaron-form" id="aaronForm">
+        <input type="text" id="aaronInput" placeholder="Ask Aaron anything..." autocomplete="off" required>
+        <button type="submit" class="aaron-send" aria-label="Send">&rarr;</button>
+      </form>
+    </div>
+    <button type="button" class="aaron-fab" id="aaronToggle" aria-label="Chat with Aaron AI Assistant">
+      <span class="aaron-fab-dot"></span>
+      <span>Ask Aaron AI</span>
+    </button>
+  </div>
 
   <button class="back-to-top" id="backToTop" aria-label="Back to top">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
