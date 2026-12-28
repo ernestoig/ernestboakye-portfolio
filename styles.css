@@ -191,6 +191,32 @@ button { font-family: inherit; cursor: pointer; }
 [data-theme="dark"] .brand-mark { color: #0E0F11; }
 .brand:hover .brand-mark { transform: rotate(-8deg) scale(1.08); }
 
+.navbar:not(.scrolled) .brand {
+  color: #FFFFFF;
+}
+
+.navbar:not(.scrolled) .nav-links {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.navbar:not(.scrolled) .nav-link {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.navbar:not(.scrolled) .nav-link:hover,
+.navbar:not(.scrolled) .nav-link.active {
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.navbar:not(.scrolled) .icon-btn {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.24);
+  color: #FFFFFF;
+}
+
 .nav-links {
   display: flex;
   align-items: center;
@@ -240,18 +266,18 @@ button { font-family: inherit; cursor: pointer; }
 .nav-cta {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 10px 18px;
+  gap: 10px;
+  padding: 7px 8px 7px 16px;
   border-radius: 999px;
-  background: var(--ink);
-  color: var(--bg);
-  font-size: 0.875rem;
-  font-weight: 600;
+  background: #FFFFFF;
+  color: #1E140D;
+  font-size: 0.85rem;
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
   transition: transform 0.25s var(--ease-spring), background-color 0.25s ease;
 }
 
-.nav-cta:hover { transform: translateY(-2px); background: var(--teal); color: #FFFFFF; }
-[data-theme="dark"] .nav-cta:hover { color: #0E0F11; }
+.nav-cta:hover { transform: translateY(-2px); background: #FAF5EE; }
 
 .menu-toggle { display: none; }
 
@@ -2016,18 +2042,29 @@ button { font-family: inherit; cursor: pointer; }
    3-Column Atmospheric Espresso-Caramel Agency Hero + Trusted + Approach
    ========================================================================== */
 .hero {
-  padding-top: calc(var(--nav-h) + clamp(14px, 2.5vw, 28px));
+  padding-top: 0;
   padding-bottom: 0;
 }
 
+.hero > .container {
+  width: 100%;
+  max-width: 100%;
+}
+
 .hero-stage {
-  background: radial-gradient(circle at 22% 18%, #C47B2B 0%, #6A3312 38%, #1C0F08 82%, #130A05 100%);
+  background: radial-gradient(circle at 24% 20%, #C47B2B 0%, #6A3312 40%, #1C0F08 84%, #130A05 100%);
   color: #FAF5EE;
-  border-radius: clamp(22px, 3vw, 34px);
-  padding: clamp(24px, 4vw, 52px) clamp(20px, 3.8vw, 48px) clamp(22px, 3vw, 34px);
-  box-shadow: 0 28px 68px rgba(20, 10, 5, 0.28);
+  border-radius: 0 0 clamp(26px, 4vw, 44px) clamp(26px, 4vw, 44px);
+  padding: calc(var(--nav-h) + clamp(24px, 4vw, 48px)) clamp(18px, 4vw, 56px) clamp(26px, 3.5vw, 40px);
+  box-shadow: 0 28px 68px rgba(20, 10, 5, 0.34);
   position: relative;
   overflow: hidden;
+}
+
+.hero-3col,
+.hero-pillars {
+  width: min(1200px, 100%);
+  margin-inline: auto;
 }
 
 .hero-stage::before {
