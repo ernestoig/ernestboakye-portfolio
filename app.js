@@ -253,33 +253,36 @@
     }
     window.__serviceSlideTimers = [];
 
-    // Render Services (Aurelia Dark Charcoal + Cobalt Featured Card + Auto-Flipping Images)
+    // Render Services (Cinematic Full-Bleed Overlay Cards + Auto-Flipping Images)
     const srvGrid = document.getElementById('servicesGrid');
     srvGrid.innerHTML = data.services.map((s, idx) => {
       const imgs = getServiceImages(s);
-      const featuredClass = idx === 1 ? 'is-featured' : '';
       return `
-      <article class="aurelia-srv-card reveal ${featuredClass}" data-srv-idx="${idx}" tabindex="0" role="button" style="--delay: ${idx * 80}ms;">
-        <div class="aurelia-srv-head">
-          <h3>${esc(s.title)}</h3>
-          <span class="aurelia-srv-arrow" aria-hidden="true">&#8599;</span>
-        </div>
-        <p class="aurelia-srv-desc">${esc(s.desc)}</p>
-        <div class="service-cover aurelia-srv-media" data-slide-count="${imgs.length}">
+      <article class="padel-srv-card reveal" data-srv-idx="${idx}" tabindex="0" role="button" style="--delay: ${idx * 80}ms;">
+        <div class="padel-srv-bg" data-slide-count="${imgs.length}">
           ${imgs.map((src, i) => `<img class="service-slide ${i === 0 ? 'active' : ''}" src="${esc(src)}" alt="${esc(s.title)} ${i + 1}" loading="lazy">`).join('')}
-          <div class="service-cover-scrim"></div>
-          <span class="service-tag-float">${esc(s.tag)}</span>
-          ${imgs.length > 1 ? `<span class="service-count-pill">1 / ${imgs.length}</span>` : ''}
-          ${imgs.length > 1 ? `<div class="service-dots">${imgs.map((_, i) => `<span class="service-dot ${i === 0 ? 'active' : ''}"></span>`).join('')}</div>` : ''}
+        </div>
+        <div class="padel-srv-top">
+          <span class="padel-srv-dots" aria-hidden="true">&#9679;&#9679;&#9679;</span>
+          <span class="padel-srv-book">EXPLORE SERVICE &#8599;</span>
+        </div>
+        <div class="padel-srv-mid">
+          <strong>${Number(s.meterValue) || 95}%</strong>
+          <span>${esc(s.meterLabel || 'Quality')}</span>
+        </div>
+        <div class="padel-srv-bottom">
+          <span class="service-count-pill" style="position:static; display:inline-block; margin-bottom:6px;">${esc(s.tag)}${imgs.length > 1 ? ` &bull; 1 / ${imgs.length}` : ''}</span>
+          <h3>${esc(s.title)}</h3>
+          <p>${esc(s.desc)}</p>
         </div>
       </article>
     `;
     }).join('');
 
-    srvGrid.querySelectorAll('.aurelia-srv-card').forEach((card, cardIdx) => {
+    srvGrid.querySelectorAll('.padel-srv-card').forEach((card, cardIdx) => {
       const slides = card.querySelectorAll('.service-slide');
+      const s = data.services[cardIdx];
       if (slides.length > 1) {
-        const dots = card.querySelectorAll('.service-dot');
         const pill = card.querySelector('.service-count-pill');
         let cur = 0;
         let paused = false;
@@ -289,11 +292,9 @@
         const timer = setInterval(() => {
           if (paused) return;
           slides[cur].classList.remove('active');
-          if (dots[cur]) dots[cur].classList.remove('active');
           cur = (cur + 1) % slides.length;
           slides[cur].classList.add('active');
-          if (dots[cur]) dots[cur].classList.add('active');
-          if (pill) pill.textContent = `${cur + 1} / ${slides.length}`;
+          if (pill) pill.textContent = `${s.tag} • ${cur + 1} / ${slides.length}`;
         }, 2600 + (cardIdx * 400));
         window.__serviceSlideTimers.push(timer);
       }
