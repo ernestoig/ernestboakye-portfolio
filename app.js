@@ -44,6 +44,14 @@
         title: 'Graphic Design & Branding',
         desc: 'High-converting flyers, brand identities, packaging, and campaign visuals engineered to capture attention at first glance.',
         image: 'assets/service-design.jpg',
+        images: [
+          'assets/service-design.jpg',
+          'assets/sisi-pop.jpg',
+          'assets/chop-slow.png',
+          'assets/name12-juice.png',
+          'assets/ridex-arena.png',
+          'assets/sharp-minds.png'
+        ],
         icon: 'pen',
         meterLabel: 'Client Satisfaction',
         meterValue: 96,
@@ -61,6 +69,7 @@
         title: 'Networking & IT Support',
         desc: 'Cisco-certified network setup, router & switch configuration, Wi-Fi optimization, and proactive hardware/software troubleshooting.',
         image: 'assets/service-networking.jpg',
+        images: ['assets/service-networking.jpg'],
         icon: 'network',
         meterLabel: 'Uptime & Resolution',
         meterValue: 95,
@@ -78,6 +87,7 @@
         title: 'Virtual Assistant Services',
         desc: 'ALX-trained executive support, inbox & calendar mastery, and digital content operations that give founders their time back.',
         image: 'assets/service-va.jpg',
+        images: ['assets/service-va.jpg'],
         icon: 'headset',
         meterLabel: 'On-Time Delivery',
         meterValue: 98,
@@ -214,14 +224,28 @@
     document.getElementById('contactPhoneText').textContent = p.phone;
     document.getElementById('contactLocationText').textContent = p.location;
 
-    // Render Services
+    function getServiceImages(s) {
+      if (Array.isArray(s.images) && s.images.length) return s.images;
+      return [s.image || 'assets/service-design.jpg'];
+    }
+
+    if (window.__serviceSlideTimers) {
+      window.__serviceSlideTimers.forEach((t) => clearInterval(t));
+    }
+    window.__serviceSlideTimers = [];
+
+    // Render Services with Multi-Image Auto-Flipping Carousel
     const srvGrid = document.getElementById('servicesGrid');
-    srvGrid.innerHTML = data.services.map((s, idx) => `
+    srvGrid.innerHTML = data.services.map((s, idx) => {
+      const imgs = getServiceImages(s);
+      return `
       <article class="service-card reveal" style="--delay: ${idx * 90}ms; --target-width: ${Number(s.meterValue) || 95}%;">
-        <div class="service-cover">
-          <img src="${esc(s.image)}" alt="${esc(s.title)}" loading="lazy">
+        <div class="service-cover" data-slide-count="${imgs.length}">
+          ${imgs.map((src, i) => `<img class="service-slide ${i === 0 ? 'active' : ''}" src="${esc(src)}" alt="${esc(s.title)} ${i + 1}" loading="lazy">`).join('')}
           <div class="service-cover-scrim"></div>
           <span class="service-tag-float">${esc(s.tag)}</span>
+          ${imgs.length > 1 ? `<span class="service-count-pill">1 / ${imgs.length}</span>` : ''}
+          ${imgs.length > 1 ? `<div class="service-dots">${imgs.map((_, i) => `<span class="service-dot ${i === 0 ? 'active' : ''}"></span>`).join('')}</div>` : ''}
         </div>
         <div class="service-body">
           <div class="service-top">
@@ -240,7 +264,31 @@
           <span class="service-view-more">View more &rarr;</span>
         </div>
       </article>
-    `).join('');
+    `;
+    }).join('');
+
+    // Start continuous auto-flipping for services with 2+ images
+    srvGrid.querySelectorAll('.service-card').forEach((card, cardIdx) => {
+      const slides = card.querySelectorAll('.service-slide');
+      if (slides.length <= 1) return;
+      const dots = card.querySelectorAll('.service-dot');
+      const pill = card.querySelector('.service-count-pill');
+      let cur = 0;
+      let paused = false;
+      card.addEventListener('pointerenter', () => { paused = true; });
+      card.addEventListener('pointerleave', () => { paused = false; });
+
+      const timer = setInterval(() => {
+        if (paused) return;
+        slides[cur].classList.remove('active');
+        if (dots[cur]) dots[cur].classList.remove('active');
+        cur = (cur + 1) % slides.length;
+        slides[cur].classList.add('active');
+        if (dots[cur]) dots[cur].classList.add('active');
+        if (pill) pill.textContent = `${cur + 1} / ${slides.length}`;
+      }, 2800 + (cardIdx * 450));
+      window.__serviceSlideTimers.push(timer);
+    });
 
     // Material Ripple + Spotlight + 3D Tilt + Service Showcase Pop-Up Modal
     const isFinePointer = window.matchMedia('(pointer: fine)').matches;
@@ -440,13 +488,35 @@
   const smMeterLabel = document.getElementById('smMeterLabel');
   const smMeterVal = document.getElementById('smMeterVal');
   const smMeterFill = document.getElementById('smMeterFill');
+  const smCountPill = document.getElementById('smCountPill');
+  const smPrevBtn = document.getElementById('smPrev');
+  const smNextBtn = document.getElementById('smNext');
   let activeModalService = '';
+  let smImages = [];
+  let smIdx = 0;
+  let smTimer = null;
+
+  function renderSmSlide(nextIdx) {
+    if (!smImages.length) return;
+    smIdx = (nextIdx + smImages.length) % smImages.length;
+    smImg.src = smImages[smIdx];
+    smCountPill.textContent = `${smIdx + 1} / ${smImages.length}`;
+    const multi = smImages.length > 1;
+    smCountPill.style.display = multi ? 'inline-block' : 'none';
+    smPrevBtn.style.display = multi ? 'grid' : 'none';
+    smNextBtn.style.display = multi ? 'grid' : 'none';
+  }
 
   function openServiceModal(srv) {
     if (!srv || !serviceModal) return;
     activeModalService = srv.title;
-    smImg.src = srv.image;
+    smImages = (Array.isArray(srv.images) && srv.images.length) ? srv.images : [srv.image || 'assets/service-design.jpg'];
     smImg.alt = srv.title;
+    renderSmSlide(0);
+    if (smTimer) clearInterval(smTimer);
+    if (smImages.length > 1) {
+      smTimer = setInterval(() => renderSmSlide(smIdx + 1), 3000);
+    }
     smTag.textContent = srv.tag || 'Service';
     smNum.textContent = srv.num || '';
     smTitle.textContent = srv.title;
@@ -468,11 +538,14 @@
 
   function closeServiceModal() {
     if (!serviceModal) return;
+    if (smTimer) { clearInterval(smTimer); smTimer = null; }
     serviceModal.classList.remove('open');
     serviceModal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
   }
 
+  smPrevBtn.addEventListener('click', (e) => { e.stopPropagation(); renderSmSlide(smIdx - 1); });
+  smNextBtn.addEventListener('click', (e) => { e.stopPropagation(); renderSmSlide(smIdx + 1); });
   document.getElementById('smClose').addEventListener('click', closeServiceModal);
   smImg.addEventListener('click', closeServiceModal);
   serviceModal.addEventListener('click', (e) => { if (e.target === serviceModal) closeServiceModal(); });
@@ -517,19 +590,53 @@
   }
 
   function saveDraft() {
-    localStorage.setItem(DRAFT_KEY, JSON.stringify(draftData));
+    try {
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(draftData));
+      return true;
+    } catch {
+      showToast('Storage limit reached — remove a few old images before adding more.');
+      return false;
+    }
   }
 
   function publishDraft() {
-    publishedData = clone(draftData);
-    localStorage.setItem(PUBLISHED_KEY, JSON.stringify(publishedData));
-    renderPublicSite(publishedData);
-    showToast('Published! Visitors now see your updated portfolio.');
+    try {
+      const next = clone(draftData);
+      localStorage.setItem(PUBLISHED_KEY, JSON.stringify(next));
+      publishedData = next;
+      renderPublicSite(publishedData);
+      showToast('Published! Visitors now see your updated portfolio.');
+    } catch {
+      showToast('Could not publish: storage quota exceeded.');
+    }
   }
 
   function fileToDataUrl(file, cb) {
     const reader = new FileReader();
-    reader.onload = () => cb(reader.result);
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const maxDim = 880;
+        let { width, height } = img;
+        if (width > maxDim || height > maxDim) {
+          if (width >= height) {
+            height = Math.round((height * maxDim) / width);
+            width = maxDim;
+          } else {
+            width = Math.round((width * maxDim) / height);
+            height = maxDim;
+          }
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, width, height);
+        cb(canvas.toDataURL('image/jpeg', 0.78));
+      };
+      img.onerror = () => cb(reader.result);
+      img.src = reader.result;
+    };
     reader.readAsDataURL(file);
   }
 
@@ -594,21 +701,57 @@
         showToast('Profile saved to draft. Click Publish Changes Live!');
       });
     } else if (activeAdminTab === 'services') {
+      const editIdx = typeof window.__editSrvIdx === 'number' ? window.__editSrvIdx : null;
+      const editingSrv = editIdx !== null && draftData.services[editIdx] ? draftData.services[editIdx] : null;
+      const srvImgs = (s) => (Array.isArray(s.images) && s.images.length) ? s.images : [s.image || 'assets/service-design.jpg'];
+
       adminBody.innerHTML = `
         <div>
           <h4 style="margin:0 0 10px;">Current Services (${draftData.services.length})</h4>
           <div style="display:grid; gap:10px;">
-            ${draftData.services.map((s, idx) => `
+            ${draftData.services.map((s, idx) => {
+              const imgs = srvImgs(s);
+              return `
               <div class="admin-item-card">
                 <div class="admin-item-info">
-                  <img class="admin-item-thumb" src="${esc(s.image)}" alt="">
-                  <div><strong>${esc(s.title)}</strong><span>${esc(s.tag)} • ${s.meterValue}%</span></div>
+                  <img class="admin-item-thumb" src="${esc(imgs[0])}" alt="">
+                  <div><strong>${esc(s.title)}</strong><span>${esc(s.tag)} &bull; ${imgs.length} image${imgs.length > 1 ? 's' : ''}</span></div>
                 </div>
-                <button type="button" class="btn btn-danger btn-sm" data-del-srv="${idx}">Delete</button>
+                <div style="display:flex; gap:6px; flex-shrink:0;">
+                  <button type="button" class="btn btn-secondary btn-sm" data-edit-srv="${idx}">Edit / Images</button>
+                  <button type="button" class="btn btn-danger btn-sm" data-del-srv="${idx}">Delete</button>
+                </div>
+              </div>
+            `;
+            }).join('')}
+          </div>
+        </div>
+        ${editingSrv ? `
+        <hr style="border:none; border-top:1px solid var(--border); width:100%;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <h4 style="margin:0;">Editing: ${esc(editingSrv.title)}</h4>
+          <button type="button" class="btn btn-secondary btn-sm" id="cancelEditSrv">Done</button>
+        </div>
+        <div class="form-row">
+          <div class="field"><label>Title</label><input id="edSrvTitle" value="${esc(editingSrv.title)}"></div>
+          <div class="field"><label>Tag</label><input id="edSrvTag" value="${esc(editingSrv.tag)}"></div>
+        </div>
+        <div class="field"><label>Description</label><textarea id="edSrvDesc" rows="2">${esc(editingSrv.desc)}</textarea></div>
+        <div class="field"><label>Deliverables (comma-separated)</label><input id="edSrvFeat" value="${esc((editingSrv.features || []).join(', '))}"></div>
+        <div class="field">
+          <label>Service Images (${srvImgs(editingSrv).length} — flips automatically)</label>
+          <input type="file" id="edSrvFiles" accept="image/*" multiple>
+          <div class="admin-thumb-grid" id="edSrvThumbs">
+            ${srvImgs(editingSrv).map((imgSrc, i) => `
+              <div class="admin-thumb-wrap">
+                <img src="${esc(imgSrc)}" alt="">
+                <button type="button" class="admin-thumb-del" data-rm-ed-img="${i}" title="Remove image">&times;</button>
               </div>
             `).join('')}
           </div>
         </div>
+        <button type="button" class="btn btn-primary btn-sm" id="saveEditSrvBtn">Save Service Changes</button>
+        ` : ''}
         <hr style="border:none; border-top:1px solid var(--border); width:100%;">
         <h4 style="margin:0;">Add New Service</h4>
         <div class="form-row">
@@ -617,27 +760,112 @@
         </div>
         <div class="field"><label>Description</label><textarea id="newSrvDesc" rows="2" placeholder="Short service summary"></textarea></div>
         <div class="field"><label>Deliverables (comma-separated)</label><input id="newSrvFeat" placeholder="Router Setup, Cable Management, Security"></div>
-        <div class="form-row">
-          <div class="field"><label>Image URL (or upload below)</label><input id="newSrvImgUrl" value="assets/service-networking.jpg"></div>
-          <div class="field"><label>Upload Service Image</label><input type="file" id="newSrvFile" accept="image/*"></div>
+        <div class="field">
+          <label>Upload Multiple Service Images (select 1–7+ images to flip)</label>
+          <input type="file" id="newSrvFile" accept="image/*" multiple>
+          <div class="admin-thumb-grid" id="newSrvThumbs"></div>
         </div>
         <button type="button" class="btn btn-primary btn-sm" id="addSrvBtn">+ Add Service to Draft</button>
       `;
+
+      adminBody.querySelectorAll('[data-edit-srv]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          window.__editSrvIdx = Number(btn.getAttribute('data-edit-srv'));
+          renderAdminTab();
+        });
+      });
+
       adminBody.querySelectorAll('[data-del-srv]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          draftData.services.splice(Number(btn.getAttribute('data-del-srv')), 1);
+          const i = Number(btn.getAttribute('data-del-srv'));
+          draftData.services.splice(i, 1);
+          if (window.__editSrvIdx === i) window.__editSrvIdx = null;
           saveDraft();
           renderAdminTab();
           showToast('Service removed from draft.');
         });
       });
-      let uploadedSrvImg = '';
+
+      if (editingSrv) {
+        if (!Array.isArray(editingSrv.images)) editingSrv.images = srvImgs(editingSrv);
+        document.getElementById('cancelEditSrv').addEventListener('click', () => {
+          window.__editSrvIdx = null;
+          renderAdminTab();
+        });
+        adminBody.querySelectorAll('[data-rm-ed-img]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (editingSrv.images.length <= 1) return showToast('Keep at least 1 image on a service.');
+            editingSrv.images.splice(Number(btn.getAttribute('data-rm-ed-img')), 1);
+            editingSrv.image = editingSrv.images[0];
+            saveDraft();
+            renderAdminTab();
+          });
+        });
+        document.getElementById('edSrvFiles').addEventListener('change', (e) => {
+          const files = Array.from(e.target.files || []);
+          if (!files.length) return;
+          let done = 0;
+          files.forEach((f) => {
+            fileToDataUrl(f, (url) => {
+              editingSrv.images.push(url);
+              editingSrv.image = editingSrv.images[0];
+              done++;
+              if (done === files.length) {
+                saveDraft();
+                renderAdminTab();
+                showToast(`Added ${files.length} image(s) to ${editingSrv.title}!`);
+              }
+            });
+          });
+        });
+        document.getElementById('saveEditSrvBtn').addEventListener('click', () => {
+          editingSrv.title = document.getElementById('edSrvTitle').value.trim() || editingSrv.title;
+          editingSrv.tag = document.getElementById('edSrvTag').value.trim() || editingSrv.tag;
+          editingSrv.desc = document.getElementById('edSrvDesc').value.trim() || editingSrv.desc;
+          editingSrv.features = document.getElementById('edSrvFeat').value.split(',').map((x) => x.trim()).filter(Boolean);
+          saveDraft();
+          renderAdminTab();
+          showToast('Service updated in draft! Click Publish Changes Live.');
+        });
+      }
+
+      const stagedNewImages = [];
+      let pendingUploads = 0;
+      const newThumbsEl = document.getElementById('newSrvThumbs');
+      function renderNewThumbs() {
+        newThumbsEl.innerHTML = stagedNewImages.map((src, i) => `
+          <div class="admin-thumb-wrap">
+            <img src="${esc(src)}" alt="">
+            <button type="button" class="admin-thumb-del" data-rm-new="${i}">&times;</button>
+          </div>
+        `).join('');
+        newThumbsEl.querySelectorAll('[data-rm-new]').forEach((b) => {
+          b.addEventListener('click', () => {
+            stagedNewImages.splice(Number(b.getAttribute('data-rm-new')), 1);
+            renderNewThumbs();
+          });
+        });
+      }
+
       document.getElementById('newSrvFile').addEventListener('change', (e) => {
-        if (e.target.files[0]) fileToDataUrl(e.target.files[0], (url) => { uploadedSrvImg = url; });
+        const files = Array.from(e.target.files || []);
+        if (!files.length) return;
+        pendingUploads += files.length;
+        files.forEach((f) => {
+          fileToDataUrl(f, (url) => {
+            stagedNewImages.push(url);
+            pendingUploads--;
+            renderNewThumbs();
+            if (pendingUploads === 0) showToast(`${stagedNewImages.length} image(s) ready for new service.`);
+          });
+        });
       });
+
       document.getElementById('addSrvBtn').addEventListener('click', () => {
+        if (pendingUploads > 0) return showToast('Processing images, please wait a moment...');
         const title = document.getElementById('newSrvTitle').value.trim();
         if (!title) return showToast('Enter a service title.');
+        const imgs = stagedNewImages.length ? [...stagedNewImages] : ['assets/service-networking.jpg'];
         const numStr = String(draftData.services.length + 1).padStart(2, '0');
         draftData.services.push({
           id: 'srv-' + Date.now(),
@@ -645,15 +873,17 @@
           tag: document.getElementById('newSrvTag').value.trim() || 'Service',
           title,
           desc: document.getElementById('newSrvDesc').value.trim() || 'Custom professional service.',
-          image: uploadedSrvImg || document.getElementById('newSrvImgUrl').value.trim() || 'assets/service-networking.jpg',
+          image: imgs[0],
+          images: imgs,
           icon: 'network',
           meterLabel: 'Client Satisfaction',
           meterValue: 95,
           features: document.getElementById('newSrvFeat').value.split(',').map((x) => x.trim()).filter(Boolean)
         });
-        saveDraft();
-        renderAdminTab();
-        showToast('Service added to draft.');
+        if (saveDraft()) {
+          renderAdminTab();
+          showToast('Service added to draft! Click Publish Changes Live.');
+        }
       });
     } else if (activeAdminTab === 'designs') {
       adminBody.innerHTML = `
