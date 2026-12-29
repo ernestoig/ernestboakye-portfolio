@@ -734,6 +734,23 @@
 
   // Hydrate CMS Settings & Social Handles
   function hydrateStoreSettingsAndSocials() {
+    if (SETTINGS.storeName) {
+      document.querySelectorAll('.brand-text strong').forEach((el) => {
+        el.innerHTML = `${esc(SETTINGS.storeName)}<span class="brand-dot">.</span>`;
+      });
+    }
+    if (SETTINGS.storeTagline) {
+      document.querySelectorAll('.brand-text small').forEach((el) => {
+        el.textContent = SETTINGS.storeTagline;
+      });
+    }
+    if (SETTINGS.storeLogo) {
+      document.querySelectorAll('.brand-mark img').forEach((el) => {
+        el.src = SETTINGS.storeLogo;
+      });
+    }
+    const heroTitle = document.querySelector('.hero-title');
+    if (heroTitle && SETTINGS.storeHeroTitle) heroTitle.textContent = SETTINGS.storeHeroTitle;
     const heroSub = document.querySelector('.hero-sub');
     if (heroSub && SETTINGS.heroSub) heroSub.textContent = SETTINGS.heroSub;
 

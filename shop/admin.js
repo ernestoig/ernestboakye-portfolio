@@ -551,8 +551,9 @@
     if (activeTab === 'portfolio') {
       const pData = loadPortfolioData();
       const pr = pData.profile;
+      const stats = Array.isArray(pr.stats) && pr.stats.length >= 3 ? pr.stats : getDefaultPortfolioData().profile.stats;
       titleEl.textContent = 'Mini Portfolio Editor';
-      subEl.textContent = 'Edit your main portfolio bio, stats, testimonials, and sync your store designs.';
+      subEl.textContent = 'Edit your brand name, small logo, hero portrait, middle banner, bio, stats, and testimonials.';
       body.innerHTML = `
         <div class="panel-card">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
@@ -565,17 +566,47 @@
         </div>
 
         <div class="panel-card">
-          <h3>Portfolio Profile &amp; Bio</h3>
+          <h3>Brand Name, Small Logo &amp; Page Images</h3>
           <form id="portProfileForm" class="form-grid">
+            <div class="field"><label>Brand / Display Name</label><input id="ppName" value="${esc(pr.name || 'Ernest Boakye')}"></div>
+            <div class="field"><label>Availability Badge</label><input id="ppAvail" value="${esc(pr.availText || 'Available Remotely')}"></div>
+            <div class="field"><label>Role Line (About Card)</label><input id="ppRole" value="${esc(pr.roleLine || 'Designer • Content Creator • Technical IT')}"></div>
             <div class="field"><label>Location Line</label><input id="ppLoc" value="${esc(pr.location)}"></div>
+
+            <div class="field">
+              <label>Small Navbar / Footer Logo URL</label>
+              <input id="ppLogo" value="${esc(pr.logo || 'assets/ernest-portrait.jpg')}">
+              <input type="file" id="ppLogoFile" accept="image/*" style="margin-top:6px;">
+            </div>
+            <div class="field">
+              <label>Center Hero Portrait URL</label>
+              <input id="ppAvatar" value="${esc(pr.avatar || 'assets/ernest-portrait.jpg')}">
+              <input type="file" id="ppAvatarFile" accept="image/*" style="margin-top:6px;">
+            </div>
+            <div class="field">
+              <label>Middle Featured Banner URL</label>
+              <input id="ppBanner" value="${esc(pr.laptopBanner || 'assets/ernest-banner.jpg')}">
+              <input type="file" id="ppBannerFile" accept="image/*" style="margin-top:6px;">
+            </div>
+            <div class="field">
+              <label>About Card Portrait URL</label>
+              <input id="ppAboutImg" value="${esc(pr.aboutAvatar || pr.avatar || 'assets/ernest-portrait.jpg')}">
+              <input type="file" id="ppAboutImgFile" accept="image/*" style="margin-top:6px;">
+            </div>
+
             <div class="field"><label>Badge Subtitle</label><input id="ppBadge" value="${esc(pr.badgeSub)}"></div>
+            <div class="field"><label>Hero Sticky Stat</label><input id="ppStatBadge" value="${esc(pr.statBadge || '50+ Projects')}"></div>
             <div class="field"><label>Phone / WhatsApp</label><input id="ppPhone" value="${esc(pr.phone)}"></div>
             <div class="field"><label>Email</label><input type="email" id="ppEmail" value="${esc(pr.email)}"></div>
             <div class="field full-col"><label>CV / Resume Link</label><input id="ppCv" value="${esc(pr.cvUrl)}"></div>
             <div class="field full-col"><label>Hero Intro</label><textarea id="ppHero" rows="2">${esc(pr.heroDesc)}</textarea></div>
             <div class="field full-col"><label>About Me (Paragraph 1)</label><textarea id="ppAbout1" rows="3">${esc(pr.about1)}</textarea></div>
             <div class="field full-col"><label>About Me (Paragraph 2)</label><textarea id="ppAbout2" rows="3">${esc(pr.about2)}</textarea></div>
-            <div class="field full-col"><button type="submit" class="btn-solid">Save &amp; Publish to Mini Portfolio</button></div>
+
+            <div class="field"><label>Stat 1 (${esc(stats[0].label)})</label><input type="number" id="ppStat0" value="${stats[0].value}"></div>
+            <div class="field"><label>Stat 2 (${esc(stats[1].label)})</label><input type="number" id="ppStat1" value="${stats[1].value}"></div>
+            <div class="field"><label>Stat 3 (${esc(stats[2].label)})</label><input type="number" id="ppStat2" value="${stats[2].value}"></div>
+            <div class="field" style="display:flex; align-items:flex-end;"><button type="submit" class="btn-solid full">Save &amp; Publish to Mini Portfolio</button></div>
           </form>
         </div>
 
@@ -601,6 +632,26 @@
         </div>
       `;
 
+      function bindFileToInput(fileId, textId) {
+        const fEl = document.getElementById(fileId);
+        const tEl = document.getElementById(textId);
+        if (!fEl || !tEl) return;
+        fEl.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const r = new FileReader();
+          r.onload = () => {
+            tEl.value = r.result;
+            toast('Image loaded — click Save & Publish to apply!');
+          };
+          r.readAsDataURL(file);
+        });
+      }
+      bindFileToInput('ppLogoFile', 'ppLogo');
+      bindFileToInput('ppAvatarFile', 'ppAvatar');
+      bindFileToInput('ppBannerFile', 'ppBanner');
+      bindFileToInput('ppAboutImgFile', 'ppAboutImg');
+
       document.getElementById('syncPortBtn').addEventListener('click', () => {
         const updated = syncStoreItemsToPortfolio(loadPortfolioData());
         savePortfolioData(updated, 'Synced Store designs & services to Mini Portfolio!');
@@ -609,15 +660,28 @@
       document.getElementById('portProfileForm').addEventListener('submit', (e) => {
         e.preventDefault();
         const cur = loadPortfolioData();
+        cur.profile.name = document.getElementById('ppName').value.trim() || 'Ernest Boakye';
+        cur.profile.availText = document.getElementById('ppAvail').value.trim();
+        cur.profile.roleLine = document.getElementById('ppRole').value.trim();
         cur.profile.location = document.getElementById('ppLoc').value.trim();
+        cur.profile.logo = document.getElementById('ppLogo').value.trim();
+        cur.profile.avatar = document.getElementById('ppAvatar').value.trim();
+        cur.profile.laptopBanner = document.getElementById('ppBanner').value.trim();
+        cur.profile.aboutAvatar = document.getElementById('ppAboutImg').value.trim();
         cur.profile.badgeSub = document.getElementById('ppBadge').value.trim();
+        cur.profile.statBadge = document.getElementById('ppStatBadge').value.trim();
         cur.profile.phone = document.getElementById('ppPhone').value.trim();
         cur.profile.email = document.getElementById('ppEmail').value.trim();
         cur.profile.cvUrl = document.getElementById('ppCv').value.trim();
         cur.profile.heroDesc = document.getElementById('ppHero').value.trim();
         cur.profile.about1 = document.getElementById('ppAbout1').value.trim();
         cur.profile.about2 = document.getElementById('ppAbout2').value.trim();
-        savePortfolioData(cur, 'Mini Portfolio profile published live!');
+        if (Array.isArray(cur.profile.stats) && cur.profile.stats.length >= 3) {
+          cur.profile.stats[0].value = Number(document.getElementById('ppStat0').value) || 0;
+          cur.profile.stats[1].value = Number(document.getElementById('ppStat1').value) || 0;
+          cur.profile.stats[2].value = Number(document.getElementById('ppStat2').value) || 0;
+        }
+        savePortfolioData(cur, 'Mini Portfolio changes published live!');
       });
 
       document.getElementById('addTestForm').addEventListener('submit', (e) => {
@@ -673,8 +737,16 @@
         </div>
 
         <div class="panel-card">
-          <h3>Phone, Promo &amp; Currency Rates</h3>
+          <h3>Store Branding, Phone, Promo &amp; Currency Rates</h3>
           <form id="settingsForm" class="form-grid">
+            <div class="field"><label>Store Brand Name</label><input id="stStoreName" value="${esc(st.storeName || 'Ernest Boakye')}" required></div>
+            <div class="field"><label>Store Tagline</label><input id="stStoreTag" value="${esc(st.storeTagline || 'Studio Store')}" required></div>
+            <div class="field full-col">
+              <label>Store Small Logo URL (or upload below)</label>
+              <input id="stStoreLogo" value="${esc(st.storeLogo || '../assets/ernest-portrait.jpg')}">
+              <input type="file" id="stStoreLogoFile" accept="image/*" style="margin-top:6px;">
+            </div>
+            <div class="field full-col"><label>Store Hero Description</label><textarea id="stHeroSub" rows="2">${esc(st.heroSub || '')}</textarea></div>
             <div class="field"><label>Phone Display</label><input id="stPhoneDisp" value="${esc(st.phoneDisplay)}" required></div>
             <div class="field"><label>WhatsApp Digits (no +)</label><input id="stPhoneRaw" value="${esc(st.phoneRaw)}" required></div>
             <div class="field"><label>Email</label><input type="email" id="stEmail" value="${esc(st.email)}" required></div>
@@ -727,10 +799,28 @@
         });
       });
 
+      const stLogoFile = document.getElementById('stStoreLogoFile');
+      if (stLogoFile) {
+        stLogoFile.addEventListener('change', (e) => {
+          const f = e.target.files && e.target.files[0];
+          if (!f) return;
+          const r = new FileReader();
+          r.onload = () => {
+            document.getElementById('stStoreLogo').value = r.result;
+            toast('Logo loaded — click Save Store Settings!');
+          };
+          r.readAsDataURL(f);
+        });
+      }
+
       document.getElementById('settingsForm').addEventListener('submit', (e) => {
         e.preventDefault();
         cmsData.settings = {
           ...cmsData.settings,
+          storeName: document.getElementById('stStoreName').value.trim() || 'Ernest Boakye',
+          storeTagline: document.getElementById('stStoreTag').value.trim() || 'Studio Store',
+          storeLogo: document.getElementById('stStoreLogo').value.trim() || '../assets/ernest-portrait.jpg',
+          heroSub: document.getElementById('stHeroSub').value.trim(),
           phoneDisplay: document.getElementById('stPhoneDisp').value.trim(),
           phoneRaw: document.getElementById('stPhoneRaw').value.replace(/\D/g, ''),
           email: document.getElementById('stEmail').value.trim(),

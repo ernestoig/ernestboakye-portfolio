@@ -62,7 +62,7 @@
     <div class="container nav-inner">
       <a href="#home" class="brand" aria-label="Ernest Boakye Home">
         <span class="brand-mark"><img id="brandLogoImg" src="assets/ernest-portrait.jpg" alt="Ernest Boakye Logo"></span>
-        <span>Ernest Boakye<span class="proto-brand-dot" aria-hidden="true">.</span></span>
+        <span><span id="navBrandNameText">Ernest Boakye</span><span class="proto-brand-dot" aria-hidden="true">.</span></span>
       </a>
 
       <nav aria-label="Primary Navigation">
@@ -82,7 +82,7 @@
           <svg id="iconMoon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
         </button>
         <a href="#contact" class="nav-cta">Let's Talk &rarr;</a>
-        <span class="proto-avail-pill"><span class="proto-avail-dot"></span>Available Remotely</span>
+        <span class="proto-avail-pill"><span class="proto-avail-dot"></span><span id="availPillText">Available Remotely</span></span>
         <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Open menu">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
@@ -212,7 +212,7 @@
                 <p id="heroBadgeSub">Design &bull; Networking &bull; VA</p>
               </div>
               <div class="proto-laptop-media">
-                <img src="assets/ernest-banner.jpg" alt="Ernest Boakye Showcase">
+                <img id="laptopBannerImg" src="assets/ernest-banner.jpg" alt="Ernest Boakye Showcase">
               </div>
             </div>
             <div class="proto-laptop-base"></div>
@@ -286,11 +286,11 @@
         </div>
 
         <div class="proto-about-card reveal" style="--delay: 140ms;">
-          <img src="assets/ernest-portrait.jpg" alt="Ernest Boakye" style="width:100%; height:290px; object-fit:cover; object-position:top center; border-radius:16px;">
+          <img id="aboutCardImg" src="assets/ernest-portrait.jpg" alt="Ernest Boakye" style="width:100%; height:290px; object-fit:cover; object-position:top center; border-radius:16px;">
           <div style="padding-top:16px; display:flex; justify-content:space-between; align-items:center; gap:12px;">
             <div>
-              <strong style="display:block; font-size:1.05rem;">Ernest Boakye</strong>
-              <span style="font-size:0.84rem; color:var(--ink-muted);">Designer &bull; Content Creator &bull; Technical IT</span>
+              <strong id="aboutCardName" style="display:block; font-size:1.05rem;">Ernest Boakye</strong>
+              <span id="aboutCardRole" style="font-size:0.84rem; color:var(--ink-muted);">Designer &bull; Content Creator &bull; Technical IT</span>
             </div>
             <a href="#contact" class="btn-proto-black" style="padding:10px 18px; font-size:0.84rem;">Hire Me &rarr;</a>
           </div>
@@ -399,7 +399,7 @@
       <div class="proto-footer-left">
         <div class="proto-signature-wrap">
           <span class="brand-mark"><img id="footerLogoImg" src="assets/ernest-portrait.jpg" alt="Ernest Boakye Logo"></span>
-          <span class="proto-signature">Ernest Boakye</span>
+          <span class="proto-signature" id="footerSignatureName">Ernest Boakye</span>
         </div>
         <span class="proto-connect-label">LET'S CONNECT</span>
         <div class="social-row">

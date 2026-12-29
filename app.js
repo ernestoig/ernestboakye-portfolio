@@ -230,6 +230,18 @@
 
   function renderPublicSite(data) {
     const p = data.profile;
+    const brandName = p.name || 'Ernest Boakye';
+    const navBrandEl = document.getElementById('navBrandNameText');
+    if (navBrandEl) navBrandEl.textContent = brandName;
+    const aboutNameEl = document.getElementById('aboutCardName');
+    if (aboutNameEl) aboutNameEl.textContent = brandName;
+    const footSigEl = document.getElementById('footerSignatureName');
+    if (footSigEl) footSigEl.textContent = brandName;
+    const availEl = document.getElementById('availPillText');
+    if (availEl && p.availText) availEl.textContent = p.availText;
+    const aboutRoleEl = document.getElementById('aboutCardRole');
+    if (aboutRoleEl && p.roleLine) aboutRoleEl.textContent = p.roleLine;
+
     document.getElementById('heroLocation').textContent = p.location;
     document.getElementById('heroDesc').textContent = p.heroDesc;
     document.getElementById('heroCvLink').href = p.cvUrl;
@@ -237,7 +249,11 @@
     if (brandLogoEl) brandLogoEl.src = p.logo || p.avatar || 'assets/ernest-portrait.jpg';
     const footerLogoEl = document.getElementById('footerLogoImg');
     if (footerLogoEl) footerLogoEl.src = p.logo || p.avatar || 'assets/ernest-portrait.jpg';
-    document.getElementById('heroAvatar').src = p.avatar;
+    document.getElementById('heroAvatar').src = p.avatar || 'assets/ernest-portrait.jpg';
+    const laptopImgEl = document.getElementById('laptopBannerImg');
+    if (laptopImgEl) laptopImgEl.src = p.laptopBanner || 'assets/ernest-banner.jpg';
+    const aboutImgEl = document.getElementById('aboutCardImg');
+    if (aboutImgEl) aboutImgEl.src = p.aboutAvatar || p.avatar || 'assets/ernest-portrait.jpg';
     const badgeSubEl = document.getElementById('heroBadgeSub');
     if (badgeSubEl) badgeSubEl.textContent = p.badgeSub;
     document.getElementById('heroStatBadge').textContent = p.statBadge;
