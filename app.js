@@ -44,14 +44,7 @@
         title: 'Graphic Design & Branding',
         desc: 'High-converting flyers, brand identities, packaging, and campaign visuals engineered to capture attention at first glance.',
         image: 'assets/service-design.jpg',
-        images: [
-          'assets/service-design.jpg',
-          'assets/sisi-pop.jpg',
-          'assets/chop-slow.png',
-          'assets/name12-juice.png',
-          'assets/ridex-arena.png',
-          'assets/sharp-minds.png'
-        ],
+        images: ['assets/service-design.jpg'],
         icon: 'pen',
         meterLabel: 'Client Satisfaction',
         meterValue: 96,
@@ -142,7 +135,19 @@
   function loadPublished() {
     try {
       const raw = localStorage.getItem(PUBLISHED_KEY);
-      return raw ? JSON.parse(raw) : clone(DEFAULT_DATA);
+      if (!raw) return clone(DEFAULT_DATA);
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed.services)) {
+        const legacyImgs = new Set(['assets/sisi-pop.jpg', 'assets/chop-slow.png', 'assets/name12-juice.png', 'assets/ridex-arena.png', 'assets/sharp-minds.png']);
+        parsed.services.forEach((srv) => {
+          if (srv.id === 'srv-design' && Array.isArray(srv.images)) {
+            const cleaned = srv.images.filter((img) => !legacyImgs.has(img));
+            srv.images = cleaned.length ? cleaned : ['assets/service-design.jpg'];
+            srv.image = srv.images[0];
+          }
+        });
+      }
+      return parsed;
     } catch { return clone(DEFAULT_DATA); }
   }
 
