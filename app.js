@@ -230,15 +230,16 @@
 
   function renderPublicSite(data) {
     const p = data.profile;
-    const brandName = p.name || 'Ernest Boakye';
-    const footerName = (p.footerName && p.footerName.trim()) ? p.footerName.trim() : brandName;
-    document.title = `${brandName} — Graphic Designer, Content Creator & Technical IT`;
+    const companyName = (p.companyName && p.companyName.trim()) ? p.companyName.trim() : 'Nesto Connect';
+    const ownerName = (p.name && p.name.trim()) ? p.name.trim() : 'Ernest Boakye';
+    const footerName = (p.footerName && p.footerName.trim()) ? p.footerName.trim() : companyName;
+    document.title = `${companyName} — ${ownerName}`;
     const navBrandEl = document.getElementById('navBrandNameText');
-    if (navBrandEl) navBrandEl.textContent = brandName;
+    if (navBrandEl) navBrandEl.textContent = companyName;
     const heroProfileNameEl = document.getElementById('heroProfileName');
-    if (heroProfileNameEl) heroProfileNameEl.textContent = brandName;
+    if (heroProfileNameEl) heroProfileNameEl.textContent = ownerName;
     const aboutNameEl = document.getElementById('aboutCardName');
-    if (aboutNameEl) aboutNameEl.textContent = brandName;
+    if (aboutNameEl) aboutNameEl.textContent = ownerName;
     const footSigEl = document.getElementById('footerSignatureName');
     if (footSigEl) footSigEl.textContent = footerName;
     const footCopyEl = document.getElementById('footerCopyName');

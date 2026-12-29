@@ -781,10 +781,11 @@
         <div class="panel-card">
           <h3>Brand Name, Animated Skills, Bio &amp; Stats</h3>
           <form id="portProfileForm" class="form-grid">
-            <div class="field"><label>Top Navbar &amp; Hero Name</label><input id="ppName" value="${esc(pr.name || 'Ernest Boakye')}"></div>
-            <div class="field"><label>Footer / Socials Section Name (can be different)</label><input id="ppFooterName" value="${esc(pr.footerName || pr.name || 'Ernest Boakye')}" placeholder="e.g. Ernesto Consult"></div>
+            <div class="field"><label>Company Name (Top Navbar)</label><input id="ppCompanyName" value="${esc(pr.companyName || 'Nesto Connect')}" placeholder="e.g. Nesto Connect"></div>
+            <div class="field"><label>Owner Name (Bold Below Portrait)</label><input id="ppName" value="${esc(pr.name || 'Ernest Boakye')}" placeholder="e.g. Ernest Boakye"></div>
+            <div class="field"><label>Footer / Socials Section Name (can be different)</label><input id="ppFooterName" value="${esc(pr.footerName || pr.companyName || 'Nesto Connect')}" placeholder="e.g. Nesto Connect"></div>
             <div class="field"><label>Availability Badge</label><input id="ppAvail" value="${esc(pr.availText || 'Available Remotely')}"></div>
-            <div class="field"><label>Location Line</label><input id="ppLoc" value="${esc(pr.location)}"></div>
+            <div class="field full-col"><label>Location Line</label><input id="ppLoc" value="${esc(pr.location)}"></div>
             <div class="field full-col"><label>Animated Hero Skills (comma-separated, shown below your portrait)</label><input id="ppSkills" value="${esc(Array.isArray(pr.skills) ? pr.skills.join(', ') : (pr.skills || 'Graphic Designer, Content Creator, Technical IT Specialist, Virtual Assistant'))}"></div>
             <div class="field"><label>Role Line (About Card)</label><input id="ppRole" value="${esc(pr.roleLine || 'Designer • Content Creator • Technical IT')}"></div>
             <div class="field"><label>Badge Subtitle</label><input id="ppBadge" value="${esc(pr.badgeSub)}"></div>
@@ -833,9 +834,11 @@
       document.getElementById('portProfileForm').addEventListener('submit', (e) => {
         e.preventDefault();
         const cur = loadPortfolioData();
-        const newName = document.getElementById('ppName').value.trim() || 'Ernest Boakye';
-        cur.profile.name = newName;
-        cur.profile.footerName = document.getElementById('ppFooterName').value.trim() || newName;
+        const companyName = document.getElementById('ppCompanyName').value.trim() || 'Nesto Connect';
+        const ownerName = document.getElementById('ppName').value.trim() || 'Ernest Boakye';
+        cur.profile.companyName = companyName;
+        cur.profile.name = ownerName;
+        cur.profile.footerName = document.getElementById('ppFooterName').value.trim() || companyName;
         cur.profile.availText = document.getElementById('ppAvail').value.trim();
         cur.profile.skills = document.getElementById('ppSkills').value.split(',').map((x) => x.trim()).filter(Boolean);
         cur.profile.roleLine = document.getElementById('ppRole').value.trim();
@@ -854,7 +857,7 @@
           cur.profile.stats[2].value = Number(document.getElementById('ppStat2').value) || 0;
         }
         savePortfolioData(cur, 'Main Portfolio changes published live!');
-        cmsData.settings.storeName = newName;
+        cmsData.settings.storeName = companyName;
         CMS.saveStoreCMS(cmsData);
       });
 
