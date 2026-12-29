@@ -313,11 +313,11 @@
     }
 
     if (activeTab === 'designs') {
-      titleEl.textContent = 'Designs & Prices';
-      subEl.textContent = 'Add new designs, update prices inline, or click Edit for full details.';
+      titleEl.textContent = 'Products, Designs & Prices';
+      subEl.textContent = 'Add new products or designs, preview images live, and update prices in one click.';
       body.innerHTML = `
         <div class="panel-card">
-          <h3>+ Add New Design / Artwork</h3>
+          <h3>+ Add New Product / Design</h3>
           <form id="addDesignForm" class="form-grid">
             <div class="field"><label>Title *</label><input id="ndTitle" required placeholder="e.g. AfroTech Summit Flyer"></div>
             <div class="field"><label>Price (USD $) *</label><input type="number" id="ndPrice" required min="1" value="50"></div>
@@ -332,16 +332,23 @@
             <div class="field"><label>Short Subtitle *</label><input id="ndSub" required placeholder="e.g. Event &amp; digital poster"></div>
             <div class="field"><label>Image URL (or upload file)</label><input id="ndImgUrl" placeholder="../assets/sisi-pop.jpg"></div>
             <div class="field"><label>Upload Image File</label><input type="file" id="ndImgFile" accept="image/*"></div>
-            <div class="field full-col"><label>Description</label><textarea id="ndDesc" rows="2" placeholder="Describe this artwork..."></textarea></div>
-            <div class="field full-col"><button type="submit" class="btn-solid">Add Design to Store</button></div>
+            <div class="field full-col" id="ndPreviewWrap" hidden>
+              <label>Image Preview</label>
+              <img id="ndPreviewImg" src="" alt="Preview" style="width:96px; height:96px; object-fit:cover; border-radius:10px; border:1px solid var(--border);">
+            </div>
+            <div class="field full-col"><label>Description</label><textarea id="ndDesc" rows="2" placeholder="Describe this product or artwork..."></textarea></div>
+            <div class="field full-col"><button type="submit" class="btn-solid">+ Add Product to Store</button></div>
           </form>
         </div>
 
         <div class="panel-card">
-          <h3>Your Designs (${cmsData.designs.length})</h3>
-          <div class="item-list">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
+            <h3 style="margin:0;">Store Products &amp; Designs (${cmsData.designs.length})</h3>
+            <input type="search" id="admDesignSearch" placeholder="Search products..." style="padding:8px 14px; border-radius:999px; border:1px solid var(--border); background:var(--bg); font-size:0.84rem; min-width:210px;">
+          </div>
+          <div class="item-list" id="admDesignList">
             ${cmsData.designs.map((d, idx) => `
-              <div class="item-row">
+              <div class="item-row" data-search-text="${esc((d.title + ' ' + d.categoryLabel + ' ' + d.subtitle).toLowerCase())}">
                 <img src="${esc(d.image)}" alt="${esc(d.title)}">
                 <div>
                   <h4>${esc(d.title)}</h4>
@@ -359,6 +366,34 @@
           </div>
         </div>
       `;
+
+      const ndPreviewWrap = document.getElementById('ndPreviewWrap');
+      const ndPreviewImg = document.getElementById('ndPreviewImg');
+      document.getElementById('ndImgUrl').addEventListener('input', (e) => {
+        const val = e.target.value.trim();
+        if (val) {
+          ndPreviewImg.src = val;
+          ndPreviewWrap.hidden = false;
+        } else {
+          ndPreviewWrap.hidden = true;
+        }
+      });
+      document.getElementById('ndImgFile').addEventListener('change', (e) => {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+          ndPreviewImg.src = r.result;
+          ndPreviewWrap.hidden = false;
+        };
+        r.readAsDataURL(f);
+      });
+      document.getElementById('admDesignSearch').addEventListener('input', (e) => {
+        const q = e.target.value.trim().toLowerCase();
+        body.querySelectorAll('#admDesignList .item-row').forEach((row) => {
+          row.hidden = q && !row.dataset.searchText.includes(q);
+        });
+      });
 
       document.getElementById('addDesignForm').addEventListener('submit', (e) => {
         e.preventDefault();
