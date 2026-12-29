@@ -735,8 +735,14 @@
   // Hydrate CMS Settings & Social Handles
   function hydrateStoreSettingsAndSocials() {
     if (SETTINGS.storeName) {
-      document.querySelectorAll('.brand-text strong').forEach((el) => {
+      document.querySelectorAll('.shop-header .brand-text strong').forEach((el) => {
         el.innerHTML = `${esc(SETTINGS.storeName)}<span class="brand-dot">.</span>`;
+      });
+    }
+    const storeFootName = SETTINGS.storeFooterName || SETTINGS.storeName;
+    if (storeFootName) {
+      document.querySelectorAll('.shop-footer .brand-text strong').forEach((el) => {
+        el.innerHTML = `${esc(storeFootName)}<span class="brand-dot">.</span>`;
       });
     }
     if (SETTINGS.storeTagline) {

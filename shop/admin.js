@@ -781,11 +781,12 @@
         <div class="panel-card">
           <h3>Brand Name, Animated Skills, Bio &amp; Stats</h3>
           <form id="portProfileForm" class="form-grid">
-            <div class="field"><label>Brand / Display Name</label><input id="ppName" value="${esc(pr.name || 'Ernest Boakye')}"></div>
+            <div class="field"><label>Top Navbar &amp; Hero Name</label><input id="ppName" value="${esc(pr.name || 'Ernest Boakye')}"></div>
+            <div class="field"><label>Footer / Socials Section Name (can be different)</label><input id="ppFooterName" value="${esc(pr.footerName || pr.name || 'Ernest Boakye')}" placeholder="e.g. Ernesto Consult"></div>
             <div class="field"><label>Availability Badge</label><input id="ppAvail" value="${esc(pr.availText || 'Available Remotely')}"></div>
-            <div class="field full-col"><label>Animated Hero Skills (comma-separated, shown above your portrait)</label><input id="ppSkills" value="${esc(Array.isArray(pr.skills) ? pr.skills.join(', ') : (pr.skills || 'Graphic Designer, Content Creator, Technical IT Specialist, Virtual Assistant'))}"></div>
-            <div class="field"><label>Role Line (About Card)</label><input id="ppRole" value="${esc(pr.roleLine || 'Designer • Content Creator • Technical IT')}"></div>
             <div class="field"><label>Location Line</label><input id="ppLoc" value="${esc(pr.location)}"></div>
+            <div class="field full-col"><label>Animated Hero Skills (comma-separated, shown below your portrait)</label><input id="ppSkills" value="${esc(Array.isArray(pr.skills) ? pr.skills.join(', ') : (pr.skills || 'Graphic Designer, Content Creator, Technical IT Specialist, Virtual Assistant'))}"></div>
+            <div class="field"><label>Role Line (About Card)</label><input id="ppRole" value="${esc(pr.roleLine || 'Designer • Content Creator • Technical IT')}"></div>
             <div class="field"><label>Badge Subtitle</label><input id="ppBadge" value="${esc(pr.badgeSub)}"></div>
             <div class="field"><label>Hero Sticky Stat</label><input id="ppStatBadge" value="${esc(pr.statBadge || '50+ Projects')}"></div>
             <div class="field"><label>Phone / WhatsApp</label><input id="ppPhone" value="${esc(pr.phone)}"></div>
@@ -834,6 +835,7 @@
         const cur = loadPortfolioData();
         const newName = document.getElementById('ppName').value.trim() || 'Ernest Boakye';
         cur.profile.name = newName;
+        cur.profile.footerName = document.getElementById('ppFooterName').value.trim() || newName;
         cur.profile.availText = document.getElementById('ppAvail').value.trim();
         cur.profile.skills = document.getElementById('ppSkills').value.split(',').map((x) => x.trim()).filter(Boolean);
         cur.profile.roleLine = document.getElementById('ppRole').value.trim();
@@ -904,9 +906,10 @@
         <div class="panel-card">
           <h3>Store Branding, Phone, Promo &amp; Currency Rates</h3>
           <form id="settingsForm" class="form-grid">
-            <div class="field"><label>Store Brand Name</label><input id="stStoreName" value="${esc(st.storeName || 'Ernest Boakye')}" required></div>
+            <div class="field"><label>Store Brand Name (Header)</label><input id="stStoreName" value="${esc(st.storeName || 'Ernest Boakye')}" required></div>
+            <div class="field"><label>Store Footer / Socials Name (can be different)</label><input id="stFooterName" value="${esc(st.storeFooterName || st.storeName || 'Ernest Boakye')}"></div>
             <div class="field"><label>Store Tagline</label><input id="stStoreTag" value="${esc(st.storeTagline || 'Studio Store')}" required></div>
-            <div class="field full-col"><label>Store Hero Headline (Optional override)</label><input id="stHeroTitle" value="${esc(st.storeHeroTitle || '')}" placeholder="Leave blank for default editorial headline"></div>
+            <div class="field"><label>Store Hero Headline (Optional override)</label><input id="stHeroTitle" value="${esc(st.storeHeroTitle || '')}" placeholder="Leave blank for default editorial headline"></div>
             <div class="field full-col"><label>Store Hero Description</label><textarea id="stHeroSub" rows="2">${esc(st.heroSub || '')}</textarea></div>
             <div class="field"><label>Phone Display</label><input id="stPhoneDisp" value="${esc(st.phoneDisplay)}" required></div>
             <div class="field"><label>WhatsApp Digits (no +)</label><input id="stPhoneRaw" value="${esc(st.phoneRaw)}" required></div>
@@ -968,6 +971,7 @@
         cmsData.settings = {
           ...cmsData.settings,
           storeName: document.getElementById('stStoreName').value.trim() || 'Ernest Boakye',
+          storeFooterName: document.getElementById('stFooterName').value.trim() || document.getElementById('stStoreName').value.trim() || 'Ernest Boakye',
           storeTagline: document.getElementById('stStoreTag').value.trim() || 'Studio Store',
           storeHeroTitle: document.getElementById('stHeroTitle').value.trim(),
           heroSub: document.getElementById('stHeroSub').value.trim(),

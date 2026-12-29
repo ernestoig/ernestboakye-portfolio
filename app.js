@@ -231,6 +231,7 @@
   function renderPublicSite(data) {
     const p = data.profile;
     const brandName = p.name || 'Ernest Boakye';
+    const footerName = (p.footerName && p.footerName.trim()) ? p.footerName.trim() : brandName;
     document.title = `${brandName} — Graphic Designer, Content Creator & Technical IT`;
     const navBrandEl = document.getElementById('navBrandNameText');
     if (navBrandEl) navBrandEl.textContent = brandName;
@@ -239,7 +240,20 @@
     const aboutNameEl = document.getElementById('aboutCardName');
     if (aboutNameEl) aboutNameEl.textContent = brandName;
     const footSigEl = document.getElementById('footerSignatureName');
-    if (footSigEl) footSigEl.textContent = brandName;
+    if (footSigEl) footSigEl.textContent = footerName;
+    const footCopyEl = document.getElementById('footerCopyName');
+    if (footCopyEl) footCopyEl.textContent = footerName;
+
+    try {
+      const storeRaw = localStorage.getItem('eb-store-cms-v1');
+      if (storeRaw) {
+        const socials = (JSON.parse(storeRaw) || {}).socials;
+        const socRow = document.getElementById('footerSocialRow');
+        if (socRow && Array.isArray(socials) && socials.length) {
+          socRow.innerHTML = socials.filter((s) => s.active).map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener" class="social-pill">${esc(s.name)}</a>`).join('');
+        }
+      }
+    } catch {}
     const availEl = document.getElementById('availPillText');
     if (availEl && p.availText) availEl.textContent = p.availText;
     const aboutRoleEl = document.getElementById('aboutCardRole');
