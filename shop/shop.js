@@ -137,11 +137,18 @@
     wrap.innerHTML = SERVICE_CATEGORIES.map((srv) => {
       const count = CATALOG_ITEMS.filter((x) => x.serviceId === srv.id).length;
       const isActive = activeServiceId === srv.id;
+      const extraIcons = srv.id === 'cctv-safety'
+        ? `<span class="service-hub-icons" title="CCTV Camera &amp; Fire Safety Equipment" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+           </span>`
+        : '';
       return `
         <button type="button" class="service-hub-card ${isActive ? 'active' : ''}" data-select-service="${esc(srv.id)}">
           <div class="service-hub-media">
             <img src="${esc(srv.image)}" alt="${esc(srv.title)}" loading="lazy">
             <span class="service-hub-badge">${esc(srv.badge || 'Service')}</span>
+            ${extraIcons}
             <span class="service-hub-count">${count} ${count === 1 ? 'item' : 'items'}</span>
           </div>
           <div class="service-hub-body">
@@ -177,7 +184,7 @@
     if (activeServiceId === 'all') {
       badgeEl.textContent = 'All Services';
       titleEl.textContent = 'All Available Deliverables & Prices';
-      descEl.textContent = 'Showing every item across all service categories. Tap any service above to focus on one category.';
+      descEl.textContent = 'Organized by service category. Tap any service above to explore its sub-categories (e.g. Flyers, Banners, Logos or Cisco Routing & Cabling).';
     } else {
       const srv = getServiceById(activeServiceId);
       badgeEl.textContent = srv ? (srv.badge || 'Selected Service') : 'Selected Service';
@@ -206,11 +213,13 @@
       if (searchQuery.trim()) {
         const q = searchQuery.toLowerCase();
         const srvLabel = getServiceLabel(item.serviceId).toLowerCase();
+        const subCat = (item.subCategory || '').toLowerCase();
         return (
           item.title.toLowerCase().includes(q) ||
           item.subtitle.toLowerCase().includes(q) ||
           (item.description || '').toLowerCase().includes(q) ||
-          srvLabel.includes(q)
+          srvLabel.includes(q) ||
+          subCat.includes(q)
         );
       }
       return true;
@@ -222,6 +231,40 @@
     return list;
   }
 
+  function renderProductCard(item) {
+    const saved = wishlist.includes(item.id);
+    const badgeText = item.subCategory || getServiceLabel(item.serviceId);
+    return `
+      <article class="product-card" data-id="${esc(item.id)}">
+        <div class="product-media" data-open="${esc(item.id)}">
+          <img src="${esc(item.image)}" alt="${esc(item.title)}" loading="lazy">
+          <span class="product-cat">${esc(badgeText)}</span>
+          <button type="button" class="wish-btn ${saved ? 'saved' : ''}" data-wish="${esc(item.id)}" aria-label="Save ${esc(item.title)}">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+          </button>
+        </div>
+        <div class="product-body">
+          <div class="product-top-meta">
+            <span>&#9733; ${Number(item.rating || 5).toFixed(1)} (${item.reviews || 12})</span>
+            <span>${esc(item.sku || '')}</span>
+          </div>
+          <h3 class="product-title" data-open="${esc(item.id)}">${esc(item.title)}</h3>
+          <p class="product-sub">${esc(item.subtitle)}</p>
+          <div class="product-foot">
+            <div class="product-price">
+              <small>Starting from</small>
+              ${formatPrice(item.basePrice)}
+            </div>
+            <div class="product-btns">
+              <button type="button" class="btn-outline-sm" data-open="${esc(item.id)}">Customize</button>
+              <button type="button" class="btn-quick-add" data-quickadd="${esc(item.id)}">+ Order</button>
+            </div>
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
   function renderCatalog() {
     const grid = document.getElementById('productsGrid');
     const empty = document.getElementById('catalogEmpty');
@@ -230,45 +273,35 @@
     updateActiveServiceBanner(items.length);
 
     if (!items.length) {
+      grid.className = 'products-grid';
       grid.innerHTML = '';
       empty.hidden = false;
       return;
     }
     empty.hidden = true;
 
-    grid.innerHTML = items.map((item) => {
-      const saved = wishlist.includes(item.id);
-      const srvLabel = getServiceLabel(item.serviceId);
-      return `
-        <article class="product-card" data-id="${esc(item.id)}">
-          <div class="product-media" data-open="${esc(item.id)}">
-            <img src="${esc(item.image)}" alt="${esc(item.title)}" loading="lazy">
-            <span class="product-cat">${esc(srvLabel)}</span>
-            <button type="button" class="wish-btn ${saved ? 'saved' : ''}" data-wish="${esc(item.id)}" aria-label="Save ${esc(item.title)}">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
-            </button>
-          </div>
-          <div class="product-body">
-            <div class="product-top-meta">
-              <span>&#9733; ${Number(item.rating || 5).toFixed(1)} (${item.reviews || 12})</span>
-              <span>${esc(item.sku || '')}</span>
-            </div>
-            <h3 class="product-title" data-open="${esc(item.id)}">${esc(item.title)}</h3>
-            <p class="product-sub">${esc(item.subtitle)}</p>
-            <div class="product-foot">
-              <div class="product-price">
-                <small>Starting from</small>
-                ${formatPrice(item.basePrice)}
-              </div>
-              <div class="product-btns">
-                <button type="button" class="btn-outline-sm" data-open="${esc(item.id)}">Customize</button>
-                <button type="button" class="btn-quick-add" data-quickadd="${esc(item.id)}">+ Order</button>
-              </div>
-            </div>
-          </div>
-        </article>
-      `;
-    }).join('');
+    // Group by subCategory when a specific service is selected, or by Service Category when viewing all
+    const groups = new Map();
+    items.forEach((item) => {
+      const key = activeServiceId === 'all'
+        ? getServiceLabel(item.serviceId)
+        : (item.subCategory || 'Available Deliverables');
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(item);
+    });
+
+    grid.className = 'catalog-groups-wrap';
+    grid.innerHTML = Array.from(groups.entries()).map(([groupTitle, groupItems]) => `
+      <div class="catalog-group-block">
+        <div class="catalog-group-head">
+          <h3>${esc(groupTitle)}</h3>
+          <span class="catalog-group-count">${groupItems.length} ${groupItems.length === 1 ? 'item' : 'items'}</span>
+        </div>
+        <div class="products-grid">
+          ${groupItems.map(renderProductCard).join('')}
+        </div>
+      </div>
+    `).join('');
   }
 
   function renderReviewsAndFaq() {
@@ -1050,6 +1083,6 @@
   renderBag();
 
   window.addEventListener('storage', (e) => {
-    if (e.key === 'eb-store-cms-v3' || e.key === 'eb-store-cms-v2' || e.key === 'eb-store-cms-v1') window.location.reload();
+    if (e.key && e.key.startsWith('eb-store-cms-v')) window.location.reload();
   });
 })();

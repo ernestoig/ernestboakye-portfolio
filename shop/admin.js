@@ -252,6 +252,7 @@
     { label: 'Ernest Banner', path: 'assets/ernest-banner.jpg' },
     { label: 'Design Studio', path: 'assets/service-design.jpg' },
     { label: 'Networking IT', path: 'assets/service-networking.jpg' },
+    { label: 'CCTV & Fire Safety', path: 'assets/service-cctv-safety.jpg' },
     { label: 'Virtual Assistant', path: 'assets/service-va.jpg' },
     { label: 'Red Cups Night', path: 'assets/drive/red-cups-night.png' },
     { label: 'Rex Perfumes', path: 'assets/drive/design-11.png' },
