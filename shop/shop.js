@@ -5,8 +5,8 @@
 (function () {
   const CMS = window.EBStoreCMS ? window.EBStoreCMS.loadStoreCMS() : null;
   const SETTINGS = CMS ? CMS.settings : {};
-  const PHONE_DISPLAY = SETTINGS.phoneDisplay || '+233 50 183 6303';
-  const PHONE_RAW = SETTINGS.phoneRaw || '233501836303';
+  const PHONE_DISPLAY = SETTINGS.phoneDisplay || SETTINGS.phone || '+233 50 183 6303';
+  const PHONE_RAW = SETTINGS.phoneRaw || SETTINGS.whatsappNumber || '233501836303';
   const PORTFOLIO_URL = SETTINGS.portfolioUrl || '../index.html';
   const PROMO_CODE = (SETTINGS.promoCode || 'ERNEST10').toUpperCase();
   const PROMO_PCT = Number(SETTINGS.promoDiscountPct ?? 10);
@@ -15,28 +15,35 @@
   const WISH_KEY = 'eb-store-wish-v1';
   const GHS_RATE = Number(SETTINGS.ghsRate || 15.5);
 
-  const DESIGNS = CMS ? CMS.designs : [];
-  const SERVICES = CMS ? CMS.services : [];
-  const SOCIALS = CMS ? CMS.socials : [];
+  const SERVICE_CATEGORIES = CMS && Array.isArray(CMS.serviceCategories) ? CMS.serviceCategories : [];
+  const CATALOG_ITEMS = CMS && Array.isArray(CMS.catalogItems) ? CMS.catalogItems : [];
+  const SOCIALS = CMS ? CMS.socials : {};
+
+  function getServiceById(id) {
+    return SERVICE_CATEGORIES.find((s) => s.id === id) || null;
+  }
+
+  function getServiceLabel(serviceId) {
+    const srv = getServiceById(serviceId);
+    return srv ? srv.title : 'Studio Service';
+  }
 
   const REVIEWS = [
     { quote: "The logo and branding package transformed our business. Professional, unique, and gets compliments constantly.", author: 'Genesis Shishidzee', role: 'Design Client' },
     { quote: "Seamless process from request to delivery. Everything was cohesive, eye-catching, and delivered on schedule.", author: 'Mosley Vann Anderson', role: 'Branding Client' },
-    { quote: "Exceptional eye for brand colors and typography. Easily one of the most reliable creatives I have worked with.", author: 'Mr. Bright Akpende', role: 'Campaign Client' }
+    { quote: "Exceptional eye for brand colors, networking reliability, and fast delivery. Easily one of the most dependable specialists I have worked with.", author: 'Mr. Bright Akpende', role: 'Campaign & IT Client' }
   ];
 
   const FAQS = [
     { q: 'How does the phone-linked request work?', a: `When you submit your Request Bag or quick inquiry, our system packages your selected items, tier, and notes into a structured brief and links directly to Ernest's WhatsApp and phone (${PHONE_DISPLAY}), then smoothly guides you to his portfolio.` },
-    { q: 'Can I customize any design for my own brand?', a: 'Yes! Every design in the catalog is a customizable showcase. Click any item to pick a package tier, add your brand name or notes, and request a tailored version.' },
+    { q: 'How do I browse items under a specific service?', a: 'Tap any Service Category card at the top — such as Graphic Design & Branding or Networking, Cabling & IT — and the catalog immediately filters to show every deliverable and price under that service.' },
     { q: 'What payment methods are accepted?', a: 'Payments are arranged directly after confirming your brief via WhatsApp/Phone—supporting Mobile Money (MTN/Telecel), bank transfer, and international cards.' },
-    { q: 'How fast is delivery?', a: 'Standard turnaround is 3–5 business days. Need it urgently? Select the Express 24h option inside any item configurator.' }
+    { q: 'How fast is delivery?', a: 'Standard turnaround is 3–5 business days (or scheduled same-week for on-site networking & cabling). Need it urgently? Select the Express 24h option inside any item configurator.' }
   ];
-
-  const ALL_ITEMS = [...DESIGNS, ...SERVICES];
 
   // State
   let currency = 'USD';
-  let activeCategory = 'all';
+  let activeServiceId = 'all';
   let searchQuery = '';
   let sortMode = 'featured';
   let wishlistOnly = false;
@@ -73,6 +80,13 @@
     return `$${Math.round(usdAmount).toLocaleString()}`;
   }
 
+  function getTierPrice(item, tier) {
+    if (!tier) return Number(item.basePrice || 0);
+    if (tier.delta !== undefined) return Number(item.basePrice || 0) + Number(tier.delta || 0);
+    if (tier.mult !== undefined) return Math.round(Number(item.basePrice || 0) * Number(tier.mult || 1));
+    return Number(item.basePrice || 0);
+  }
+
   function showToast(msg) {
     const el = document.getElementById('toast');
     if (!el) return;
@@ -92,7 +106,8 @@
 
   // Hero Feature Rotator
   function updateHeroFeature() {
-    const item = DESIGNS[heroIndex % DESIGNS.length];
+    if (!CATALOG_ITEMS.length) return;
+    const item = CATALOG_ITEMS[heroIndex % CATALOG_ITEMS.length];
     const img = document.getElementById('heroFeatureImg');
     const cat = document.getElementById('heroFeatureCat');
     const price = document.getElementById('heroFeaturePrice');
@@ -102,7 +117,7 @@
     if (!img) return;
     img.src = item.image;
     img.alt = item.title;
-    cat.textContent = item.categoryLabel;
+    cat.textContent = getServiceLabel(item.serviceId);
     price.textContent = formatPrice(item.basePrice);
     title.textContent = item.title;
     sub.textContent = item.subtitle;
@@ -110,21 +125,92 @@
   }
 
   setInterval(() => {
-    heroIndex = (heroIndex + 1) % DESIGNS.length;
+    if (!CATALOG_ITEMS.length) return;
+    heroIndex = (heroIndex + 1) % CATALOG_ITEMS.length;
     updateHeroFeature();
   }, 4500);
 
+  // Render Clickable Service Category Cards
+  function renderServiceHub() {
+    const wrap = document.getElementById('serviceCategoryCards');
+    if (!wrap) return;
+    wrap.innerHTML = SERVICE_CATEGORIES.map((srv) => {
+      const count = CATALOG_ITEMS.filter((x) => x.serviceId === srv.id).length;
+      const isActive = activeServiceId === srv.id;
+      return `
+        <button type="button" class="service-hub-card ${isActive ? 'active' : ''}" data-select-service="${esc(srv.id)}">
+          <div class="service-hub-media">
+            <img src="${esc(srv.image)}" alt="${esc(srv.title)}" loading="lazy">
+            <span class="service-hub-badge">${esc(srv.badge || 'Service')}</span>
+            <span class="service-hub-count">${count} ${count === 1 ? 'item' : 'items'}</span>
+          </div>
+          <div class="service-hub-body">
+            <h3>${esc(srv.title)}</h3>
+            <p>${esc(srv.subtitle)}</p>
+            <span class="service-hub-cta">${isActive ? '✓ Viewing Items Below' : 'View Items & Prices →'}</span>
+          </div>
+        </button>
+      `;
+    }).join('');
+  }
+
+  function renderFilterPills() {
+    const wrap = document.getElementById('categoryFilters');
+    if (!wrap) return;
+    const pills = [
+      `<button type="button" class="filter-pill ${activeServiceId === 'all' ? 'active' : ''}" data-cat="all">All Services (${CATALOG_ITEMS.length})</button>`,
+      ...SERVICE_CATEGORIES.map((srv) => {
+        const count = CATALOG_ITEMS.filter((x) => x.serviceId === srv.id).length;
+        return `<button type="button" class="filter-pill ${activeServiceId === srv.id ? 'active' : ''}" data-cat="${esc(srv.id)}">${esc(srv.title)} (${count})</button>`;
+      }),
+    ];
+    wrap.innerHTML = pills.join('');
+  }
+
+  function updateActiveServiceBanner(filteredCount) {
+    const badgeEl = document.getElementById('activeServiceBadge');
+    const titleEl = document.getElementById('activeServiceTitle');
+    const descEl = document.getElementById('activeServiceDesc');
+    const countEl = document.getElementById('activeServiceCount');
+    if (!badgeEl || !titleEl || !descEl || !countEl) return;
+
+    if (activeServiceId === 'all') {
+      badgeEl.textContent = 'All Services';
+      titleEl.textContent = 'All Available Deliverables & Prices';
+      descEl.textContent = 'Showing every item across all service categories. Tap any service above to focus on one category.';
+    } else {
+      const srv = getServiceById(activeServiceId);
+      badgeEl.textContent = srv ? (srv.badge || 'Selected Service') : 'Selected Service';
+      titleEl.textContent = srv ? srv.title : 'Service Deliverables';
+      descEl.textContent = srv ? (srv.description || srv.subtitle) : '';
+    }
+    countEl.textContent = `${filteredCount} ${filteredCount === 1 ? 'item' : 'items'}`;
+  }
+
+  function selectServiceCategory(serviceId, scrollToCatalog) {
+    activeServiceId = serviceId || 'all';
+    renderServiceHub();
+    renderFilterPills();
+    renderCatalog();
+    if (scrollToCatalog) {
+      const target = document.getElementById('catalog');
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
   // Render Catalog
-  function getFilteredDesigns() {
-    let list = DESIGNS.filter((item) => {
+  function getFilteredItems() {
+    let list = CATALOG_ITEMS.filter((item) => {
       if (wishlistOnly && !wishlist.includes(item.id)) return false;
-      if (activeCategory !== 'all' && item.category !== activeCategory) return false;
+      if (activeServiceId !== 'all' && item.serviceId !== activeServiceId) return false;
       if (searchQuery.trim()) {
         const q = searchQuery.toLowerCase();
+        const srvLabel = getServiceLabel(item.serviceId).toLowerCase();
         return (
           item.title.toLowerCase().includes(q) ||
           item.subtitle.toLowerCase().includes(q) ||
-          item.categoryLabel.toLowerCase().includes(q)
+          (item.description || '').toLowerCase().includes(q) ||
+          srvLabel.includes(q)
         );
       }
       return true;
@@ -139,7 +225,9 @@
   function renderCatalog() {
     const grid = document.getElementById('productsGrid');
     const empty = document.getElementById('catalogEmpty');
-    const items = getFilteredDesigns();
+    const items = getFilteredItems();
+
+    updateActiveServiceBanner(items.length);
 
     if (!items.length) {
       grid.innerHTML = '';
@@ -150,21 +238,22 @@
 
     grid.innerHTML = items.map((item) => {
       const saved = wishlist.includes(item.id);
+      const srvLabel = getServiceLabel(item.serviceId);
       return `
-        <article class="product-card" data-id="${item.id}">
-          <div class="product-media" data-open="${item.id}">
+        <article class="product-card" data-id="${esc(item.id)}">
+          <div class="product-media" data-open="${esc(item.id)}">
             <img src="${esc(item.image)}" alt="${esc(item.title)}" loading="lazy">
-            <span class="product-cat">${esc(item.categoryLabel)}</span>
-            <button type="button" class="wish-btn ${saved ? 'saved' : ''}" data-wish="${item.id}" aria-label="Save ${esc(item.title)}">
+            <span class="product-cat">${esc(srvLabel)}</span>
+            <button type="button" class="wish-btn ${saved ? 'saved' : ''}" data-wish="${esc(item.id)}" aria-label="Save ${esc(item.title)}">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
             </button>
           </div>
           <div class="product-body">
             <div class="product-top-meta">
-              <span>&#9733; ${item.rating.toFixed(1)} (${item.reviews})</span>
-              <span>${esc(item.sku)}</span>
+              <span>&#9733; ${Number(item.rating || 5).toFixed(1)} (${item.reviews || 12})</span>
+              <span>${esc(item.sku || '')}</span>
             </div>
-            <h3 class="product-title" data-open="${item.id}">${esc(item.title)}</h3>
+            <h3 class="product-title" data-open="${esc(item.id)}">${esc(item.title)}</h3>
             <p class="product-sub">${esc(item.subtitle)}</p>
             <div class="product-foot">
               <div class="product-price">
@@ -172,40 +261,14 @@
                 ${formatPrice(item.basePrice)}
               </div>
               <div class="product-btns">
-                <button type="button" class="btn-outline-sm" data-open="${item.id}">Customize</button>
-                <button type="button" class="btn-quick-add" data-quickadd="${item.id}">+ Bag</button>
+                <button type="button" class="btn-outline-sm" data-open="${esc(item.id)}">Customize</button>
+                <button type="button" class="btn-quick-add" data-quickadd="${esc(item.id)}">+ Bag</button>
               </div>
             </div>
           </div>
         </article>
       `;
     }).join('');
-  }
-
-  function renderServicesStore() {
-    const grid = document.getElementById('servicesStoreGrid');
-    grid.innerHTML = SERVICES.map((srv) => `
-      <article class="service-pkg-card">
-        <div class="service-pkg-media">
-          <img src="${esc(srv.image)}" alt="${esc(srv.title)}" loading="lazy">
-          <span class="service-pkg-tag">${esc(srv.categoryLabel)}</span>
-        </div>
-        <div class="service-pkg-body">
-          <h3>${esc(srv.title)}</h3>
-          <p>${esc(srv.description)}</p>
-          <ul class="service-pkg-list">
-            ${srv.features.map((f) => `<li>${esc(f)}</li>`).join('')}
-          </ul>
-          <div class="service-pkg-foot">
-            <div class="product-price">
-              <small>Packages from</small>
-              ${formatPrice(srv.basePrice)}
-            </div>
-            <button type="button" class="btn-primary-solid btn-sm" data-open="${srv.id}">Select Tier &rarr;</button>
-          </div>
-        </div>
-      </article>
-    `).join('');
   }
 
   function renderReviewsAndFaq() {
@@ -236,7 +299,7 @@
 
   // Item Modal
   function openItemModal(id) {
-    const item = ALL_ITEMS.find((x) => x.id === id);
+    const item = CATALOG_ITEMS.find((x) => x.id === id);
     if (!item) return;
     modalItem = item;
     selectedTierIdx = 0;
@@ -244,17 +307,21 @@
 
     document.getElementById('imImg').src = item.image;
     document.getElementById('imImg').alt = item.title;
-    document.getElementById('imCat').textContent = item.categoryLabel;
-    document.getElementById('imRating').textContent = `★ ${item.rating.toFixed(1)} (${item.reviews} reviews)`;
-    document.getElementById('imSku').textContent = item.sku;
+    document.getElementById('imCat').textContent = getServiceLabel(item.serviceId);
+    document.getElementById('imRating').textContent = `★ ${Number(item.rating || 5).toFixed(1)} (${item.reviews || 12} reviews)`;
+    document.getElementById('imSku').textContent = item.sku || '';
     document.getElementById('imTitle').textContent = item.title;
     document.getElementById('imDesc').textContent = item.description;
     document.getElementById('imCustomNote').value = '';
 
+    const tiers = Array.isArray(item.tiers) && item.tiers.length
+      ? item.tiers
+      : [{ name: 'Standard Package', delta: 0 }];
+
     const tiersEl = document.getElementById('imTiers');
-    tiersEl.innerHTML = item.tiers.map((t, i) => `
+    tiersEl.innerHTML = tiers.map((t, i) => `
       <button type="button" class="tier-btn ${i === 0 ? 'active' : ''}" data-tier="${i}">
-        ${esc(t.name)} (${formatPrice(item.basePrice * t.mult)})
+        ${esc(t.name)} (${formatPrice(getTierPrice(item, t))})
       </button>
     `).join('');
 
@@ -270,7 +337,7 @@
     document.querySelectorAll('#imSpeeds .speed-btn').forEach((b) => {
       b.classList.toggle('active', b.dataset.speed === 'standard');
     });
-    document.querySelector('.express-fee').textContent = formatPrice(20);
+    document.querySelector('.express-fee').textContent = formatPrice(EXPRESS_FEE);
     updateModalTotal();
 
     document.getElementById('itemModal').classList.add('open');
@@ -284,9 +351,12 @@
 
   function getConfiguredPrice() {
     if (!modalItem) return 0;
-    const tier = modalItem.tiers[selectedTierIdx] || modalItem.tiers[0];
-    const extra = selectedSpeed === 'express' ? 20 : 0;
-    return Math.round(modalItem.basePrice * tier.mult + extra);
+    const tiers = Array.isArray(modalItem.tiers) && modalItem.tiers.length
+      ? modalItem.tiers
+      : [{ name: 'Standard Package', delta: 0 }];
+    const tier = tiers[selectedTierIdx] || tiers[0];
+    const extra = selectedSpeed === 'express' ? EXPRESS_FEE : 0;
+    return Math.round(getTierPrice(modalItem, tier) + extra);
   }
 
   function updateModalTotal() {
@@ -521,11 +591,18 @@
       return;
     }
 
+    const serviceCardBtn = e.target.closest('[data-select-service]');
+    if (serviceCardBtn) {
+      selectServiceCategory(serviceCardBtn.dataset.selectService, true);
+      return;
+    }
+
     const quickBtn = e.target.closest('[data-quickadd]');
     if (quickBtn) {
-      const item = ALL_ITEMS.find((x) => x.id === quickBtn.dataset.quickadd);
+      const item = CATALOG_ITEMS.find((x) => x.id === quickBtn.dataset.quickadd);
       if (item) {
-        addToBag(item, item.tiers[0].name, 'standard', item.basePrice, '');
+        const firstTier = (item.tiers && item.tiers[0]) ? item.tiers[0] : { name: 'Standard Package', delta: 0 };
+        addToBag(item, firstTier.name, 'standard', getTierPrice(item, firstTier), '');
       }
       return;
     }
@@ -561,10 +638,7 @@
   document.getElementById('categoryFilters').addEventListener('click', (e) => {
     const pill = e.target.closest('.filter-pill');
     if (!pill) return;
-    document.querySelectorAll('.filter-pill').forEach((p) => p.classList.remove('active'));
-    pill.classList.add('active');
-    activeCategory = pill.dataset.cat;
-    renderCatalog();
+    selectServiceCategory(pill.dataset.cat, false);
   });
 
   document.getElementById('catalogSort').addEventListener('change', (e) => {
@@ -573,13 +647,11 @@
   });
 
   document.getElementById('resetFiltersBtn').addEventListener('click', () => {
-    activeCategory = 'all';
     searchQuery = '';
     wishlistOnly = false;
     document.getElementById('catalogSearch').value = '';
     document.getElementById('wishlistFilterBtn').classList.remove('active');
-    document.querySelectorAll('.filter-pill').forEach((p) => p.classList.toggle('active', p.dataset.cat === 'all'));
-    renderCatalog();
+    selectServiceCategory('all', false);
   });
 
   document.getElementById('wishlistFilterBtn').addEventListener('click', (e) => {
@@ -596,7 +668,6 @@
       currency = btn.dataset.currency;
       updateHeroFeature();
       renderCatalog();
-      renderServicesStore();
       renderBag();
       if (modalItem) openItemModal(modalItem.id);
     });
@@ -734,20 +805,22 @@
 
   // Hydrate CMS Settings & Social Handles
   function hydrateStoreSettingsAndSocials() {
-    if (SETTINGS.storeName) {
+    const brandName = SETTINGS.storeName || SETTINGS.storeBrand;
+    if (brandName) {
       document.querySelectorAll('.shop-header .brand-text strong').forEach((el) => {
-        el.innerHTML = `${esc(SETTINGS.storeName)}<span class="brand-dot">.</span>`;
+        el.innerHTML = `${esc(brandName)}<span class="brand-dot">.</span>`;
       });
     }
-    const storeFootName = SETTINGS.storeFooterName || SETTINGS.storeName;
+    const storeFootName = SETTINGS.storeFooterName || SETTINGS.footerBrand || brandName;
     if (storeFootName) {
       document.querySelectorAll('.shop-footer .brand-text strong').forEach((el) => {
         el.innerHTML = `${esc(storeFootName)}<span class="brand-dot">.</span>`;
       });
     }
-    if (SETTINGS.storeTagline) {
+    const tagline = SETTINGS.storeTagline || SETTINGS.storeSubtitle;
+    if (tagline) {
       document.querySelectorAll('.brand-text small').forEach((el) => {
-        el.textContent = SETTINGS.storeTagline;
+        el.textContent = tagline;
       });
     }
     if (SETTINGS.storeLogo) {
@@ -758,7 +831,9 @@
     const heroTitle = document.querySelector('.hero-title');
     if (heroTitle && SETTINGS.storeHeroTitle) heroTitle.textContent = SETTINGS.storeHeroTitle;
     const heroSub = document.querySelector('.hero-sub');
-    if (heroSub && SETTINGS.heroSub) heroSub.textContent = SETTINGS.heroSub;
+    if (heroSub && (SETTINGS.heroSub || SETTINGS.storeHeroSub)) {
+      heroSub.textContent = SETTINGS.heroSub || SETTINGS.storeHeroSub;
+    }
 
     const fPhone = document.getElementById('footerPhoneLink');
     if (fPhone) {
@@ -778,10 +853,19 @@
     if (cText) cText.textContent = PHONE_DISPLAY;
 
     const socialsWrap = document.getElementById('footerSocials');
-    if (socialsWrap && SOCIALS.length) {
-      socialsWrap.innerHTML = SOCIALS.filter((s) => s.active).map((s) => `
-        <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>
-      `).join('');
+    if (socialsWrap && SOCIALS) {
+      if (Array.isArray(SOCIALS)) {
+        socialsWrap.innerHTML = SOCIALS.filter((s) => s.active).map((s) => `
+          <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>
+        `).join('');
+      } else if (typeof SOCIALS === 'object') {
+        const entries = Object.entries(SOCIALS).filter(([, url]) => Boolean(url));
+        if (entries.length) {
+          socialsWrap.innerHTML = entries.map(([name, url]) => `
+            <a href="${esc(url)}" target="_blank" rel="noopener">${esc(name.charAt(0).toUpperCase() + name.slice(1))}</a>
+          `).join('');
+        }
+      }
     }
   }
 
@@ -805,28 +889,26 @@
   function getArgonReply(query) {
     const q = query.toLowerCase();
     if (q.includes('issue') || q.includes('problem') || q.includes('help') || q.includes('error') || q.includes('support') || q.includes('trouble')) {
-      return `I'm here to help! If you're having trouble selecting a tier, applying promo code ${PROMO_CODE}, or submitting a request, click "Request Now" in the bottom-right or message Ernest directly on WhatsApp at ${PHONE_DISPLAY}.`;
+      return `I'm here to help! Tap any Service Category card at the top to see its items and prices, or click "Request Now" in the bottom-right to message Ernest directly on WhatsApp at ${PHONE_DISPLAY}.`;
     }
     if (q.includes('price') || q.includes('cost') || q.includes('how much') || q.includes('rate')) {
-      const minDes = DESIGNS.length ? Math.min(...DESIGNS.map((d) => d.basePrice)) : 35;
-      const minSrv = SERVICES.length ? Math.min(...SERVICES.map((s) => s.basePrice)) : 95;
-      return `Designs start from ${formatPrice(minDes)} and professional service packages start from ${formatPrice(minSrv)}. You can switch between USD ($) and GHS (₵) in the top bar, and use code ${PROMO_CODE} for ${PROMO_PCT}% off!`;
+      const minPrice = CATALOG_ITEMS.length ? Math.min(...CATALOG_ITEMS.map((d) => d.basePrice)) : 40;
+      return `Items start from ${formatPrice(minPrice)}. Tap any service (like Graphic Design or Networking & Cabling) to see exact deliverables and pricing. You can switch between USD ($) and GHS (₵) in the top bar, and use code ${PROMO_CODE} for ${PROMO_PCT}% off!`;
     }
-    if (q.includes('service') || q.includes('offer') || q.includes('skill') || q.includes('network') || q.includes('va')) {
-      const names = SERVICES.map((s) => `${s.title} (from ${formatPrice(s.basePrice)})`).join(', ');
-      return `Ernest offers: ${names}. Click "Select Tier" on any service card to customize your package.`;
+    if (q.includes('service') || q.includes('offer') || q.includes('skill') || q.includes('network') || q.includes('cabl') || q.includes('va')) {
+      const names = SERVICE_CATEGORIES.map((s) => s.title).join(', ');
+      return `Ernest offers: ${names}. Tap any Service card in Step 01 to view all items and prices under that service!`;
     }
     if (q.includes('order') || q.includes('request') || q.includes('pay') || q.includes('book') || q.includes('whatsapp')) {
-      return `Add any design or service to your Request Bag, then click "Proceed to Phone Request". Your brief is packaged and linked straight to Ernest's WhatsApp/Phone (${PHONE_DISPLAY}), supporting Mobile Money, bank transfer, and international cards.`;
+      return `Add any design or IT/VA package to your Request Bag, then click "Proceed to Phone Request". Your brief is packaged and linked straight to Ernest's WhatsApp/Phone (${PHONE_DISPLAY}), supporting Mobile Money, bank transfer, and international cards.`;
     }
     if (q.includes('promo') || q.includes('discount') || q.includes('coupon')) {
       return `Use promo code ${PROMO_CODE} inside your Request Bag to get ${PROMO_PCT}% off your total estimate!`;
     }
     if (q.includes('social') || q.includes('instagram') || q.includes('behance') || q.includes('tiktok')) {
-      const activeSoc = SOCIALS.filter((s) => s.active).map((s) => s.name).join(', ');
-      return `You can connect with Ernest on ${activeSoc || 'Behance, Instagram, and TikTok'} — all links are in the footer below!`;
+      return `You can connect with Ernest via the social links in the footer below or message ${PHONE_DISPLAY}!`;
     }
-    return `Great question! I'm Argon AI. You can ask me about design prices, services (Design, Cisco IT, VA, Content), promo code ${PROMO_CODE}, or reach Ernest directly at ${PHONE_DISPLAY}.`;
+    return `Great question! I'm Argon AI. Tap any Service Category (Graphic Design, Networking & Cabling, Virtual Assistant, or Content & AI) to browse items & prices, ask about promo code ${PROMO_CODE}, or reach Ernest at ${PHONE_DISPLAY}.`;
   }
 
   function openArgon() {
@@ -834,7 +916,7 @@
     argonPanel.setAttribute('aria-hidden', 'false');
     if (!argonBooted) {
       argonBooted = true;
-      appendArgonMsg(`Hi! I'm Argon AI, Ernest Boakye's studio assistant. Ask me about design prices, services, promo code ${PROMO_CODE}, or any issue you need help with!`, 'bot');
+      appendArgonMsg(`Hi! I'm Argon AI, Ernest Boakye's studio assistant. Tap any service to see its items and prices, or ask me anything!`, 'bot');
     }
   }
 
@@ -871,12 +953,13 @@
   // Init
   hydrateStoreSettingsAndSocials();
   updateHeroFeature();
+  renderServiceHub();
+  renderFilterPills();
   renderCatalog();
-  renderServicesStore();
   renderReviewsAndFaq();
   renderBag();
 
   window.addEventListener('storage', (e) => {
-    if (e.key === 'eb-store-cms-v1') window.location.reload();
+    if (e.key === 'eb-store-cms-v2' || e.key === 'eb-store-cms-v1') window.location.reload();
   });
 })();

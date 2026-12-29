@@ -137,31 +137,36 @@
     if (st.storeLogo) {
       pData.profile.logo = st.storeLogo.startsWith('../') ? st.storeLogo.replace(/^\.\.\//, '') : st.storeLogo;
     }
-    if (st.phoneDisplay) pData.profile.phone = st.phoneDisplay;
+    if (st.phoneDisplay || st.phone) pData.profile.phone = st.phoneDisplay || st.phone;
     if (st.email) pData.profile.email = st.email;
 
-    pData.designs = cmsData.designs.map((d) => ({
-      id: d.id,
-      title: d.title,
-      category: d.category,
-      categoryLabel: d.categoryLabel,
-      subtitle: d.subtitle,
-      image: d.image.replace(/^\.\.\//, ''),
-      details: d.description
-    }));
-    if (cmsData.services.length) {
-      pData.services = cmsData.services.map((s, idx) => ({
+    const srvMap = {};
+    (cmsData.serviceCategories || []).forEach((s) => { srvMap[s.id] = s; });
+
+    pData.designs = (cmsData.catalogItems || [])
+      .filter((d) => d.serviceId === 'design')
+      .map((d) => ({
+        id: d.id,
+        title: d.title,
+        category: d.serviceId,
+        categoryLabel: (srvMap[d.serviceId] && srvMap[d.serviceId].title) || 'Graphic Design',
+        subtitle: d.subtitle,
+        image: (d.image || '').replace(/^\.\.\//, ''),
+        details: d.description
+      }));
+    if ((cmsData.serviceCategories || []).length) {
+      pData.services = cmsData.serviceCategories.map((s, idx) => ({
         id: s.id,
-        num: `0${idx + 1} / ${s.categoryLabel.toUpperCase()}`,
-        tag: s.categoryLabel,
+        num: `0${idx + 1} / ${(s.badge || s.title).toUpperCase()}`,
+        tag: s.badge || s.title,
         title: s.title,
-        desc: s.description,
-        image: s.image.replace(/^\.\.\//, ''),
-        images: [s.image.replace(/^\.\.\//, '')],
+        desc: s.description || s.subtitle,
+        image: (s.image || '').replace(/^\.\.\//, ''),
+        images: [(s.image || '').replace(/^\.\.\//, '')],
         icon: idx === 1 ? 'network' : idx === 2 ? 'headset' : 'pen',
         meterLabel: 'Client Satisfaction',
         meterValue: 97,
-        features: s.features || []
+        features: [s.subtitle].filter(Boolean)
       }));
     }
     return pData;
@@ -248,15 +253,15 @@
     { label: 'Design Studio', path: 'assets/service-design.jpg' },
     { label: 'Networking IT', path: 'assets/service-networking.jpg' },
     { label: 'Virtual Assistant', path: 'assets/service-va.jpg' },
-    { label: 'Sisi Pop', path: 'assets/sisi-pop.jpg' },
-    { label: 'Chop Slow', path: 'assets/chop-slow.png' },
-    { label: 'Name 12 Juice', path: 'assets/name12-juice.png' },
-    { label: 'Native Sunday', path: 'assets/native-sunday.png' },
-    { label: 'Night of Glory', path: 'assets/night-of-glory.png' },
-    { label: 'Ridex Arena', path: 'assets/ridex-arena.png' },
-    { label: 'Sharp Minds', path: 'assets/sharp-minds.png' },
-    { label: "Farmer's Day", path: 'assets/farmers-day.png' },
-    { label: 'Grow Gardening', path: 'assets/grow-gardening.png' }
+    { label: 'Red Cups Night', path: 'assets/drive/red-cups-night.png' },
+    { label: 'Rex Perfumes', path: 'assets/drive/design-11.png' },
+    { label: 'Name 12 Juice', path: 'assets/drive/design-06.png' },
+    { label: 'ESTO Editorial', path: 'assets/drive/design-02.png' },
+    { label: 'Sportshow MVP', path: 'assets/drive/design-04.png' },
+    { label: 'We Are Hiring', path: 'assets/drive/design-05.png' },
+    { label: 'Grow Gardening', path: 'assets/drive/design-03.png' },
+    { label: "Farmer's Day", path: 'assets/drive/design-01.png' },
+    { label: 'Sisi Pop', path: 'assets/sisi-pop.jpg' }
   ];
 
   const editModal = document.getElementById('editModal');
@@ -292,33 +297,28 @@
   }
 
   function openEditDesignModal(idx) {
-    const d = cmsData.designs[idx];
+    const d = cmsData.catalogItems[idx];
     if (!d) return;
-    document.getElementById('emTitle').textContent = `Edit Design: ${d.title}`;
+    const catOptions = (cmsData.serviceCategories || []).map((srv) =>
+      `<option value="${esc(srv.id)}" ${d.serviceId === srv.id ? 'selected' : ''}>${esc(srv.title)}</option>`
+    ).join('');
+    document.getElementById('emTitle').textContent = `Edit Item: ${d.title}`;
     editModalForm.innerHTML = `
       <div class="field"><label>Title</label><input id="edTitle" value="${esc(d.title)}" required></div>
       <div class="field"><label>Price (USD $)</label><input type="number" id="edPrice" value="${d.basePrice}" min="1" required></div>
-      <div class="field"><label>Category</label>
-        <select id="edCat">
-          <option value="food" ${d.category === 'food' ? 'selected' : ''}>Food &amp; Beverage</option>
-          <option value="events" ${d.category === 'events' ? 'selected' : ''}>Events &amp; Faith</option>
-          <option value="beauty" ${d.category === 'beauty' ? 'selected' : ''}>Beauty &amp; Lifestyle</option>
-          <option value="brand" ${d.category === 'brand' ? 'selected' : ''}>Brand &amp; Services</option>
-        </select>
+      <div class="field"><label>Service Category</label>
+        <select id="edCat">${catOptions}</select>
       </div>
       <div class="field"><label>Subtitle</label><input id="edSub" value="${esc(d.subtitle)}" required></div>
       <div class="field full-col"><label>Image URL / Path</label><input id="edImg" value="${esc(d.image)}" required></div>
       <div class="field full-col"><label>Description</label><textarea id="edDesc" rows="3">${esc(d.description)}</textarea></div>
-      <div class="field full-col"><button type="submit" class="btn-solid full">Save Design Changes</button></div>
+      <div class="field full-col"><button type="submit" class="btn-solid full">Save Item Changes</button></div>
     `;
     editModalForm.onsubmit = (e) => {
       e.preventDefault();
-      const cat = document.getElementById('edCat').value;
-      const labels = { food: 'Food & Beverage', events: 'Events & Faith', beauty: 'Beauty & Lifestyle', brand: 'Brand & Services' };
       d.title = document.getElementById('edTitle').value.trim();
       d.basePrice = Math.max(1, Number(document.getElementById('edPrice').value) || 1);
-      d.category = cat;
-      d.categoryLabel = labels[cat] || 'Brand & Services';
+      d.serviceId = document.getElementById('edCat').value;
       d.subtitle = document.getElementById('edSub').value.trim();
       d.image = document.getElementById('edImg').value.trim();
       d.description = document.getElementById('edDesc').value.trim();
@@ -331,27 +331,24 @@
   }
 
   function openEditServiceModal(idx) {
-    const s = cmsData.services[idx];
+    const s = cmsData.serviceCategories[idx];
     if (!s) return;
-    document.getElementById('emTitle').textContent = `Edit Service: ${s.title}`;
+    document.getElementById('emTitle').textContent = `Edit Service Category: ${s.title}`;
     editModalForm.innerHTML = `
       <div class="field"><label>Service Title</label><input id="esTitle" value="${esc(s.title)}" required></div>
-      <div class="field"><label>Starting Price (USD $)</label><input type="number" id="esPrice" value="${s.basePrice}" min="1" required></div>
-      <div class="field"><label>Category Tag</label><input id="esTag" value="${esc(s.categoryLabel)}" required></div>
-      <div class="field"><label>Image URL / Path</label><input id="esImg" value="${esc(s.image)}" required></div>
-      <div class="field full-col"><label>Description</label><textarea id="esDesc" rows="3" required>${esc(s.description)}</textarea></div>
-      <div class="field full-col"><label>Features (comma-separated)</label><input id="esFeats" value="${esc((s.features || []).join(', '))}"></div>
-      <div class="field full-col"><button type="submit" class="btn-solid full">Save Service Changes</button></div>
+      <div class="field"><label>Badge Tag</label><input id="esTag" value="${esc(s.badge || '')}" required></div>
+      <div class="field full-col"><label>Subtitle</label><input id="esSub" value="${esc(s.subtitle || '')}" required></div>
+      <div class="field full-col"><label>Cover Image URL / Path</label><input id="esImg" value="${esc(s.image)}" required></div>
+      <div class="field full-col"><label>Description</label><textarea id="esDesc" rows="3" required>${esc(s.description || '')}</textarea></div>
+      <div class="field full-col"><button type="submit" class="btn-solid full">Save Service Category</button></div>
     `;
     editModalForm.onsubmit = (e) => {
       e.preventDefault();
       s.title = document.getElementById('esTitle').value.trim();
-      s.basePrice = Math.max(1, Number(document.getElementById('esPrice').value) || 1);
-      s.categoryLabel = document.getElementById('esTag').value.trim();
+      s.badge = document.getElementById('esTag').value.trim();
+      s.subtitle = document.getElementById('esSub').value.trim();
       s.image = document.getElementById('esImg').value.trim();
       s.description = document.getElementById('esDesc').value.trim();
-      s.subtitle = s.description;
-      s.features = document.getElementById('esFeats').value.split(',').map((x) => x.trim()).filter(Boolean);
       saveStore(`Updated "${s.title}"!`);
       editModal.classList.remove('open');
       renderTab();
@@ -371,10 +368,10 @@
       subEl.textContent = 'Choose a section below to edit your Main Portfolio or E-Commerce Studio Store.';
       body.innerHTML = `
         <div class="kpi-grid">
-          <div class="kpi-card"><small>Store Designs</small><strong>${cmsData.designs.length}</strong></div>
-          <div class="kpi-card"><small>Services &amp; Skills</small><strong>${cmsData.services.length}</strong></div>
-          <div class="kpi-card"><small>Social Handles</small><strong>${cmsData.socials.filter((s) => s.active).length}</strong></div>
-          <div class="kpi-card"><small>WhatsApp Line</small><strong style="font-size:1.25rem;">${esc(cmsData.settings.phoneDisplay)}</strong></div>
+          <div class="kpi-card"><small>Catalog Items</small><strong>${(cmsData.catalogItems || []).length}</strong></div>
+          <div class="kpi-card"><small>Service Categories</small><strong>${(cmsData.serviceCategories || []).length}</strong></div>
+          <div class="kpi-card"><small>Social Handles</small><strong>${(cmsData.socials || []).filter((s) => s.active).length}</strong></div>
+          <div class="kpi-card"><small>WhatsApp Line</small><strong style="font-size:1.25rem;">${esc(cmsData.settings.phoneDisplay || cmsData.settings.phone)}</strong></div>
         </div>
 
         <div class="panel-card">
@@ -420,46 +417,49 @@
     }
 
     if (activeTab === 'designs') {
-      titleEl.textContent = 'Products, Designs & Prices';
-      subEl.textContent = 'Add new products or designs, preview images live, and update prices in one click.';
+      const srvMap = {};
+      (cmsData.serviceCategories || []).forEach((s) => { srvMap[s.id] = s; });
+      const srvOptions = (cmsData.serviceCategories || []).map((s) =>
+        `<option value="${esc(s.id)}">${esc(s.title)}</option>`
+      ).join('');
+
+      titleEl.textContent = 'Items, Designs & Prices';
+      subEl.textContent = 'Add designs, networking packages, or VA items under any Service Category and update prices in one click.';
       body.innerHTML = `
         <div class="panel-card">
-          <h3>+ Add New Product / Design</h3>
+          <h3>+ Add New Item Under a Service</h3>
           <form id="addDesignForm" class="form-grid">
-            <div class="field"><label>Title *</label><input id="ndTitle" required placeholder="e.g. AfroTech Summit Flyer"></div>
+            <div class="field"><label>Title *</label><input id="ndTitle" required placeholder="e.g. Office Cat6 Cabling"></div>
             <div class="field"><label>Price (USD $) *</label><input type="number" id="ndPrice" required min="1" value="50"></div>
-            <div class="field"><label>Category</label>
-              <select id="ndCat">
-                <option value="food">Food &amp; Beverage</option>
-                <option value="events">Events &amp; Faith</option>
-                <option value="beauty">Beauty &amp; Lifestyle</option>
-                <option value="brand">Brand &amp; Services</option>
-              </select>
+            <div class="field"><label>Service Category *</label>
+              <select id="ndCat">${srvOptions}</select>
             </div>
-            <div class="field"><label>Short Subtitle *</label><input id="ndSub" required placeholder="e.g. Event &amp; digital poster"></div>
-            <div class="field"><label>Image URL (or upload file)</label><input id="ndImgUrl" placeholder="../assets/sisi-pop.jpg"></div>
+            <div class="field"><label>Short Subtitle *</label><input id="ndSub" required placeholder="e.g. Structured LAN & testing"></div>
+            <div class="field"><label>Image URL (or upload file)</label><input id="ndImgUrl" placeholder="../assets/drive/red-cups-night.png"></div>
             <div class="field"><label>Upload Image File</label><input type="file" id="ndImgFile" accept="image/*"></div>
             <div class="field full-col" id="ndPreviewWrap" hidden>
               <label>Image Preview</label>
               <img id="ndPreviewImg" src="" alt="Preview" style="width:96px; height:96px; object-fit:cover; border-radius:10px; border:1px solid var(--border);">
             </div>
-            <div class="field full-col"><label>Description</label><textarea id="ndDesc" rows="2" placeholder="Describe this product or artwork..."></textarea></div>
-            <div class="field full-col"><button type="submit" class="btn-solid">+ Add Product to Store</button></div>
+            <div class="field full-col"><label>Description</label><textarea id="ndDesc" rows="2" placeholder="Describe what is included..."></textarea></div>
+            <div class="field full-col"><button type="submit" class="btn-solid">+ Add Item to Store</button></div>
           </form>
         </div>
 
         <div class="panel-card">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
-            <h3 style="margin:0;">Store Products &amp; Designs (${cmsData.designs.length})</h3>
-            <input type="search" id="admDesignSearch" placeholder="Search products..." style="padding:8px 14px; border-radius:999px; border:1px solid var(--border); background:var(--bg); font-size:0.84rem; min-width:210px;">
+            <h3 style="margin:0;">All Catalog Items (${cmsData.catalogItems.length})</h3>
+            <input type="search" id="admDesignSearch" placeholder="Search items or services..." style="padding:8px 14px; border-radius:999px; border:1px solid var(--border); background:var(--bg); font-size:0.84rem; min-width:210px;">
           </div>
           <div class="item-list" id="admDesignList">
-            ${cmsData.designs.map((d, idx) => `
-              <div class="item-row" data-search-text="${esc((d.title + ' ' + d.categoryLabel + ' ' + d.subtitle).toLowerCase())}">
+            ${cmsData.catalogItems.map((d, idx) => {
+              const srvName = (srvMap[d.serviceId] && srvMap[d.serviceId].title) || d.serviceId;
+              return `
+              <div class="item-row" data-search-text="${esc((d.title + ' ' + srvName + ' ' + d.subtitle).toLowerCase())}">
                 <img src="${esc(d.image)}" alt="${esc(d.title)}">
                 <div>
                   <h4>${esc(d.title)}</h4>
-                  <small>${esc(d.categoryLabel)} &bull; ${esc(d.subtitle)}</small>
+                  <small>${esc(srvName)} &bull; ${esc(d.subtitle)}</small>
                 </div>
                 <div class="row-actions">
                   <label style="font-size:0.75rem; font-weight:700;">$</label>
@@ -469,7 +469,8 @@
                   <button type="button" class="btn-danger-sm" data-del-design="${idx}">Delete</button>
                 </div>
               </div>
-            `).join('')}
+            `;
+            }).join('')}
           </div>
         </div>
       `;
@@ -488,12 +489,10 @@
       document.getElementById('ndImgFile').addEventListener('change', (e) => {
         const f = e.target.files && e.target.files[0];
         if (!f) return;
-        const r = new FileReader();
-        r.onload = () => {
-          ndPreviewImg.src = r.result;
+        compressImageFile(f, 800, (dataUrl) => {
+          ndPreviewImg.src = dataUrl;
           ndPreviewWrap.hidden = false;
-        };
-        r.readAsDataURL(f);
+        });
       });
       document.getElementById('admDesignSearch').addEventListener('input', (e) => {
         const q = e.target.value.trim().toLowerCase();
@@ -504,38 +503,35 @@
 
       document.getElementById('addDesignForm').addEventListener('submit', (e) => {
         e.preventDefault();
-        const catVal = document.getElementById('ndCat').value;
-        const catLabels = { food: 'Food & Beverage', events: 'Events & Faith', beauty: 'Beauty & Lifestyle', brand: 'Brand & Services' };
+        const srvVal = document.getElementById('ndCat').value;
         const fileInput = document.getElementById('ndImgFile');
-        const urlVal = document.getElementById('ndImgUrl').value.trim() || '../assets/service-design.jpg';
+        const defaultImg = (srvMap[srvVal] && srvMap[srvVal].image) || '../assets/service-design.jpg';
+        const urlVal = document.getElementById('ndImgUrl').value.trim() || defaultImg;
 
         const finalize = (imgSrc) => {
-          cmsData.designs.unshift({
-            id: 'd-' + Date.now(),
-            sku: `EB-DES-${String(cmsData.designs.length + 1).padStart(2, '0')}`,
+          cmsData.catalogItems.unshift({
+            id: 'item-' + Date.now(),
+            serviceId: srvVal,
+            sku: `EB-${String(cmsData.catalogItems.length + 1).padStart(3, '0')}`,
             title: document.getElementById('ndTitle').value.trim(),
-            category: catVal,
-            categoryLabel: catLabels[catVal] || 'Brand & Services',
             subtitle: document.getElementById('ndSub').value.trim(),
-            description: document.getElementById('ndDesc').value.trim() || 'Custom studio design tailored to your brand.',
+            description: document.getElementById('ndDesc').value.trim() || 'Custom studio deliverable tailored to your requirements.',
             image: imgSrc,
             basePrice: Number(document.getElementById('ndPrice').value) || 45,
             rating: 5.0,
             reviews: 1,
             tiers: [
-              { name: 'Standard Adaptation', mult: 1 },
-              { name: 'Social Kit', mult: 1.5 },
-              { name: 'Print + Source', mult: 2.2 }
+              { name: 'Standard Package', delta: 0 },
+              { name: 'Plus Package', delta: 35 },
+              { name: 'Full Pro Suite', delta: 75 }
             ]
           });
-          saveStore('New design added!');
+          saveStore('New item added!');
           renderTab();
         };
 
         if (fileInput.files && fileInput.files[0]) {
-          const reader = new FileReader();
-          reader.onload = () => finalize(reader.result);
-          reader.readAsDataURL(fileInput.files[0]);
+          compressImageFile(fileInput.files[0], 800, finalize);
         } else {
           finalize(urlVal);
         }
@@ -545,8 +541,8 @@
         btn.addEventListener('click', () => {
           const idx = Number(btn.dataset.saveDesign);
           const input = body.querySelector(`[data-design-price="${idx}"]`);
-          cmsData.designs[idx].basePrice = Math.max(1, Number(input.value) || 1);
-          saveStore(`Price updated for "${cmsData.designs[idx].title}"`);
+          cmsData.catalogItems[idx].basePrice = Math.max(1, Number(input.value) || 1);
+          saveStore(`Price updated for "${cmsData.catalogItems[idx].title}"`);
         });
       });
 
@@ -557,7 +553,7 @@
       body.querySelectorAll('[data-del-design]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const idx = Number(btn.dataset.delDesign);
-          const removed = cmsData.designs.splice(idx, 1)[0];
+          const removed = cmsData.catalogItems.splice(idx, 1)[0];
           saveStore(`Removed "${removed.title}"`);
           renderTab();
         });
@@ -566,78 +562,59 @@
     }
 
     if (activeTab === 'services') {
-      titleEl.textContent = 'Services & Skills';
-      subEl.textContent = 'Edit your services, skills, starting prices, and package features.';
+      titleEl.textContent = 'Service Categories';
+      subEl.textContent = 'Manage top-level Service Categories (Design, Networking & Cabling, VA, Content & AI).';
       body.innerHTML = `
         <div class="panel-card">
-          <h3>+ Add New Service / Skill</h3>
+          <h3>+ Add New Service Category</h3>
           <form id="addServiceForm" class="form-grid">
-            <div class="field"><label>Service Title *</label><input id="nsTitle" required placeholder="e.g. Website Design"></div>
-            <div class="field"><label>Starting Price (USD $) *</label><input type="number" id="nsPrice" required min="1" value="140"></div>
-            <div class="field"><label>Category Tag *</label><input id="nsTag" required placeholder="e.g. Digital Studio"></div>
-            <div class="field"><label>Image URL</label><input id="nsImg" value="../assets/service-design.jpg"></div>
-            <div class="field full-col"><label>Description *</label><textarea id="nsDesc" rows="2" required placeholder="What does this service include?"></textarea></div>
-            <div class="field full-col"><label>Features (comma-separated)</label><input id="nsFeats" placeholder="Responsive Design, Fast Delivery, Support"></div>
-            <div class="field full-col"><button type="submit" class="btn-solid">Add Service Package</button></div>
+            <div class="field"><label>Service Category Title *</label><input id="nsTitle" required placeholder="e.g. Web Development"></div>
+            <div class="field"><label>Badge Tag *</label><input id="nsTag" required placeholder="e.g. Full-Stack"></div>
+            <div class="field"><label>Short Subtitle *</label><input id="nsSub" required placeholder="e.g. Landing pages, stores & web apps"></div>
+            <div class="field"><label>Cover Image URL</label><input id="nsImg" value="../assets/service-design.jpg"></div>
+            <div class="field full-col"><label>Description *</label><textarea id="nsDesc" rows="2" required placeholder="Describe what clients find inside this service..."></textarea></div>
+            <div class="field full-col"><button type="submit" class="btn-solid">Add Service Category</button></div>
           </form>
         </div>
 
         <div class="panel-card">
-          <h3>Active Services (${cmsData.services.length})</h3>
+          <h3>Active Service Categories (${cmsData.serviceCategories.length})</h3>
           <div class="item-list">
-            ${cmsData.services.map((s, idx) => `
+            ${cmsData.serviceCategories.map((s, idx) => {
+              const itemCount = (cmsData.catalogItems || []).filter((x) => x.serviceId === s.id).length;
+              return `
               <div class="item-row">
                 <img src="${esc(s.image)}" alt="${esc(s.title)}">
                 <div>
                   <h4>${esc(s.title)}</h4>
-                  <small>${esc(s.categoryLabel)} &bull; ${esc((s.features || []).slice(0, 2).join(', '))}</small>
+                  <small>${esc(s.badge || 'Service')} &bull; ${itemCount} items &bull; ${esc(s.subtitle)}</small>
                 </div>
                 <div class="row-actions">
-                  <label style="font-size:0.75rem; font-weight:700;">$</label>
-                  <input type="number" class="price-inline" value="${s.basePrice}" min="1" data-srv-price="${idx}">
-                  <button type="button" class="btn-outline" data-save-srv="${idx}">Save $</button>
                   <button type="button" class="btn-outline" data-edit-srv="${idx}">Edit</button>
                   <button type="button" class="btn-danger-sm" data-del-srv="${idx}">Delete</button>
                 </div>
               </div>
-            `).join('')}
+            `;
+            }).join('')}
           </div>
         </div>
       `;
 
       document.getElementById('addServiceForm').addEventListener('submit', (e) => {
         e.preventDefault();
-        const feats = document.getElementById('nsFeats').value.split(',').map((x) => x.trim()).filter(Boolean);
-        cmsData.services.push({
-          id: 'srv-' + Date.now(),
-          sku: `EB-SRV-${String(cmsData.services.length + 1).padStart(2, '0')}`,
-          title: document.getElementById('nsTitle').value.trim(),
-          category: 'service',
-          categoryLabel: document.getElementById('nsTag').value.trim(),
-          subtitle: document.getElementById('nsDesc').value.trim(),
+        const title = document.getElementById('nsTitle').value.trim();
+        const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || ('srv-' + Date.now());
+        cmsData.serviceCategories.push({
+          id: slug,
+          slug: slug,
+          title: title,
+          badge: document.getElementById('nsTag').value.trim(),
+          subtitle: document.getElementById('nsSub').value.trim(),
           description: document.getElementById('nsDesc').value.trim(),
-          image: document.getElementById('nsImg').value.trim() || '../assets/service-design.jpg',
-          basePrice: Number(document.getElementById('nsPrice').value) || 100,
-          rating: 5.0,
-          reviews: 1,
-          features: feats.length ? feats : ['Consultation', 'Professional Delivery'],
-          tiers: [
-            { name: 'Starter', mult: 1 },
-            { name: 'Pro', mult: 1.75 },
-            { name: 'Enterprise', mult: 2.6 }
-          ]
+          image: document.getElementById('nsImg').value.trim() || '../assets/service-design.jpg'
         });
-        saveStore('Service added!');
+        saveStore('Service category added!');
         renderTab();
-      });
-
-      body.querySelectorAll('[data-save-srv]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const idx = Number(btn.dataset.saveSrv);
-          const input = body.querySelector(`[data-srv-price="${idx}"]`);
-          cmsData.services[idx].basePrice = Math.max(1, Number(input.value) || 1);
-          saveStore(`Price updated for "${cmsData.services[idx].title}"`);
-        });
       });
 
       body.querySelectorAll('[data-edit-srv]').forEach((btn) => {
@@ -647,7 +624,7 @@
       body.querySelectorAll('[data-del-srv]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const idx = Number(btn.dataset.delSrv);
-          const removed = cmsData.services.splice(idx, 1)[0];
+          const removed = cmsData.serviceCategories.splice(idx, 1)[0];
           saveStore(`Removed "${removed.title}"`);
           renderTab();
         });

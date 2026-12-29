@@ -1,361 +1,491 @@
 /* ==========================================================================
-   Ernest Boakye Studio Store — Shared CMS Data Layer
-   Shared between Storefront (shop/index.html) and Superadmin (shop/admin.html)
+   EBStoreCMS — Shared LocalStorage CMS for Ernesto Connect Portfolio & Store
+   Service-Category-Driven Architecture (v2)
    ========================================================================== */
 
 (function (global) {
-  const CMS_KEY = 'eb-store-cms-v1';
-  const PASS_HASH_KEY = 'eb-admin-pass-hash';
-  // Matches portfolio Superadmin passcode hash
-  const DEFAULT_PASS_HASH = 'cc8530f4ab298a3fbf47ff5765f63ba52b7a611b29f9cc6ae131511ba0c4e56f';
-
-  async function sha256Hex(text) {
-    const bytes = new TextEncoder().encode(text);
-    const digest = await crypto.subtle.digest('SHA-256', bytes);
-    return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, '0')).join('');
-  }
+  const CMS_KEY = 'eb-store-cms-v2';
 
   const DEFAULT_CMS = {
     settings: {
-      storeName: 'Ernesto Connect',
-      storeTagline: 'Studio Store',
-      heroTitle: 'Curated Designs & Bespoke Services, Ready to Commission.',
-      heroSub: 'Browse signature flyers, packaging, and brand campaigns—or book Cisco IT networking, virtual assistance, and content packages. Every request connects straight to Ernest’s phone and transitions you back to his portfolio.',
-      phoneDisplay: '+233 50 183 6303',
-      phoneRaw: '233501836303',
-      email: 'boakyeernestkweku@gmail.com',
+      brandName: 'Ernesto Connect',
+      heroName: 'Ernest Boakye',
+      heroBadge: 'Accra, Ghana • Open for Freelance & Retainers',
+      heroHeadline: 'I craft bold visuals, seamless networks & calm operations.',
+      heroSubhead:
+        'Graphic designer, Cisco-certified IT & networking specialist, and ALX-certified Virtual Assistant helping brands look unmistakable and run effortlessly.',
+      heroBio:
+        'From high-converting brand flyers and packaging to structured internet cabling, router setups, and executive operations — tap any service in the studio store to explore deliverables and pricing.',
+      heroImage: '../assets/ernest-portrait.jpg',
+      heroBannerImage: '../assets/ernest-banner.jpg',
+      heroBannerCaption: 'Design • Networking • Operations',
+      heroSkills: [
+        'Graphic Design',
+        'Networking & Cabling',
+        'Virtual Assistant',
+        'AI & Content Ops',
+      ],
+      footerBrand: 'Ernesto Connect',
+      footerTagline: 'Design Studio • IT & Networking • Virtual Operations',
+      footerCopyright: '© 2026 Ernestboakye • Accra, Ghana',
+
+      storeBrand: 'Ernesto Connect',
+      storeSubtitle: 'Service-Driven Studio Store',
+      storeHeroBadge: 'Curated Services • Transparent Pricing • Instant Phone Link',
+      storeHeroTitle: 'Pick a service. Explore every deliverable & price.',
+      storeHeroSub:
+        'Tap any service category below — from Graphic Design & Branding to Internet Cabling & Networking — to view available packages, customize specs, and link your request directly to +233 50 183 6303.',
+      promoRibbon:
+        'NEW: Use code ERNEST10 for 10% off your first service bundle • Direct WhatsApp & Phone Link: +233 50 183 6303',
       promoCode: 'ERNEST10',
       promoDiscountPct: 10,
+      phone: '+233 50 183 6303',
+      whatsappNumber: '233501836303',
+      email: 'ernestboakye080@gmail.com',
+      location: 'Accra, Ghana',
       ghsRate: 15.5,
-      expressFeeUsd: 20,
-      portfolioUrl: '../index.html'
+      portfolioUrl: '../index.html',
+      adminPassHash: '',
     },
+
     socials: [
-      { id: 'soc-behance', name: 'Behance', url: 'https://www.behance.net/ernestboakye5', active: true },
-      { id: 'soc-ig', name: 'Instagram', url: 'https://www.instagram.com/ernestotrends?igsh=MXFvYzUyYWF0eGJ2', active: true },
-      { id: 'soc-tiktok', name: 'TikTok', url: 'https://www.tiktok.com/@ernestomyguy?_r=1&_t=ZS-9CTMWc68ziA', active: true }
+      { name: 'LinkedIn', url: 'https://www.linkedin.com', active: true },
+      { name: 'Instagram', url: 'https://www.instagram.com', active: true },
+      { name: 'Behance', url: 'https://www.behance.net', active: true },
+      { name: 'GitHub', url: 'https://github.com/ernestoig', active: true },
     ],
-    designs: [
+
+    serviceCategories: [
       {
-        id: 'd1',
-        sku: 'EB-DES-01',
-        title: 'Sisi Pop — Sweet Popcorn',
-        category: 'food',
-        categoryLabel: 'Food & Beverage',
-        subtitle: 'Event & retail promotional flyer',
-        description: 'High-contrast retail & snack campaign flyer with bold typographic hierarchy and vibrant red-to-gold energy.',
-        image: '../assets/sisi-pop.jpg',
+        id: 'design',
+        slug: 'design',
+        title: 'Graphic Design & Branding',
+        badge: 'Creative Studio',
+        subtitle: 'Event flyers, product packaging, social posters & brand identity',
+        description:
+          'High-impact visual design crafted for events, consumer brands, luxury promos, and digital campaigns.',
+        image: '../assets/service-design.jpg',
+      },
+      {
+        id: 'networking',
+        slug: 'networking',
+        title: 'Networking, Cabling & IT',
+        badge: 'Cisco & Systems',
+        subtitle: 'Internet cabling, router & switch setup, office Wi-Fi, hardware & OS support',
+        description:
+          'Reliable LAN cabling, Cisco router & switch configuration, Wi-Fi coverage optimization, hardware diagnostics, and cybersecurity checks.',
+        image: '../assets/service-networking.jpg',
+      },
+      {
+        id: 'va',
+        slug: 'va',
+        title: 'Virtual Assistant & Ops',
+        badge: 'ALX Certified',
+        subtitle: 'Inbox & calendar management, client onboarding, research & admin workflows',
+        description:
+          'Structured executive support, CRM & Notion workspace setup, scheduling, and research briefs that keep founders focused.',
+        image: '../assets/service-va.jpg',
+      },
+      {
+        id: 'content',
+        slug: 'content',
+        title: 'Content Creation & AI',
+        badge: 'AI & Copy',
+        subtitle: 'Social media content packs, campaign copy & AI productivity workflows',
+        description:
+          'Campaign copywriting, social content calendars, and practical AI workflow setups tailored for modern businesses.',
+        image: '../assets/drive/design-02.png',
+      },
+    ],
+
+    catalogItems: [
+      // ── 1. GRAPHIC DESIGN & BRANDING ──
+      {
+        id: 'des-red-cups',
+        serviceId: 'design',
+        sku: 'DES-001',
+        title: 'Red Cups Night Event Flyer',
+        subtitle: 'Nightlife, Concert & Club Promo Poster',
+        description:
+          'Bold, high-contrast event flyer with custom typography, talent spotlight, ticket pricing badge, and social-ready export.',
+        image: '../assets/drive/red-cups-night.png',
         basePrice: 45,
         rating: 4.9,
-        reviews: 28,
-        tiers: [
-          { name: 'Flyer Adaptation', mult: 1 },
-          { name: 'Full Social Kit', mult: 1.6 },
-          { name: 'Print + Source', mult: 2.2 }
-        ]
-      },
-      {
-        id: 'd2',
-        sku: 'EB-DES-02',
-        title: 'Chop Slow Delicious',
-        category: 'food',
-        categoryLabel: 'Food & Beverage',
-        subtitle: 'Restaurant menu & delivery flyer',
-        description: 'Appetizing Ghanaian & West African food delivery campaign highlighting Waakye, Ampesi, and Beefy Jollof Rice.',
-        image: '../assets/chop-slow.png',
-        basePrice: 55,
-        rating: 5.0,
         reviews: 34,
         tiers: [
-          { name: 'Single Menu Flyer', mult: 1 },
-          { name: 'Menu + IG Stories', mult: 1.5 },
-          { name: 'Full Brand Pack', mult: 2.3 }
-        ]
+          { name: 'Standard Flyer (PNG + PDF)', delta: 0 },
+          { name: 'Print + IG Story + Square Pack', delta: 25 },
+          { name: 'Full Event Kit + Editable Source', delta: 55 },
+        ],
       },
       {
-        id: 'd3',
-        sku: 'EB-DES-03',
-        title: 'Name 12 Juice',
-        category: 'food',
-        categoryLabel: 'Food & Beverage',
-        subtitle: 'Beverage packaging & flavor showcase',
-        description: 'Dual-flavor beverage packaging and promotional showcase for natural Mango & Strawberry juices.',
-        image: '../assets/name12-juice.png',
+        id: 'des-rex-perfume',
+        serviceId: 'design',
+        sku: 'DES-002',
+        title: 'Rex Luxury Perfumes Campaign',
+        subtitle: 'E-Commerce Product & Fragrance Ad Design',
+        description:
+          'Editorial luxury product showcase designed to highlight bottle details, brand voice, and direct-to-WhatsApp CTA.',
+        image: '../assets/drive/design-11.png',
+        basePrice: 55,
+        rating: 5.0,
+        reviews: 28,
+        tiers: [
+          { name: 'Single Hero Ad Graphic', delta: 0 },
+          { name: '3-Slide Carousel Campaign', delta: 35 },
+          { name: 'Full Product Launch Suite', delta: 75 },
+        ],
+      },
+      {
+        id: 'des-name12-juice',
+        serviceId: 'design',
+        sku: 'DES-003',
+        title: 'Name 12 Juice Packaging',
+        subtitle: 'Bottle Label & Flavor Lineup Design',
+        description:
+          'Clean, vibrant beverage label system with ingredient callouts, flavor color-coding, and print-ready die-line exports.',
+        image: '../assets/drive/design-06.png',
         basePrice: 75,
+        rating: 4.9,
+        reviews: 21,
+        tiers: [
+          { name: '1 Flavor Label Design', delta: 0 },
+          { name: '3-Flavor Lineup Pack', delta: 45 },
+          { name: 'Full Packaging + 3D Mockups', delta: 90 },
+        ],
+      },
+      {
+        id: 'des-esto-editorial',
+        serviceId: 'design',
+        sku: 'DES-004',
+        title: 'ESTO Bold Editorial Poster',
+        subtitle: 'Personal Brand & Creative Direction Graphic',
+        description:
+          'Gen-Z editorial poster combining oversized layered typography, subject cut-out depth, and crisp brand callouts.',
+        image: '../assets/drive/design-02.png',
+        basePrice: 60,
         rating: 4.9,
         reviews: 19,
         tiers: [
-          { name: 'Label Design', mult: 1 },
-          { name: '2-Flavor Pack', mult: 1.5 },
-          { name: 'Print + 3D Mockup', mult: 2.0 }
-        ]
+          { name: 'Single Editorial Poster', delta: 0 },
+          { name: 'Poster + Social Banner Set', delta: 30 },
+          { name: 'Full Personal Brand Kit', delta: 70 },
+        ],
       },
       {
-        id: 'd4',
-        sku: 'EB-DES-04',
-        title: 'Native Sunday',
-        category: 'events',
-        categoryLabel: 'Events & Faith',
-        subtitle: 'Cultural church celebration flyer',
-        description: 'Cultural church event poster blending Kente-inspired framing with warm sunlit editorial typography.',
-        image: '../assets/native-sunday.png',
-        basePrice: 40,
-        rating: 4.9,
-        reviews: 41,
-        tiers: [
-          { name: 'Digital Flyer', mult: 1 },
-          { name: 'Flyer + Banner', mult: 1.6 },
-          { name: 'Full Event Suite', mult: 2.2 }
-        ]
-      },
-      {
-        id: 'd5',
-        sku: 'EB-DES-05',
-        title: 'Union By Grace — Night of Glory',
-        category: 'events',
-        categoryLabel: 'Events & Faith',
-        subtitle: 'Worship & conference event poster',
-        description: 'High-impact worship & conference poster balancing deep navy contrast with crisp event scheduling.',
-        image: '../assets/night-of-glory.png',
-        basePrice: 45,
-        rating: 5.0,
-        reviews: 31,
-        tiers: [
-          { name: 'Event Poster', mult: 1 },
-          { name: 'Poster + Countdown', mult: 1.5 },
-          { name: 'Conference Kit', mult: 2.2 }
-        ]
-      },
-      {
-        id: 'd6',
-        sku: 'EB-DES-06',
-        title: 'Ridex Arena',
-        category: 'beauty',
-        categoryLabel: 'Beauty & Lifestyle',
-        subtitle: 'Fragrance & body splash campaign',
-        description: 'Luxury fragrance & lifestyle flyer combining warm golden tones with clean product bottle compositing.',
-        image: '../assets/ridex-arena.png',
-        basePrice: 60,
+        id: 'des-sportshow',
+        serviceId: 'design',
+        sku: 'DES-005',
+        title: 'Sportshow MVP Matchday Poster',
+        subtitle: 'Sports Highlights & Player Spotlight Graphic',
+        description:
+          'Dynamic sports poster featuring player cutout, sponsor strip, and bold matchday typography for clubs and leagues.',
+        image: '../assets/drive/design-04.png',
+        basePrice: 50,
         rating: 4.8,
+        reviews: 16,
+        tiers: [
+          { name: 'Single Matchday Graphic', delta: 0 },
+          { name: 'Reusable Club Template', delta: 40 },
+          { name: 'Full Season Media Pack', delta: 85 },
+        ],
+      },
+      {
+        id: 'des-hiring-flyer',
+        serviceId: 'design',
+        sku: 'DES-006',
+        title: 'Corporate Recruitment Flyer',
+        subtitle: 'Hiring & Job Announcement Poster',
+        description:
+          'Structured hiring flyer with clear role bullets, requirements, and application contact bar for businesses and schools.',
+        image: '../assets/drive/design-05.png',
+        basePrice: 45,
+        rating: 4.9,
         reviews: 22,
         tiers: [
-          { name: 'Campaign Flyer', mult: 1 },
-          { name: 'Carousel + Reel Cover', mult: 1.6 },
-          { name: 'Full Launch Kit', mult: 2.1 }
-        ]
+          { name: 'Single Hiring Poster', delta: 0 },
+          { name: 'Poster + LinkedIn Banner', delta: 25 },
+          { name: 'Editable Canva/PSD Template', delta: 50 },
+        ],
       },
       {
-        id: 'd7',
-        sku: 'EB-DES-07',
-        title: 'Fuel Your Sharp Minds',
-        category: 'beauty',
-        categoryLabel: 'Beauty & Lifestyle',
-        subtitle: 'Luxury fragrance editorial poster',
-        description: 'Editorial perfume poster featuring dramatic warm spotlighting and condensed display typography.',
-        image: '../assets/sharp-minds.png',
+        id: 'des-grow-gardening',
+        serviceId: 'design',
+        sku: 'DES-007',
+        title: 'Grow & Gardening Service Flyer',
+        subtitle: 'Agri-Business & Local Service Promo',
+        description:
+          'Fresh, trust-building service flyer with circular photo collage, clear value proposition, and contact strip.',
+        image: '../assets/drive/design-03.png',
+        basePrice: 40,
+        rating: 4.8,
+        reviews: 15,
+        tiers: [
+          { name: 'Standard Digital Flyer', delta: 0 },
+          { name: 'Print-Ready A4 + Social', delta: 25 },
+          { name: 'Service Brochure (4-Page)', delta: 65 },
+        ],
+      },
+      {
+        id: 'des-sisi-pop',
+        serviceId: 'design',
+        sku: 'DES-008',
+        title: 'Sisi Pop Brand Identity',
+        subtitle: 'Logo, Color System & Social Kit',
+        description:
+          'Playful yet sharp visual identity package including primary logo, secondary mark, color palette, and social launch templates.',
+        image: '../assets/sisi-pop.jpg',
+        basePrice: 95,
+        rating: 5.0,
+        reviews: 27,
+        tiers: [
+          { name: 'Core Logo + Palette', delta: 0 },
+          { name: 'Brand Identity + 5 Templates', delta: 50 },
+          { name: 'Complete Brand Guidelines', delta: 110 },
+        ],
+      },
+
+      // ── 2. NETWORKING, CABLING & TECHNICAL IT ──
+      {
+        id: 'net-cabling',
+        serviceId: 'networking',
+        sku: 'NET-001',
+        title: 'Internet & LAN Cabling Setup',
+        subtitle: 'Cat6 Ethernet Drops, Patch Panels & Testing',
+        description:
+          'Clean, structured internet cabling for homes, studios, and offices — including RJ45 termination, trunking, and line speed verification.',
+        image: '../assets/service-networking.jpg',
+        basePrice: 85,
+        rating: 5.0,
+        reviews: 24,
+        tiers: [
+          { name: '1–4 Ethernet Drops (Labor & Termination)', delta: 0 },
+          { name: '5–10 Drops + Patch Panel Setup', delta: 75 },
+          { name: 'Full Office Cabling & Labeling', delta: 165 },
+        ],
+      },
+      {
+        id: 'net-router-wifi',
+        serviceId: 'networking',
+        sku: 'NET-002',
+        title: 'Router, Switch & Mesh Wi-Fi',
+        subtitle: 'Cisco Configuration, VLANs & Dead-Zone Fix',
+        description:
+          'End-to-end router and switch setup, guest Wi-Fi isolation, bandwidth prioritization, and mesh access-point placement for zero drop-offs.',
+        image: '../assets/service-networking.jpg',
+        basePrice: 95,
+        rating: 4.9,
+        reviews: 19,
+        tiers: [
+          { name: 'Home / Studio Router & Wi-Fi Tune', delta: 0 },
+          { name: 'Managed Switch + Multi-AP Mesh', delta: 65 },
+          { name: 'Multi-VLAN Office Network Setup', delta: 145 },
+        ],
+      },
+      {
+        id: 'net-hardware-os',
+        serviceId: 'networking',
+        sku: 'NET-003',
+        title: 'Computer Hardware & OS Support',
+        subtitle: 'Diagnostics, SSD/RAM Upgrades & OS Install',
+        description:
+          'Fast troubleshooting for slow or failing workstations, clean Windows/Linux OS installation, driver tuning, and hardware upgrade advice.',
+        image: '../assets/service-networking.jpg',
         basePrice: 65,
+        rating: 4.9,
+        reviews: 31,
+        tiers: [
+          { name: 'Single PC/Laptop Tune-Up & OS', delta: 0 },
+          { name: 'Workstation + Backup & Software', delta: 35 },
+          { name: 'Small Team (Up to 5 Devices)', delta: 115 },
+        ],
+      },
+      {
+        id: 'net-cyber-audit',
+        serviceId: 'networking',
+        sku: 'NET-004',
+        title: 'Cybersecurity & Network Audit',
+        subtitle: 'Firewall Hardening & Endpoint Protection',
+        description:
+          'Practical security review of your office or studio network: router firewall rules, WPA3/Wi-Fi hardening, DNS filtering, and backup hygiene.',
+        image: '../assets/service-networking.jpg',
+        basePrice: 110,
+        rating: 5.0,
+        reviews: 14,
+        tiers: [
+          { name: 'Network & Wi-Fi Security Audit', delta: 0 },
+          { name: 'Audit + Firewall & DNS Hardening', delta: 55 },
+          { name: 'Full Office Security & Staff Checklist', delta: 120 },
+        ],
+      },
+
+      // ── 3. VIRTUAL ASSISTANT & EXECUTIVE OPS ──
+      {
+        id: 'va-inbox-calendar',
+        serviceId: 'va',
+        sku: 'VA-001',
+        title: 'Inbox & Calendar Operations',
+        subtitle: 'Email Triage, Scheduling & Daily Briefs',
+        description:
+          'Stay on top of client messages, meeting bookings, time-zone coordination, and daily priority summaries without living in your inbox.',
+        image: '../assets/service-va.jpg',
+        basePrice: 120,
+        rating: 5.0,
+        reviews: 22,
+        tiers: [
+          { name: '1-Week Sprint (10 hrs)', delta: 0 },
+          { name: 'Bi-Weekly Retainer (20 hrs)', delta: 100 },
+          { name: 'Monthly Executive Ops (40 hrs)', delta: 240 },
+        ],
+      },
+      {
+        id: 'va-client-onboarding',
+        serviceId: 'va',
+        sku: 'VA-002',
+        title: 'Client Onboarding & CRM Setup',
+        subtitle: 'Intake Forms, Notion & Google Drive Systems',
+        description:
+          'Organize your client pipeline with clean Google Drive folders, automated intake forms, and structured follow-up trackers.',
+        image: '../assets/service-va.jpg',
+        basePrice: 140,
         rating: 4.9,
         reviews: 17,
         tiers: [
-          { name: 'Editorial Poster', mult: 1 },
-          { name: 'Print + Social', mult: 1.5 },
-          { name: 'Full Campaign', mult: 2.0 }
-        ]
-      },
-      {
-        id: 'd8',
-        sku: 'EB-DES-08',
-        title: "Happy Farmer's Day",
-        category: 'brand',
-        categoryLabel: 'Brand & Services',
-        subtitle: 'Seasonal brand tribute poster',
-        description: 'Corporate seasonal tribute poster celebrating agricultural heroes with lush green compositing.',
-        image: '../assets/farmers-day.png',
-        basePrice: 35,
-        rating: 4.8,
-        reviews: 25,
-        tiers: [
-          { name: 'Branded Greeting', mult: 1 },
-          { name: '3-Holiday Bundle', mult: 2.2 },
-          { name: 'Annual Pack', mult: 3.5 }
-        ]
-      },
-      {
-        id: 'd9',
-        sku: 'EB-DES-09',
-        title: 'Grow & Gardening Services',
-        category: 'brand',
-        categoryLabel: 'Brand & Services',
-        subtitle: 'Agricultural & landscaping flyer',
-        description: 'Clean landscaping and agricultural services flyer with stacked circular photo cutouts.',
-        image: '../assets/grow-gardening.png',
-        basePrice: 50,
-        rating: 4.9,
-        reviews: 20,
-        tiers: [
-          { name: 'Service Flyer', mult: 1 },
-          { name: 'Flyer + Business Card', mult: 1.6 },
-          { name: 'Brand Starter', mult: 2.4 }
-        ]
-      },
-      {
-        id: 'd10',
-        sku: 'EB-DES-10',
-        title: 'Creator Brand Banner Pack',
-        category: 'brand',
-        categoryLabel: 'Brand & Services',
-        subtitle: 'YouTube & social channel identity',
-        description: 'Personal brand YouTube, LinkedIn, and social channel banner uniting portrait photography and bold color.',
-        image: '../assets/ernest-banner.jpg',
-        basePrice: 55,
-        rating: 5.0,
-        reviews: 33,
-        tiers: [
-          { name: 'Banner Only', mult: 1 },
-          { name: 'Banner + Avatar', mult: 1.4 },
-          { name: 'Creator Identity', mult: 2.1 }
-        ]
-      }
-    ],
-    services: [
-      {
-        id: 'srv-design',
-        sku: 'EB-SRV-01',
-        title: 'Graphic Design & Brand Identity',
-        category: 'service',
-        categoryLabel: 'Visual Studio',
-        subtitle: 'Logos, flyers, packaging & full brand systems',
-        description: 'Bespoke visual identity and high-converting marketing collateral tailored to make your business unforgettable.',
-        image: '../assets/service-design.jpg',
-        basePrice: 120,
-        rating: 5.0,
-        reviews: 46,
-        features: [
-          'Custom Logo & Color Palette',
-          'Social Media & Event Flyers',
-          'Print-Ready Source Files',
-          'Unlimited Minor Revisions'
+          { name: 'Workspace & Drive Cleanup', delta: 0 },
+          { name: 'Full Notion / CRM Pipeline Build', delta: 80 },
+          { name: 'CRM + Ongoing Weekly Admin', delta: 175 },
         ],
-        tiers: [
-          { name: 'Starter Pack', mult: 1 },
-          { name: 'Brand Pro', mult: 1.8 },
-          { name: 'Full Agency', mult: 2.8 }
-        ]
       },
       {
-        id: 'srv-network',
-        sku: 'EB-SRV-02',
-        title: 'Cisco Networking & Technical IT',
-        category: 'service',
-        categoryLabel: 'Infrastructure',
-        subtitle: 'Router/switch setup, Wi-Fi & IT troubleshooting',
-        description: 'Cisco-certified network architecture, office LAN/Wi-Fi optimization, and rapid hardware/software support.',
-        image: '../assets/service-networking.jpg',
-        basePrice: 150,
-        rating: 4.9,
-        reviews: 29,
-        features: [
-          'Cisco Router & Switch Config',
-          'Office Wi-Fi & LAN Optimization',
-          'Hardware & OS Diagnostics',
-          'Remote & On-Site Support'
-        ],
-        tiers: [
-          { name: 'Diagnostic Audit', mult: 1 },
-          { name: 'Office Setup', mult: 2.0 },
-          { name: 'Monthly Support', mult: 3.0 }
-        ]
-      },
-      {
-        id: 'srv-va',
-        sku: 'EB-SRV-03',
-        title: 'Executive Virtual Assistance',
-        category: 'service',
-        categoryLabel: 'Operations',
-        subtitle: 'ALX-certified inbox, calendar & client ops',
-        description: 'Dedicated executive operations, calendar mastery, and customer communication that give founders their time back.',
+        id: 'va-research-reports',
+        serviceId: 'va',
+        sku: 'VA-003',
+        title: 'Research & Executive Reporting',
+        subtitle: 'Competitor Briefs, Data Entry & Slides',
+        description:
+          'Clean spreadsheet formatting, vendor/market research, and presentation-ready Google Slides or Docs summaries.',
         image: '../assets/service-va.jpg',
-        basePrice: 180,
-        rating: 5.0,
-        reviews: 37,
-        features: [
-          'Inbox & Calendar Management',
-          'Client Onboarding & Follow-ups',
-          'Research & Admin Workflows',
-          'Weekly Progress Reports'
-        ],
-        tiers: [
-          { name: '10 Hrs / Week', mult: 1 },
-          { name: '20 Hrs / Week', mult: 1.85 },
-          { name: 'Full Retainer', mult: 3.2 }
-        ]
-      },
-      {
-        id: 'srv-content',
-        sku: 'EB-SRV-04',
-        title: 'Content Creation & Copywriting',
-        category: 'service',
-        categoryLabel: 'Media & Copy',
-        subtitle: 'Social storytelling, scripts & campaign captions',
-        description: 'Engaging social media storytelling, short-form reel concepts, and persuasive copy built for audience growth.',
-        image: '../assets/ernest-banner.jpg',
         basePrice: 95,
         rating: 4.9,
-        reviews: 31,
-        features: [
-          'Monthly Content Calendar',
-          'Captions & Brand Storytelling',
-          'Short-Form Video Scripting',
-          'Campaign Launch Copy'
-        ],
+        reviews: 15,
         tiers: [
-          { name: 'Starter (8 Posts)', mult: 1 },
-          { name: 'Growth (16 Posts)', mult: 1.7 },
-          { name: 'Full Monthly', mult: 2.6 }
-        ]
-      }
-    ]
+          { name: 'Single Research Brief / Deck', delta: 0 },
+          { name: '3-Report Market Pack', delta: 65 },
+          { name: 'Monthly Research Support', delta: 150 },
+        ],
+      },
+
+      // ── 4. CONTENT CREATION & AI WORKFLOWS ──
+      {
+        id: 'con-social-pack',
+        serviceId: 'content',
+        sku: 'CON-001',
+        title: 'Social Media Content Pack',
+        subtitle: 'Captions, Content Calendar & Visual Direction',
+        description:
+          'Cohesive 30-day social media plan with scroll-stopping hooks, brand-aligned captions, and hashtag sets ready to publish.',
+        image: '../assets/drive/design-02.png',
+        basePrice: 90,
+        rating: 4.9,
+        reviews: 18,
+        tiers: [
+          { name: '10 Posts Copy + Calendar', delta: 0 },
+          { name: '10 Posts Copy + Matching Flyers', delta: 75 },
+          { name: 'Full 30-Day Content Engine', delta: 160 },
+        ],
+      },
+      {
+        id: 'con-ai-workflows',
+        serviceId: 'content',
+        sku: 'CON-002',
+        title: 'AI Productivity & Prompt Setup',
+        subtitle: 'Custom AI Workflows & Team Playbooks',
+        description:
+          'Practical AI Career Essentials-backed workflows for customer replies, content drafting, and daily admin automation.',
+        image: '../assets/drive/design-01.png',
+        basePrice: 80,
+        rating: 5.0,
+        reviews: 13,
+        tiers: [
+          { name: 'Custom Prompt Playbook', delta: 0 },
+          { name: 'Playbook + 1-on-1 Team Walkthrough', delta: 45 },
+          { name: 'Full Business AI Workflow Kit', delta: 110 },
+        ],
+      },
+      {
+        id: 'con-campaign-copy',
+        serviceId: 'content',
+        sku: 'CON-003',
+        title: 'Brand Story & Campaign Copy',
+        subtitle: 'Launch Headlines, Bios & Product Descriptions',
+        description:
+          'Sharp, persuasive copy for websites, product launches, WhatsApp broadcasts, and founder bios that sound unmistakably yours.',
+        image: '../assets/drive/design-11.png',
+        basePrice: 70,
+        rating: 4.9,
+        reviews: 16,
+        tiers: [
+          { name: 'Product / Bio Copy Pack', delta: 0 },
+          { name: 'Full Landing Page Copy', delta: 55 },
+          { name: 'Launch Copy + Email Sequence', delta: 115 },
+        ],
+      },
+    ],
   };
 
-  function clone(obj) {
+  function deepClone(obj) {
     return JSON.parse(JSON.stringify(obj));
   }
 
   function loadStoreCMS() {
     try {
-      const raw = localStorage.getItem(CMS_KEY);
-      if (!raw) return clone(DEFAULT_CMS);
+      const raw = global.localStorage.getItem(CMS_KEY);
+      if (!raw) return deepClone(DEFAULT_CMS);
       const parsed = JSON.parse(raw);
       return {
-        settings: { ...clone(DEFAULT_CMS.settings), ...(parsed.settings || {}) },
-        socials: Array.isArray(parsed.socials) ? parsed.socials : clone(DEFAULT_CMS.socials),
-        designs: Array.isArray(parsed.designs) ? parsed.designs : clone(DEFAULT_CMS.designs),
-        services: Array.isArray(parsed.services) ? parsed.services : clone(DEFAULT_CMS.services)
+        settings: Object.assign({}, DEFAULT_CMS.settings, parsed.settings || {}),
+        socials:
+          Array.isArray(parsed.socials) && parsed.socials.length
+            ? parsed.socials
+            : deepClone(DEFAULT_CMS.socials),
+        serviceCategories:
+          Array.isArray(parsed.serviceCategories) && parsed.serviceCategories.length
+            ? parsed.serviceCategories
+            : deepClone(DEFAULT_CMS.serviceCategories),
+        catalogItems:
+          Array.isArray(parsed.catalogItems) && parsed.catalogItems.length
+            ? parsed.catalogItems
+            : deepClone(DEFAULT_CMS.catalogItems),
       };
-    } catch {
-      return clone(DEFAULT_CMS);
+    } catch (_) {
+      return deepClone(DEFAULT_CMS);
     }
   }
 
   function saveStoreCMS(data) {
-    localStorage.setItem(CMS_KEY, JSON.stringify(data));
+    global.localStorage.setItem(CMS_KEY, JSON.stringify(data));
   }
 
   function resetStoreCMS() {
-    const fresh = clone(DEFAULT_CMS);
+    const fresh = deepClone(DEFAULT_CMS);
     saveStoreCMS(fresh);
     return fresh;
   }
 
+  async function sha256Hex(str) {
+    const buf = new TextEncoder().encode(str);
+    const hashBuf = await global.crypto.subtle.digest('SHA-256', buf);
+    return Array.from(new Uint8Array(hashBuf))
+      .map((b) => b.toString(16).padStart(2, '0'))
+      .join('');
+  }
+
   global.EBStoreCMS = {
     CMS_KEY,
-    PASS_HASH_KEY,
-    DEFAULT_PASS_HASH,
     DEFAULT_CMS,
-    sha256Hex,
     loadStoreCMS,
     saveStoreCMS,
     resetStoreCMS,
-    clone
+    sha256Hex,
   };
 })(window);
