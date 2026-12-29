@@ -781,9 +781,9 @@
         <div class="panel-card">
           <h3>Brand Name, Animated Skills, Bio &amp; Stats</h3>
           <form id="portProfileForm" class="form-grid">
-            <div class="field"><label>Company Name (Top Navbar)</label><input id="ppCompanyName" value="${esc(pr.companyName || 'Nesto Connect')}" placeholder="e.g. Nesto Connect"></div>
-            <div class="field"><label>Owner Name (Bold Below Portrait)</label><input id="ppName" value="${esc(pr.name || 'Ernest Boakye')}" placeholder="e.g. Ernest Boakye"></div>
-            <div class="field"><label>Footer / Socials Section Name (can be different)</label><input id="ppFooterName" value="${esc(pr.footerName || pr.name || 'Ernest Boakye')}" placeholder="e.g. Ernest Boakye"></div>
+            <div class="field"><label>Company Name (Top Navbar)</label><input id="ppCompanyName" value="${esc(pr.companyName || pr.name || 'Nesto Connect')}" placeholder="e.g. Nesto Connect"></div>
+            <div class="field"><label>Owner Name (Bold Below Portrait)</label><input id="ppName" value="${esc(pr.ownerName || 'Ernest Boakye')}" placeholder="e.g. Ernest Boakye"></div>
+            <div class="field"><label>Footer / Socials Section Name (can be different)</label><input id="ppFooterName" value="${esc(pr.footerName || pr.ownerName || 'Ernest Boakye')}" placeholder="e.g. Ernest Boakye"></div>
             <div class="field"><label>Availability Badge</label><input id="ppAvail" value="${esc(pr.availText || 'Available Remotely')}"></div>
             <div class="field full-col"><label>Location Line</label><input id="ppLoc" value="${esc(pr.location)}"></div>
             <div class="field full-col"><label>Animated Hero Skills (comma-separated, shown below your portrait)</label><input id="ppSkills" value="${esc(Array.isArray(pr.skills) ? pr.skills.join(', ') : (pr.skills || 'Graphic Designer, Content Creator, Technical IT Specialist, Virtual Assistant'))}"></div>
@@ -837,8 +837,9 @@
         const companyName = document.getElementById('ppCompanyName').value.trim() || 'Nesto Connect';
         const ownerName = document.getElementById('ppName').value.trim() || 'Ernest Boakye';
         cur.profile.companyName = companyName;
-        cur.profile.name = ownerName;
-        cur.profile.footerName = document.getElementById('ppFooterName').value.trim() || companyName;
+        cur.profile.ownerName = ownerName;
+        cur.profile.name = companyName;
+        cur.profile.footerName = document.getElementById('ppFooterName').value.trim() || ownerName;
         cur.profile.availText = document.getElementById('ppAvail').value.trim();
         cur.profile.skills = document.getElementById('ppSkills').value.split(',').map((x) => x.trim()).filter(Boolean);
         cur.profile.roleLine = document.getElementById('ppRole').value.trim();
