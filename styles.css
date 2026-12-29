@@ -3,22 +3,24 @@
    ========================================================================== */
 
 :root {
-  --bg: #F8FBF9;
+  --bg: #F1FBD3;
   --surface: #FFFFFF;
-  --surface-alt: #EDF5F0;
-  --ink: #082415;
-  --ink-muted: #466052;
-  --border: #D4E4DA;
-  --accent: #B6F23A;
-  --accent-bright: #D4FF2A;
-  --accent-soft: rgba(182, 242, 58, 0.22);
-  --teal: #0E4D2D;
-  --teal-soft: rgba(14, 77, 45, 0.12);
+  --surface-alt: #D6EE8D;
+  --ink: #1F2A05;
+  --ink-muted: #3D520B;
+  --border: #C5DF82;
+  --accent: #B4D944;
+  --accent-bright: #D6EE8D;
+  --accent-soft: rgba(180, 217, 68, 0.28);
+  --teal: #3D520B;
+  --teal-soft: rgba(61, 82, 11, 0.12);
+  --olive-mid: #648215;
+  --olive-bright: #8FB61F;
   --danger: #DC2626;
   --danger-soft: rgba(220, 38, 38, 0.1);
-  --shadow-sm: 0 2px 10px rgba(7, 43, 24, 0.06);
-  --shadow-md: 0 12px 32px rgba(7, 43, 24, 0.1);
-  --shadow-lg: 0 24px 56px rgba(7, 43, 24, 0.18);
+  --shadow-sm: 0 2px 10px rgba(31, 42, 5, 0.06);
+  --shadow-md: 0 12px 32px rgba(31, 42, 5, 0.1);
+  --shadow-lg: 0 24px 56px rgba(31, 42, 5, 0.18);
   --radius-sm: 10px;
   --radius-md: 18px;
   --radius-lg: 26px;
@@ -30,17 +32,19 @@
 }
 
 [data-theme="dark"] {
-  --bg: #072B18;
-  --surface: #0A3820;
-  --surface-alt: #0E4D2D;
-  --ink: #FFFFFF;
-  --ink-muted: #C4DFD0;
-  --border: #195E3A;
-  --accent: #B6F23A;
-  --accent-bright: #D4FF2A;
-  --accent-soft: rgba(182, 242, 58, 0.2);
-  --teal: #B6F23A;
-  --teal-soft: rgba(182, 242, 58, 0.14);
+  --bg: #1F2A05;
+  --surface: #2B3A08;
+  --surface-alt: #3D520B;
+  --ink: #F1FBD3;
+  --ink-muted: #D6EE8D;
+  --border: #4D6611;
+  --accent: #B4D944;
+  --accent-bright: #D6EE8D;
+  --accent-soft: rgba(180, 217, 68, 0.22);
+  --teal: #B4D944;
+  --teal-soft: rgba(180, 217, 68, 0.14);
+  --olive-mid: #8FB61F;
+  --olive-bright: #B4D944;
   --danger: #F87171;
   --danger-soft: rgba(248, 113, 113, 0.14);
   --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.35);
@@ -4193,67 +4197,68 @@ button { font-family: inherit; cursor: pointer; }
 }
 
 /* ==========================================================================
-   SalesSync Forest Green, Lime-Chartreuse & Clean White Theme Overrides
+   Olive-Lime 7-Shade Simple & Professional Portfolio Theme
+   Palette: #1F2A05, #3D520B, #648215, #8FB61F, #B4D944, #D6EE8D, #F1FBD3
    ========================================================================== */
 .navbar {
-  background: rgba(10, 54, 32, 0.92);
-  border-bottom: 1px solid rgba(182, 242, 58, 0.14);
+  background: rgba(31, 42, 5, 0.94);
+  border-bottom: 1px solid rgba(214, 238, 141, 0.16);
   backdrop-filter: blur(14px);
 }
 
 .navbar.scrolled {
-  background: rgba(7, 43, 24, 0.97);
-  box-shadow: 0 10px 30px rgba(4, 24, 13, 0.25);
+  background: rgba(31, 42, 5, 0.98);
+  box-shadow: 0 10px 28px rgba(31, 42, 5, 0.25);
 }
 
 .navbar .brand {
-  color: #FFFFFF;
+  color: #F1FBD3;
 }
 
 .navbar .nav-link {
-  color: rgba(255, 255, 255, 0.84);
+  color: rgba(241, 251, 211, 0.84);
 }
 
 .navbar .nav-link:hover,
 .navbar .nav-link.active {
-  color: #B6F23A;
+  color: #B4D944;
 }
 
 .navbar .icon-btn {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.18);
-  color: #FFFFFF;
+  background: rgba(214, 238, 141, 0.12);
+  border-color: rgba(214, 238, 141, 0.24);
+  color: #F1FBD3;
 }
 
 .navbar .icon-btn:hover {
-  background: rgba(182, 242, 58, 0.2);
-  border-color: #B6F23A;
-  color: #B6F23A;
+  background: rgba(180, 217, 68, 0.22);
+  border-color: #B4D944;
+  color: #B4D944;
 }
 
 .nav-cta {
-  background: #B6F23A;
-  color: #082415;
+  background: #B4D944;
+  color: #1F2A05;
   font-weight: 800;
   padding: 10px 20px;
   border-radius: 999px;
-  box-shadow: 0 8px 20px rgba(182, 242, 58, 0.28);
+  box-shadow: 0 8px 20px rgba(143, 182, 31, 0.28);
   transition: transform 0.2s var(--ease-spring), background 0.2s ease;
 }
 
 .nav-cta:hover {
-  background: #D4FF2A;
+  background: #D6EE8D;
   transform: translateY(-2px);
 }
 
-/* SalesSync Hero */
+/* Simple & Professional Hero */
 .sales-hero {
   background:
-    radial-gradient(circle at 78% 36%, rgba(182, 242, 58, 0.16) 0%, transparent 48%),
-    radial-gradient(circle at 12% 18%, rgba(25, 110, 66, 0.45) 0%, transparent 50%),
-    linear-gradient(155deg, #0E4D2D 0%, #093920 55%, #072B18 100%);
-  color: #FFFFFF;
-  padding-top: calc(var(--nav-h) + 44px);
+    radial-gradient(circle at 80% 34%, rgba(180, 217, 68, 0.18) 0%, transparent 48%),
+    radial-gradient(circle at 12% 20%, rgba(100, 130, 21, 0.35) 0%, transparent 50%),
+    linear-gradient(155deg, #3D520B 0%, #2A3A07 58%, #1F2A05 100%);
+  color: #F1FBD3;
+  padding-top: calc(var(--nav-h) + 48px);
   padding-bottom: 0;
   overflow: hidden;
   position: relative;
@@ -4264,7 +4269,7 @@ button { font-family: inherit; cursor: pointer; }
   grid-template-columns: 1.1fr 0.9fr;
   gap: 44px;
   align-items: center;
-  padding-bottom: 54px;
+  padding-bottom: 52px;
 }
 
 .sales-eyebrow {
@@ -4273,9 +4278,9 @@ button { font-family: inherit; cursor: pointer; }
   gap: 8px;
   padding: 7px 14px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(182, 242, 58, 0.35);
-  color: #E7F7EE;
+  background: rgba(241, 251, 211, 0.1);
+  border: 1px solid rgba(214, 238, 141, 0.35);
+  color: #F1FBD3;
   font-size: 0.8rem;
   font-weight: 700;
   margin-bottom: 18px;
@@ -4285,24 +4290,24 @@ button { font-family: inherit; cursor: pointer; }
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #B6F23A;
-  box-shadow: 0 0 0 4px rgba(182, 242, 58, 0.22);
+  background: #B4D944;
+  box-shadow: 0 0 0 4px rgba(180, 217, 68, 0.25);
 }
 
 .sales-hero-title {
   font-family: var(--font-sans);
-  font-size: clamp(2.25rem, 4.6vw, 3.85rem);
+  font-size: clamp(2.2rem, 4.4vw, 3.65rem);
   font-weight: 800;
-  line-height: 1.08;
+  line-height: 1.1;
   letter-spacing: -0.03em;
-  color: #FFFFFF;
+  color: #F1FBD3;
   margin: 0 0 14px;
 }
 
 .sales-rotator {
   font-size: 1.02rem;
   font-weight: 700;
-  color: rgba(255, 255, 255, 0.85);
+  color: #D6EE8D;
   margin-bottom: 16px;
   display: flex;
   flex-wrap: wrap;
@@ -4311,15 +4316,15 @@ button { font-family: inherit; cursor: pointer; }
 }
 
 .sales-rotator .role-dynamic {
-  color: #B6F23A;
+  color: #B4D944;
   font-weight: 800;
 }
 
 .sales-hero-desc {
-  color: rgba(228, 243, 234, 0.86);
+  color: rgba(241, 251, 211, 0.88);
   font-size: 1.02rem;
   line-height: 1.65;
-  max-width: 56ch;
+  max-width: 54ch;
   margin-bottom: 26px;
 }
 
@@ -4337,20 +4342,20 @@ button { font-family: inherit; cursor: pointer; }
   gap: 8px;
   padding: 13px 24px;
   border-radius: 999px;
-  background: #B6F23A;
-  color: #082415;
+  background: #B4D944;
+  color: #1F2A05;
   font-weight: 800;
   font-size: 0.92rem;
   text-decoration: none;
-  border: 1px solid #B6F23A;
-  box-shadow: 0 10px 26px rgba(182, 242, 58, 0.28);
+  border: 1px solid #B4D944;
+  box-shadow: 0 10px 24px rgba(143, 182, 31, 0.3);
   transition: transform 0.22s var(--ease-spring), background 0.2s ease, box-shadow 0.2s ease;
 }
 
 .btn-sales-lime:hover {
-  background: #D4FF2A;
+  background: #D6EE8D;
   transform: translateY(-2px);
-  box-shadow: 0 14px 32px rgba(182, 242, 58, 0.36);
+  box-shadow: 0 14px 30px rgba(180, 217, 68, 0.38);
 }
 
 .btn-sales-ghost {
@@ -4360,19 +4365,19 @@ button { font-family: inherit; cursor: pointer; }
   gap: 8px;
   padding: 13px 22px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
-  color: #FFFFFF;
+  background: rgba(241, 251, 211, 0.08);
+  color: #F1FBD3;
   font-weight: 700;
   font-size: 0.92rem;
   text-decoration: none;
-  border: 1px solid rgba(255, 255, 255, 0.24);
+  border: 1px solid rgba(214, 238, 141, 0.3);
   transition: transform 0.22s var(--ease-spring), background 0.2s ease, border-color 0.2s ease;
 }
 
 .btn-sales-ghost:hover {
-  background: rgba(255, 255, 255, 0.16);
-  border-color: #B6F23A;
-  color: #B6F23A;
+  background: rgba(214, 238, 141, 0.16);
+  border-color: #B4D944;
+  color: #B4D944;
   transform: translateY(-2px);
 }
 
@@ -4381,41 +4386,41 @@ button { font-family: inherit; cursor: pointer; }
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 360px;
+  min-height: 350px;
 }
 
 .sales-lime-circle {
   position: absolute;
-  width: clamp(250px, 30vw, 370px);
-  height: clamp(250px, 30vw, 370px);
+  width: clamp(245px, 29vw, 360px);
+  height: clamp(245px, 29vw, 360px);
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #D4FF2A 0%, #B6F23A 68%, #95D61E 100%);
-  box-shadow: 0 24px 60px rgba(182, 242, 58, 0.28);
+  background: radial-gradient(circle at 35% 30%, #D6EE8D 0%, #B4D944 65%, #8FB61F 100%);
+  box-shadow: 0 24px 56px rgba(143, 182, 31, 0.28);
   z-index: 1;
 }
 
 .sales-hero-avatar {
   position: relative;
   z-index: 2;
-  width: clamp(230px, 27vw, 330px);
-  height: clamp(260px, 31vw, 375px);
+  width: clamp(225px, 26vw, 320px);
+  height: clamp(255px, 30vw, 365px);
   object-fit: cover;
   object-position: top center;
-  border-radius: 170px 170px 32px 32px;
-  border: 4px solid rgba(255, 255, 255, 0.88);
-  box-shadow: 0 24px 50px rgba(4, 24, 13, 0.45);
+  border-radius: 170px 170px 28px 28px;
+  border: 4px solid #F1FBD3;
+  box-shadow: 0 22px 48px rgba(31, 42, 5, 0.45);
 }
 
 .sales-float-badge {
   position: absolute;
   z-index: 3;
-  background: #FFFFFF;
-  color: #082415;
+  background: #F1FBD3;
+  color: #1F2A05;
   padding: 12px 16px;
   border-radius: 16px;
-  box-shadow: 0 16px 36px rgba(4, 24, 13, 0.28);
-  border: 1px solid rgba(182, 242, 58, 0.5);
-  min-width: 132px;
+  box-shadow: 0 14px 32px rgba(31, 42, 5, 0.28);
+  border: 1px solid #B4D944;
+  min-width: 130px;
   animation: salesFloat 5s ease-in-out infinite;
 }
 
@@ -4434,14 +4439,14 @@ button { font-family: inherit; cursor: pointer; }
   display: block;
   font-size: 1.25rem;
   font-weight: 800;
-  color: #0E4D2D;
+  color: #3D520B;
   line-height: 1.1;
 }
 
 .sales-float-badge span {
   font-size: 0.74rem;
   font-weight: 700;
-  color: #466052;
+  color: #648215;
 }
 
 @keyframes salesFloat {
@@ -4450,8 +4455,8 @@ button { font-family: inherit; cursor: pointer; }
 }
 
 .sales-trusted-bar {
-  background: rgba(5, 32, 18, 0.85);
-  border-top: 1px solid rgba(182, 242, 58, 0.16);
+  background: #1F2A05;
+  border-top: 1px solid rgba(180, 217, 68, 0.2);
   padding: 16px 0;
 }
 
@@ -4468,7 +4473,7 @@ button { font-family: inherit; cursor: pointer; }
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: rgba(231, 247, 238, 0.82);
+  color: #D6EE8D;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -4479,10 +4484,10 @@ button { font-family: inherit; cursor: pointer; }
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #B6F23A;
+  background: #B4D944;
 }
 
-/* Light Sections & Pill Kicker */
+/* Light Sections (#F1FBD3 & Clean White Cards) */
 .sales-light-section {
   background: var(--bg);
 }
@@ -4493,8 +4498,8 @@ button { font-family: inherit; cursor: pointer; }
   gap: 6px;
   padding: 6px 14px;
   border-radius: 999px;
-  background: rgba(182, 242, 58, 0.28);
-  color: #0E4D2D;
+  background: #D6EE8D;
+  color: #1F2A05;
   font-size: 0.76rem;
   font-weight: 800;
   letter-spacing: 0.06em;
@@ -4503,11 +4508,33 @@ button { font-family: inherit; cursor: pointer; }
 }
 
 [data-theme="dark"] .sales-pill-kicker {
-  background: rgba(182, 242, 58, 0.16);
-  color: #B6F23A;
+  background: rgba(180, 217, 68, 0.18);
+  color: #D6EE8D;
 }
 
-/* 3-Column Metrics Row */
+.filter-btn.active {
+  background: #3D520B;
+  color: #F1FBD3;
+  border-color: #3D520B;
+}
+
+.btn-primary {
+  background: #3D520B;
+  color: #F1FBD3;
+  border-color: #3D520B;
+}
+
+.btn-primary:hover {
+  background: #648215;
+  border-color: #648215;
+}
+
+.cert-icon {
+  background: #D6EE8D;
+  color: #1F2A05;
+}
+
+/* 3-Column Clean Metrics Row */
 .sales-metrics-row {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -4527,7 +4554,7 @@ button { font-family: inherit; cursor: pointer; }
 
 .sales-metrics-row .stat-box:hover {
   transform: translateY(-4px);
-  border-color: #B6F23A;
+  border-color: #8FB61F;
 }
 
 .sales-metrics-row .stat-num {
@@ -4544,25 +4571,25 @@ button { font-family: inherit; cursor: pointer; }
   color: var(--ink-muted);
 }
 
-/* Services Section (Deep Forest Green Cards) */
+/* Services Section (Deep Olive-Moss Cards) */
 .sales-services-section {
   background: var(--surface);
 }
 
 .sales-services-section .padel-srv-card {
-  background: linear-gradient(160deg, #0E4D2D 0%, #072B18 100%);
-  border: 1px solid rgba(182, 242, 58, 0.22);
+  background: linear-gradient(160deg, #3D520B 0%, #1F2A05 100%);
+  border: 1px solid rgba(180, 217, 68, 0.28);
 }
 
 .sales-services-section .padel-srv-card:hover {
-  border-color: #B6F23A;
-  box-shadow: 0 22px 48px rgba(7, 43, 24, 0.28);
+  border-color: #B4D944;
+  box-shadow: 0 22px 48px rgba(31, 42, 5, 0.28);
 }
 
 .sales-services-section .padel-srv-tag,
 .sales-services-section .padel-srv-btn {
-  background: #B6F23A;
-  color: #082415;
+  background: #B4D944;
+  color: #1F2A05;
 }
 
 /* About Showcase Card */
@@ -4574,60 +4601,60 @@ button { font-family: inherit; cursor: pointer; }
   box-shadow: var(--shadow-md);
 }
 
-/* Forest Green Testimonials Band */
+/* Olive-Lime Testimonials Band */
 .sales-testimonials-band {
-  background: linear-gradient(155deg, #0E4D2D 0%, #072B18 100%);
-  color: #FFFFFF;
+  background: linear-gradient(155deg, #3D520B 0%, #1F2A05 100%);
+  color: #F1FBD3;
 }
 
 .sales-testimonials-band .sales-pill-kicker {
-  background: rgba(182, 242, 58, 0.2);
-  color: #B6F23A;
+  background: rgba(180, 217, 68, 0.22);
+  color: #D6EE8D;
 }
 
 .sales-testimonials-band .quote-card {
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(182, 242, 58, 0.2);
-  color: #FFFFFF;
+  background: rgba(241, 251, 211, 0.08);
+  border: 1px solid rgba(214, 238, 141, 0.22);
+  color: #F1FBD3;
   backdrop-filter: blur(8px);
 }
 
 .sales-testimonials-band .quote-card p,
 .sales-testimonials-band .quote-author span {
-  color: rgba(231, 247, 238, 0.88);
+  color: rgba(241, 251, 211, 0.88);
 }
 
 .sales-testimonials-band .quote-author strong {
-  color: #B6F23A;
+  color: #B4D944;
 }
 
-/* Forest Green Footer */
+/* Olive-Charcoal Footer */
 .sales-footer {
-  background: #072B18;
-  color: #E7F7EE;
-  border-top: 1px solid rgba(182, 242, 58, 0.16);
+  background: #1F2A05;
+  color: #F1FBD3;
+  border-top: 1px solid rgba(180, 217, 68, 0.2);
 }
 
 .sales-footer .footer-copy,
 .sales-footer a {
-  color: rgba(231, 247, 238, 0.82);
+  color: rgba(214, 238, 141, 0.85);
 }
 
 .sales-footer a:hover {
-  color: #B6F23A;
+  color: #B4D944;
 }
 
-/* Aaron AI Help Agent Forest Green + Lime Accents */
+/* Aaron AI Help Agent Olive-Lime Accents */
 .aaron-fab {
-  background: #0E4D2D;
-  color: #FFFFFF;
-  border: 2px solid #B6F23A;
-  box-shadow: 0 14px 34px rgba(7, 43, 24, 0.35);
+  background: #3D520B;
+  color: #F1FBD3;
+  border: 2px solid #B4D944;
+  box-shadow: 0 14px 34px rgba(31, 42, 5, 0.35);
 }
 
 .aaron-head {
-  background: linear-gradient(135deg, #0E4D2D 0%, #072B18 100%);
-  color: #FFFFFF;
+  background: linear-gradient(135deg, #3D520B 0%, #1F2A05 100%);
+  color: #F1FBD3;
 }
 
 @media (max-width: 900px) {
