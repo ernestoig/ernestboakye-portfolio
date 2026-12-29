@@ -1,19 +1,23 @@
 /* ==========================================================================
-   Ernest Boakye Superadmin Studio — Interactive Controller
+   Ernest Boakye Unified Superadmin — Storefront + Mini Portfolio Controller
    ========================================================================== */
 
 (function () {
   const CMS = window.EBStoreCMS;
-  const SESSION_KEY = 'eb-store-admin-unlocked';
+  const SESSION_KEY = 'eb-admin-unlocked'; // Shared with main portfolio app.js
+  const PORT_PUB_KEY = 'eb-published-data-v3';
+  const PORT_DRAFT_KEY = 'eb-draft-data-v3';
+
   let cmsData = CMS.loadStoreCMS();
-  let activeTab = 'overview';
+  let activeTab = 'home';
 
   function toast(msg) {
     const el = document.getElementById('adminToast');
+    if (!el) return;
     el.textContent = msg;
     el.classList.add('show');
     clearTimeout(el._t);
-    el._t = setTimeout(() => el.classList.remove('show'), 2600);
+    el._t = setTimeout(() => el.classList.remove('show'), 2800);
   }
 
   function esc(str) {
@@ -24,9 +28,92 @@
       .replace(/"/g, '&quot;');
   }
 
-  function saveAndNotify(msg) {
+  function saveStore(msg) {
     CMS.saveStoreCMS(cmsData);
-    toast(msg || 'Changes saved & synced to Storefront!');
+    toast(msg || 'Saved to E-Commerce Store!');
+  }
+
+  // Mini Portfolio Data Helpers (matches ../app.js schema)
+  function getDefaultPortfolioData() {
+    return {
+      profile: {
+        location: 'Accra, Ghana • Available Worldwide',
+        heroDesc: 'A multidisciplinary creative and IT specialist blending bold brand design, Cisco-certified networking & hardware support, and ALX-certified virtual assistance to help ambitious businesses stand out and stay connected.',
+        cvUrl: 'https://docs.google.com/document/d/1373iipCDg1QybuY1lAdkcWVq2ZpEyH8f6VcVw_jtUcI/edit?usp=sharing',
+        logo: 'assets/ernest-portrait.jpg',
+        avatar: 'assets/ernest-portrait.jpg',
+        badgeSub: 'Design • Networking • VA',
+        statBadge: '50+ Projects',
+        about1: 'I am a dedicated creative and IT professional based in Accra, Ghana, working with clients locally and remotely worldwide. My journey began with a passion for visual storytelling and evolved into a rare combination of graphic design, Cisco networking & IT support, and executive virtual assistance.',
+        about2: 'Whether crafting a brand identity that commands attention, configuring reliable routers, switches, and office networks, or managing executive operations, I approach every project with precision and measurable results.',
+        email: cmsData.settings.email || 'boakyeernestkweku@gmail.com',
+        phone: cmsData.settings.phoneDisplay || '+233 50 183 6303',
+        stats: [
+          { label: 'Years of Experience', sub: 'Design, Networking & Operations', value: 5, suffix: '+' },
+          { label: 'Projects Completed', sub: 'Logos, Flyers, Networks & Systems', value: 50, suffix: '+' },
+          { label: 'Happy Clients', sub: 'Ghana, Nigeria, US & Remote', value: 30, suffix: '+' }
+        ]
+      },
+      services: [],
+      designs: [],
+      testimonials: [
+        { id: 't1', quote: "I couldn't have asked for a better designer. The logo created for my business is exactly what I envisioned.", author: 'Owner of Genesis Shishidzee', role: 'Graphic Design Client' },
+        { id: 't2', quote: "The branding package designed transformed our business. Everything was cohesive and eye-catching.", author: 'Mosley Vann Anderson', role: 'Branding Client' },
+        { id: 't3', quote: "From the very first concept, it was clear that the designer truly understood our brand.", author: 'CEO, Curated With Joy', role: 'Design Client' },
+        { id: 't4', quote: "I could not believe I would receive such a great design! Your expertise with brand colors really brings out great designs.", author: 'Mr. Bright Akpende', role: 'Design Client' }
+      ]
+    };
+  }
+
+  function loadPortfolioData() {
+    try {
+      const raw = localStorage.getItem(PORT_PUB_KEY) || localStorage.getItem(PORT_DRAFT_KEY);
+      if (!raw) return getDefaultPortfolioData();
+      const parsed = JSON.parse(raw);
+      const def = getDefaultPortfolioData();
+      return {
+        ...def,
+        ...parsed,
+        profile: { ...def.profile, ...(parsed.profile || {}) },
+        testimonials: Array.isArray(parsed.testimonials) ? parsed.testimonials : def.testimonials
+      };
+    } catch {
+      return getDefaultPortfolioData();
+    }
+  }
+
+  function savePortfolioData(pData, msg) {
+    localStorage.setItem(PORT_DRAFT_KEY, JSON.stringify(pData));
+    localStorage.setItem(PORT_PUB_KEY, JSON.stringify(pData));
+    toast(msg || 'Published live to Mini Portfolio!');
+  }
+
+  function syncStoreItemsToPortfolio(pData) {
+    pData.designs = cmsData.designs.map((d) => ({
+      id: d.id,
+      title: d.title,
+      category: d.category,
+      categoryLabel: d.categoryLabel,
+      subtitle: d.subtitle,
+      image: d.image.replace(/^\.\.\//, ''),
+      details: d.description
+    }));
+    if (cmsData.services.length) {
+      pData.services = cmsData.services.map((s, idx) => ({
+        id: s.id,
+        num: `0${idx + 1} / ${s.categoryLabel.toUpperCase()}`,
+        tag: s.categoryLabel,
+        title: s.title,
+        desc: s.description,
+        image: s.image.replace(/^\.\.\//, ''),
+        images: [s.image.replace(/^\.\.\//, '')],
+        icon: idx === 1 ? 'network' : idx === 2 ? 'headset' : 'pen',
+        meterLabel: 'Client Satisfaction',
+        meterValue: 97,
+        features: s.features || []
+      }));
+    }
+    return pData;
   }
 
   // Passcode Gate
@@ -66,6 +153,21 @@
     }
   });
 
+  document.getElementById('toggleResetBtn').addEventListener('click', () => {
+    const f = document.getElementById('quickResetForm');
+    f.hidden = !f.hidden;
+  });
+
+  document.getElementById('quickResetForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const np = document.getElementById('quickNewPass').value;
+    if (np.length < 4) return;
+    const hash = await CMS.sha256Hex(np);
+    localStorage.setItem(CMS.PASS_HASH_KEY, hash);
+    toast('New passcode saved!');
+    unlockShell();
+  });
+
   document.getElementById('lockAdminBtn').addEventListener('click', lockShell);
 
   document.getElementById('adminThemeBtn').addEventListener('click', () => {
@@ -75,53 +177,150 @@
   });
 
   // Tab Navigation
+  function goToTab(tab) {
+    activeTab = tab;
+    document.querySelectorAll('.sb-tab').forEach((b) => {
+      b.classList.toggle('active', b.dataset.tab === tab);
+    });
+    renderTab();
+  }
+
   document.getElementById('sbNav').addEventListener('click', (e) => {
     const btn = e.target.closest('.sb-tab');
-    if (!btn) return;
-    document.querySelectorAll('.sb-tab').forEach((b) => b.classList.remove('active'));
-    btn.classList.add('active');
-    activeTab = btn.dataset.tab;
-    renderTab();
+    if (btn) goToTab(btn.dataset.tab);
   });
 
+  // Edit Item Modal
+  const editModal = document.getElementById('editModal');
+  const editModalForm = document.getElementById('editModalForm');
+  document.getElementById('emClose').addEventListener('click', () => {
+    editModal.classList.remove('open');
+    editModal.setAttribute('aria-hidden', 'true');
+  });
+
+  function openEditDesignModal(idx) {
+    const d = cmsData.designs[idx];
+    if (!d) return;
+    document.getElementById('emTitle').textContent = `Edit Design: ${d.title}`;
+    editModalForm.innerHTML = `
+      <div class="field"><label>Title</label><input id="edTitle" value="${esc(d.title)}" required></div>
+      <div class="field"><label>Price (USD $)</label><input type="number" id="edPrice" value="${d.basePrice}" min="1" required></div>
+      <div class="field"><label>Category</label>
+        <select id="edCat">
+          <option value="food" ${d.category === 'food' ? 'selected' : ''}>Food &amp; Beverage</option>
+          <option value="events" ${d.category === 'events' ? 'selected' : ''}>Events &amp; Faith</option>
+          <option value="beauty" ${d.category === 'beauty' ? 'selected' : ''}>Beauty &amp; Lifestyle</option>
+          <option value="brand" ${d.category === 'brand' ? 'selected' : ''}>Brand &amp; Services</option>
+        </select>
+      </div>
+      <div class="field"><label>Subtitle</label><input id="edSub" value="${esc(d.subtitle)}" required></div>
+      <div class="field full-col"><label>Image URL / Path</label><input id="edImg" value="${esc(d.image)}" required></div>
+      <div class="field full-col"><label>Description</label><textarea id="edDesc" rows="3">${esc(d.description)}</textarea></div>
+      <div class="field full-col"><button type="submit" class="btn-solid full">Save Design Changes</button></div>
+    `;
+    editModalForm.onsubmit = (e) => {
+      e.preventDefault();
+      const cat = document.getElementById('edCat').value;
+      const labels = { food: 'Food & Beverage', events: 'Events & Faith', beauty: 'Beauty & Lifestyle', brand: 'Brand & Services' };
+      d.title = document.getElementById('edTitle').value.trim();
+      d.basePrice = Math.max(1, Number(document.getElementById('edPrice').value) || 1);
+      d.category = cat;
+      d.categoryLabel = labels[cat] || 'Brand & Services';
+      d.subtitle = document.getElementById('edSub').value.trim();
+      d.image = document.getElementById('edImg').value.trim();
+      d.description = document.getElementById('edDesc').value.trim();
+      saveStore(`Updated "${d.title}"!`);
+      editModal.classList.remove('open');
+      renderTab();
+    };
+    editModal.classList.add('open');
+    editModal.setAttribute('aria-hidden', 'false');
+  }
+
+  function openEditServiceModal(idx) {
+    const s = cmsData.services[idx];
+    if (!s) return;
+    document.getElementById('emTitle').textContent = `Edit Service: ${s.title}`;
+    editModalForm.innerHTML = `
+      <div class="field"><label>Service Title</label><input id="esTitle" value="${esc(s.title)}" required></div>
+      <div class="field"><label>Starting Price (USD $)</label><input type="number" id="esPrice" value="${s.basePrice}" min="1" required></div>
+      <div class="field"><label>Category Tag</label><input id="esTag" value="${esc(s.categoryLabel)}" required></div>
+      <div class="field"><label>Image URL / Path</label><input id="esImg" value="${esc(s.image)}" required></div>
+      <div class="field full-col"><label>Description</label><textarea id="esDesc" rows="3" required>${esc(s.description)}</textarea></div>
+      <div class="field full-col"><label>Features (comma-separated)</label><input id="esFeats" value="${esc((s.features || []).join(', '))}"></div>
+      <div class="field full-col"><button type="submit" class="btn-solid full">Save Service Changes</button></div>
+    `;
+    editModalForm.onsubmit = (e) => {
+      e.preventDefault();
+      s.title = document.getElementById('esTitle').value.trim();
+      s.basePrice = Math.max(1, Number(document.getElementById('esPrice').value) || 1);
+      s.categoryLabel = document.getElementById('esTag').value.trim();
+      s.image = document.getElementById('esImg').value.trim();
+      s.description = document.getElementById('esDesc').value.trim();
+      s.subtitle = s.description;
+      s.features = document.getElementById('esFeats').value.split(',').map((x) => x.trim()).filter(Boolean);
+      saveStore(`Updated "${s.title}"!`);
+      editModal.classList.remove('open');
+      renderTab();
+    };
+    editModal.classList.add('open');
+    editModal.setAttribute('aria-hidden', 'false');
+  }
+
+  // Render Tabs
   function renderTab() {
     const titleEl = document.getElementById('panelTitle');
     const subEl = document.getElementById('panelSub');
     const body = document.getElementById('adminContent');
 
-    if (activeTab === 'overview') {
-      titleEl.textContent = 'Store Overview';
-      subEl.textContent = 'Quick snapshot of your e-commerce catalog, services, and connected channels.';
+    if (activeTab === 'home') {
+      titleEl.textContent = 'Welcome, Ernest';
+      subEl.textContent = 'Pick any card below to edit your E-Commerce Store or Mini Portfolio.';
       body.innerHTML = `
         <div class="kpi-grid">
-          <div class="kpi-card"><small>Designs &amp; Artworks</small><strong>${cmsData.designs.length}</strong></div>
+          <div class="kpi-card"><small>Store Designs</small><strong>${cmsData.designs.length}</strong></div>
           <div class="kpi-card"><small>Services &amp; Skills</small><strong>${cmsData.services.length}</strong></div>
-          <div class="kpi-card"><small>Connected Socials</small><strong>${cmsData.socials.filter((s) => s.active).length}</strong></div>
-          <div class="kpi-card"><small>Active Promo</small><strong>${esc(cmsData.settings.promoCode)}</strong></div>
+          <div class="kpi-card"><small>Social Handles</small><strong>${cmsData.socials.filter((s) => s.active).length}</strong></div>
+          <div class="kpi-card"><small>WhatsApp Line</small><strong style="font-size:1.25rem;">${esc(cmsData.settings.phoneDisplay)}</strong></div>
         </div>
+
         <div class="panel-card">
-          <h3>Live Phone &amp; Portfolio Handoff</h3>
-          <p style="margin:0 0 12px; color:var(--ink-muted);">
-            All client requests are currently dispatched to <strong>${esc(cmsData.settings.phoneDisplay)}</strong> and redirected to <code>${esc(cmsData.settings.portfolioUrl)}</code>.
-          </p>
-          <div style="display:flex; gap:10px; flex-wrap:wrap;">
-            <button type="button" class="btn-solid" onclick="document.querySelector('[data-tab=designs]').click()">Manage Designs &rarr;</button>
-            <button type="button" class="btn-outline" onclick="document.querySelector('[data-tab=services]').click()">Manage Services &amp; Prices</button>
-            <button type="button" class="btn-outline" onclick="document.querySelector('[data-tab=socials]').click()">Connect Socials</button>
+          <h3>What would you like to edit?</h3>
+          <div class="quick-grid">
+            <button type="button" class="quick-card" data-go="designs">
+              <strong>Designs &amp; Prices</strong>
+              <p>Add new artworks, upload images, or change any design price.</p>
+            </button>
+            <button type="button" class="quick-card" data-go="services">
+              <strong>Services &amp; Skills</strong>
+              <p>Edit your service packages, deliverables, and starting rates.</p>
+            </button>
+            <button type="button" class="quick-card" data-go="portfolio">
+              <strong>Mini Portfolio</strong>
+              <p>Update your bio, stats, testimonials, or sync store items to your portfolio.</p>
+            </button>
+            <button type="button" class="quick-card" data-go="settings">
+              <strong>Socials &amp; Store Settings</strong>
+              <p>Connect Instagram, Behance, TikTok, or change your phone &amp; promo code.</p>
+            </button>
           </div>
         </div>
       `;
+      body.querySelectorAll('[data-go]').forEach((card) => {
+        card.addEventListener('click', () => goToTab(card.dataset.go));
+      });
       return;
     }
 
     if (activeTab === 'designs') {
-      titleEl.textContent = 'Designs & Artworks';
-      subEl.textContent = 'Update prices inline, add new artworks, or remove items from your storefront.';
+      titleEl.textContent = 'Designs & Prices';
+      subEl.textContent = 'Add new designs, update prices inline, or click Edit for full details.';
       body.innerHTML = `
         <div class="panel-card">
-          <h3>Add New Design / Artwork</h3>
+          <h3>+ Add New Design / Artwork</h3>
           <form id="addDesignForm" class="form-grid">
             <div class="field"><label>Title *</label><input id="ndTitle" required placeholder="e.g. AfroTech Summit Flyer"></div>
+            <div class="field"><label>Price (USD $) *</label><input type="number" id="ndPrice" required min="1" value="50"></div>
             <div class="field"><label>Category</label>
               <select id="ndCat">
                 <option value="food">Food &amp; Beverage</option>
@@ -130,29 +329,29 @@
                 <option value="brand">Brand &amp; Services</option>
               </select>
             </div>
-            <div class="field"><label>Base Price (USD $) *</label><input type="number" id="ndPrice" required min="1" value="50"></div>
-            <div class="field"><label>Subtitle *</label><input id="ndSub" required placeholder="e.g. Event &amp; digital campaign poster"></div>
-            <div class="field"><label>Image URL or Upload Below</label><input id="ndImgUrl" placeholder="../assets/sisi-pop.jpg or https://..."></div>
-            <div class="field"><label>Upload Image File (Optional)</label><input type="file" id="ndImgFile" accept="image/*"></div>
-            <div class="field full-col"><label>Description</label><textarea id="ndDesc" rows="2" placeholder="Describe this artwork or what is included..."></textarea></div>
-            <div class="field full-col"><button type="submit" class="btn-solid">+ Add Design to Store</button></div>
+            <div class="field"><label>Short Subtitle *</label><input id="ndSub" required placeholder="e.g. Event &amp; digital poster"></div>
+            <div class="field"><label>Image URL (or upload file)</label><input id="ndImgUrl" placeholder="../assets/sisi-pop.jpg"></div>
+            <div class="field"><label>Upload Image File</label><input type="file" id="ndImgFile" accept="image/*"></div>
+            <div class="field full-col"><label>Description</label><textarea id="ndDesc" rows="2" placeholder="Describe this artwork..."></textarea></div>
+            <div class="field full-col"><button type="submit" class="btn-solid">Add Design to Store</button></div>
           </form>
         </div>
 
         <div class="panel-card">
-          <h3>Existing Designs (${cmsData.designs.length})</h3>
-          <div class="item-list" id="adminDesignsList">
+          <h3>Your Designs (${cmsData.designs.length})</h3>
+          <div class="item-list">
             ${cmsData.designs.map((d, idx) => `
               <div class="item-row">
                 <img src="${esc(d.image)}" alt="${esc(d.title)}">
                 <div>
                   <h4>${esc(d.title)}</h4>
-                  <small>${esc(d.categoryLabel)} &bull; ${esc(d.sku)} &bull; ${esc(d.subtitle)}</small>
+                  <small>${esc(d.categoryLabel)} &bull; ${esc(d.subtitle)}</small>
                 </div>
                 <div class="row-actions">
                   <label style="font-size:0.75rem; font-weight:700;">$</label>
-                  <input type="number" class="price-inline" value="${d.basePrice}" min="1" data-design-price="${idx}" aria-label="Price for ${esc(d.title)}">
-                  <button type="button" class="btn-outline" data-save-design="${idx}">Save</button>
+                  <input type="number" class="price-inline" value="${d.basePrice}" min="1" data-design-price="${idx}">
+                  <button type="button" class="btn-outline" data-save-design="${idx}">Save $</button>
+                  <button type="button" class="btn-outline" data-edit-design="${idx}">Edit</button>
                   <button type="button" class="btn-danger-sm" data-del-design="${idx}">Delete</button>
                 </div>
               </div>
@@ -164,12 +363,7 @@
       document.getElementById('addDesignForm').addEventListener('submit', (e) => {
         e.preventDefault();
         const catVal = document.getElementById('ndCat').value;
-        const catLabels = {
-          food: 'Food & Beverage',
-          events: 'Events & Faith',
-          beauty: 'Beauty & Lifestyle',
-          brand: 'Brand & Services'
-        };
+        const catLabels = { food: 'Food & Beverage', events: 'Events & Faith', beauty: 'Beauty & Lifestyle', brand: 'Brand & Services' };
         const fileInput = document.getElementById('ndImgFile');
         const urlVal = document.getElementById('ndImgUrl').value.trim() || '../assets/service-design.jpg';
 
@@ -192,7 +386,7 @@
               { name: 'Print + Source', mult: 2.2 }
             ]
           });
-          saveAndNotify('New design added to your storefront!');
+          saveStore('New design added!');
           renderTab();
         };
 
@@ -210,15 +404,19 @@
           const idx = Number(btn.dataset.saveDesign);
           const input = body.querySelector(`[data-design-price="${idx}"]`);
           cmsData.designs[idx].basePrice = Math.max(1, Number(input.value) || 1);
-          saveAndNotify(`Updated price for "${cmsData.designs[idx].title}"`);
+          saveStore(`Price updated for "${cmsData.designs[idx].title}"`);
         });
+      });
+
+      body.querySelectorAll('[data-edit-design]').forEach((btn) => {
+        btn.addEventListener('click', () => openEditDesignModal(Number(btn.dataset.editDesign)));
       });
 
       body.querySelectorAll('[data-del-design]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const idx = Number(btn.dataset.delDesign);
           const removed = cmsData.designs.splice(idx, 1)[0];
-          saveAndNotify(`Removed "${removed.title}"`);
+          saveStore(`Removed "${removed.title}"`);
           renderTab();
         });
       });
@@ -227,18 +425,18 @@
 
     if (activeTab === 'services') {
       titleEl.textContent = 'Services & Skills';
-      subEl.textContent = 'Manage your bookable services, skills, deliverables, and starting prices.';
+      subEl.textContent = 'Edit your services, skills, starting prices, and package features.';
       body.innerHTML = `
         <div class="panel-card">
-          <h3>Add New Service / Skill</h3>
+          <h3>+ Add New Service / Skill</h3>
           <form id="addServiceForm" class="form-grid">
-            <div class="field"><label>Service Title *</label><input id="nsTitle" required placeholder="e.g. UI/UX Website Design"></div>
-            <div class="field"><label>Category Tag *</label><input id="nsTag" required placeholder="e.g. Digital Product"></div>
+            <div class="field"><label>Service Title *</label><input id="nsTitle" required placeholder="e.g. Website Design"></div>
             <div class="field"><label>Starting Price (USD $) *</label><input type="number" id="nsPrice" required min="1" value="140"></div>
-            <div class="field"><label>Image Path / URL</label><input id="nsImg" value="../assets/service-design.jpg"></div>
-            <div class="field full-col"><label>Description *</label><textarea id="nsDesc" rows="2" required placeholder="What does this service deliver?"></textarea></div>
-            <div class="field full-col"><label>Key Features (comma-separated)</label><input id="nsFeats" placeholder="Custom Wireframes, Responsive UI, Handoff Assets"></div>
-            <div class="field full-col"><button type="submit" class="btn-solid">+ Add Service Package</button></div>
+            <div class="field"><label>Category Tag *</label><input id="nsTag" required placeholder="e.g. Digital Studio"></div>
+            <div class="field"><label>Image URL</label><input id="nsImg" value="../assets/service-design.jpg"></div>
+            <div class="field full-col"><label>Description *</label><textarea id="nsDesc" rows="2" required placeholder="What does this service include?"></textarea></div>
+            <div class="field full-col"><label>Features (comma-separated)</label><input id="nsFeats" placeholder="Responsive Design, Fast Delivery, Support"></div>
+            <div class="field full-col"><button type="submit" class="btn-solid">Add Service Package</button></div>
           </form>
         </div>
 
@@ -250,12 +448,13 @@
                 <img src="${esc(s.image)}" alt="${esc(s.title)}">
                 <div>
                   <h4>${esc(s.title)}</h4>
-                  <small>${esc(s.categoryLabel)} &bull; ${esc(s.features.slice(0, 2).join(', '))}</small>
+                  <small>${esc(s.categoryLabel)} &bull; ${esc((s.features || []).slice(0, 2).join(', '))}</small>
                 </div>
                 <div class="row-actions">
                   <label style="font-size:0.75rem; font-weight:700;">$</label>
                   <input type="number" class="price-inline" value="${s.basePrice}" min="1" data-srv-price="${idx}">
-                  <button type="button" class="btn-outline" data-save-srv="${idx}">Save</button>
+                  <button type="button" class="btn-outline" data-save-srv="${idx}">Save $</button>
+                  <button type="button" class="btn-outline" data-edit-srv="${idx}">Edit</button>
                   <button type="button" class="btn-danger-sm" data-del-srv="${idx}">Delete</button>
                 </div>
               </div>
@@ -266,8 +465,7 @@
 
       document.getElementById('addServiceForm').addEventListener('submit', (e) => {
         e.preventDefault();
-        const featsRaw = document.getElementById('nsFeats').value;
-        const features = featsRaw.split(',').map((x) => x.trim()).filter(Boolean);
+        const feats = document.getElementById('nsFeats').value.split(',').map((x) => x.trim()).filter(Boolean);
         cmsData.services.push({
           id: 'srv-' + Date.now(),
           sku: `EB-SRV-${String(cmsData.services.length + 1).padStart(2, '0')}`,
@@ -280,14 +478,14 @@
           basePrice: Number(document.getElementById('nsPrice').value) || 100,
           rating: 5.0,
           reviews: 1,
-          features: features.length ? features : ['Tailored Consultation', 'Professional Delivery'],
+          features: feats.length ? feats : ['Consultation', 'Professional Delivery'],
           tiers: [
             { name: 'Starter', mult: 1 },
             { name: 'Pro', mult: 1.75 },
             { name: 'Enterprise', mult: 2.6 }
           ]
         });
-        saveAndNotify('New service package added!');
+        saveStore('Service added!');
         renderTab();
       });
 
@@ -296,36 +494,133 @@
           const idx = Number(btn.dataset.saveSrv);
           const input = body.querySelector(`[data-srv-price="${idx}"]`);
           cmsData.services[idx].basePrice = Math.max(1, Number(input.value) || 1);
-          saveAndNotify(`Updated "${cmsData.services[idx].title}" price`);
+          saveStore(`Price updated for "${cmsData.services[idx].title}"`);
         });
+      });
+
+      body.querySelectorAll('[data-edit-srv]').forEach((btn) => {
+        btn.addEventListener('click', () => openEditServiceModal(Number(btn.dataset.editSrv)));
       });
 
       body.querySelectorAll('[data-del-srv]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const idx = Number(btn.dataset.delSrv);
           const removed = cmsData.services.splice(idx, 1)[0];
-          saveAndNotify(`Removed "${removed.title}"`);
+          saveStore(`Removed "${removed.title}"`);
           renderTab();
         });
       });
       return;
     }
 
-    if (activeTab === 'socials') {
-      titleEl.textContent = 'Social Media Handles';
-      subEl.textContent = 'Connect your social media profiles so visitors can explore your work across platforms.';
+    if (activeTab === 'portfolio') {
+      const pData = loadPortfolioData();
+      const pr = pData.profile;
+      titleEl.textContent = 'Mini Portfolio Editor';
+      subEl.textContent = 'Edit your main portfolio bio, stats, testimonials, and sync your store designs.';
       body.innerHTML = `
         <div class="panel-card">
-          <h3>Connect New Social Handle</h3>
-          <form id="addSocialForm" class="form-grid">
-            <div class="field"><label>Platform Name *</label><input id="socName" required placeholder="e.g. LinkedIn, X / Twitter, YouTube"></div>
-            <div class="field"><label>Profile URL *</label><input type="url" id="socUrl" required placeholder="https://..."></div>
-            <div class="field full-col"><button type="submit" class="btn-solid">+ Connect Social Handle</button></div>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+            <div>
+              <h3 style="margin-bottom:4px;">Sync E-Commerce Store &rarr; Mini Portfolio</h3>
+              <p style="margin:0; font-size:0.84rem; color:var(--ink-muted);">Copy your current store designs and services directly onto your main portfolio page.</p>
+            </div>
+            <button type="button" class="btn-lime" id="syncPortBtn">Sync Store to Portfolio Now</button>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <h3>Portfolio Profile &amp; Bio</h3>
+          <form id="portProfileForm" class="form-grid">
+            <div class="field"><label>Location Line</label><input id="ppLoc" value="${esc(pr.location)}"></div>
+            <div class="field"><label>Badge Subtitle</label><input id="ppBadge" value="${esc(pr.badgeSub)}"></div>
+            <div class="field"><label>Phone / WhatsApp</label><input id="ppPhone" value="${esc(pr.phone)}"></div>
+            <div class="field"><label>Email</label><input type="email" id="ppEmail" value="${esc(pr.email)}"></div>
+            <div class="field full-col"><label>CV / Resume Link</label><input id="ppCv" value="${esc(pr.cvUrl)}"></div>
+            <div class="field full-col"><label>Hero Intro</label><textarea id="ppHero" rows="2">${esc(pr.heroDesc)}</textarea></div>
+            <div class="field full-col"><label>About Me (Paragraph 1)</label><textarea id="ppAbout1" rows="3">${esc(pr.about1)}</textarea></div>
+            <div class="field full-col"><label>About Me (Paragraph 2)</label><textarea id="ppAbout2" rows="3">${esc(pr.about2)}</textarea></div>
+            <div class="field full-col"><button type="submit" class="btn-solid">Save &amp; Publish to Mini Portfolio</button></div>
           </form>
         </div>
 
         <div class="panel-card">
-          <h3>Connected Handles (${cmsData.socials.length})</h3>
+          <h3>Portfolio Testimonials (${pData.testimonials.length})</h3>
+          <form id="addTestForm" class="form-grid" style="margin-bottom:16px;">
+            <div class="field"><label>Client Name *</label><input id="ntAuthor" required placeholder="e.g. Ama Serwaa"></div>
+            <div class="field"><label>Client Role *</label><input id="ntRole" required placeholder="e.g. Branding Client"></div>
+            <div class="field full-col"><label>Quote *</label><textarea id="ntQuote" rows="2" required placeholder="What did the client say?"></textarea></div>
+            <div class="field full-col"><button type="submit" class="btn-outline">+ Add Testimonial</button></div>
+          </form>
+          <div class="item-list">
+            ${pData.testimonials.map((t, idx) => `
+              <div class="item-row" style="grid-template-columns: 1fr auto;">
+                <div>
+                  <h4>${esc(t.author)} <small>(${esc(t.role)})</small></h4>
+                  <small>&ldquo;${esc(t.quote)}&rdquo;</small>
+                </div>
+                <button type="button" class="btn-danger-sm" data-del-test="${idx}">Remove</button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      document.getElementById('syncPortBtn').addEventListener('click', () => {
+        const updated = syncStoreItemsToPortfolio(loadPortfolioData());
+        savePortfolioData(updated, 'Synced Store designs & services to Mini Portfolio!');
+      });
+
+      document.getElementById('portProfileForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const cur = loadPortfolioData();
+        cur.profile.location = document.getElementById('ppLoc').value.trim();
+        cur.profile.badgeSub = document.getElementById('ppBadge').value.trim();
+        cur.profile.phone = document.getElementById('ppPhone').value.trim();
+        cur.profile.email = document.getElementById('ppEmail').value.trim();
+        cur.profile.cvUrl = document.getElementById('ppCv').value.trim();
+        cur.profile.heroDesc = document.getElementById('ppHero').value.trim();
+        cur.profile.about1 = document.getElementById('ppAbout1').value.trim();
+        cur.profile.about2 = document.getElementById('ppAbout2').value.trim();
+        savePortfolioData(cur, 'Mini Portfolio profile published live!');
+      });
+
+      document.getElementById('addTestForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const cur = loadPortfolioData();
+        cur.testimonials.unshift({
+          id: 't-' + Date.now(),
+          author: document.getElementById('ntAuthor').value.trim(),
+          role: document.getElementById('ntRole').value.trim(),
+          quote: document.getElementById('ntQuote').value.trim()
+        });
+        savePortfolioData(cur, 'Testimonial added to Mini Portfolio!');
+        renderTab();
+      });
+
+      body.querySelectorAll('[data-del-test]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cur = loadPortfolioData();
+          cur.testimonials.splice(Number(btn.dataset.delTest), 1);
+          savePortfolioData(cur, 'Testimonial removed');
+          renderTab();
+        });
+      });
+      return;
+    }
+
+    if (activeTab === 'settings') {
+      titleEl.textContent = 'Socials & Store Settings';
+      subEl.textContent = 'Connect your social media handles, update phone/WhatsApp, promo code, and security.';
+      const st = cmsData.settings;
+      body.innerHTML = `
+        <div class="panel-card">
+          <h3>Connected Social Media Handles</h3>
+          <form id="addSocialForm" class="form-grid" style="margin-bottom:16px;">
+            <div class="field"><label>Platform Name *</label><input id="socName" required placeholder="e.g. LinkedIn, YouTube, X"></div>
+            <div class="field"><label>Profile URL *</label><input type="url" id="socUrl" required placeholder="https://..."></div>
+            <div class="field full-col"><button type="submit" class="btn-solid">+ Connect Social Handle</button></div>
+          </form>
           <div class="item-list">
             ${cmsData.socials.map((s, idx) => `
               <div class="item-row" style="grid-template-columns: 1fr auto;">
@@ -341,6 +636,31 @@
             `).join('')}
           </div>
         </div>
+
+        <div class="panel-card">
+          <h3>Phone, Promo &amp; Currency Rates</h3>
+          <form id="settingsForm" class="form-grid">
+            <div class="field"><label>Phone Display</label><input id="stPhoneDisp" value="${esc(st.phoneDisplay)}" required></div>
+            <div class="field"><label>WhatsApp Digits (no +)</label><input id="stPhoneRaw" value="${esc(st.phoneRaw)}" required></div>
+            <div class="field"><label>Email</label><input type="email" id="stEmail" value="${esc(st.email)}" required></div>
+            <div class="field"><label>Promo Code</label><input id="stPromo" value="${esc(st.promoCode)}" required></div>
+            <div class="field"><label>Promo Discount (%)</label><input type="number" id="stDisc" value="${st.promoDiscountPct}" min="0" max="90" required></div>
+            <div class="field"><label>USD to GHS Rate</label><input type="number" step="0.1" id="stGhs" value="${st.ghsRate}" min="1" required></div>
+            <div class="field full-col"><button type="submit" class="btn-solid">Save Store Settings</button></div>
+          </form>
+        </div>
+
+        <div class="panel-card">
+          <h3>Backup &amp; Passcode</h3>
+          <form id="passForm" class="form-grid" style="margin-bottom:14px;">
+            <div class="field"><label>New Superadmin Passcode</label><input type="password" id="newPassInput" required minlength="4" placeholder="Min 4 characters"></div>
+            <div class="field" style="display:flex; align-items:flex-end;"><button type="submit" class="btn-outline">Change Passcode</button></div>
+          </form>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="button" class="btn-outline" id="exportJsonBtn">Download Store Backup (.json)</button>
+            <button type="button" class="btn-danger-sm" id="resetCmsBtn">Reset Store to Default</button>
+          </div>
+        </div>
       `;
 
       document.getElementById('addSocialForm').addEventListener('submit', (e) => {
@@ -351,7 +671,7 @@
           url: document.getElementById('socUrl').value.trim(),
           active: true
         });
-        saveAndNotify('Social media handle connected!');
+        saveStore('Social handle connected!');
         renderTab();
       });
 
@@ -359,42 +679,18 @@
         btn.addEventListener('click', () => {
           const idx = Number(btn.dataset.toggleSoc);
           cmsData.socials[idx].active = !cmsData.socials[idx].active;
-          saveAndNotify('Updated social visibility');
+          saveStore('Updated social visibility');
           renderTab();
         });
       });
 
       body.querySelectorAll('[data-del-soc]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          const idx = Number(btn.dataset.delSoc);
-          cmsData.socials.splice(idx, 1);
-          saveAndNotify('Social handle removed');
+          cmsData.socials.splice(Number(btn.dataset.delSoc), 1);
+          saveStore('Social handle removed');
           renderTab();
         });
       });
-      return;
-    }
-
-    if (activeTab === 'settings') {
-      titleEl.textContent = 'Store Settings & Rates';
-      subEl.textContent = 'Control your phone number, email, promo code, exchange rate, and hero copy.';
-      const st = cmsData.settings;
-      body.innerHTML = `
-        <div class="panel-card">
-          <form id="settingsForm" class="form-grid">
-            <div class="field"><label>Phone Display</label><input id="stPhoneDisp" value="${esc(st.phoneDisplay)}" required></div>
-            <div class="field"><label>WhatsApp Digits (no +)</label><input id="stPhoneRaw" value="${esc(st.phoneRaw)}" required></div>
-            <div class="field"><label>Email Address</label><input type="email" id="stEmail" value="${esc(st.email)}" required></div>
-            <div class="field"><label>Portfolio Redirect URL</label><input id="stPortUrl" value="${esc(st.portfolioUrl)}" required></div>
-            <div class="field"><label>Promo Code</label><input id="stPromo" value="${esc(st.promoCode)}" required></div>
-            <div class="field"><label>Promo Discount (%)</label><input type="number" id="stDisc" value="${st.promoDiscountPct}" min="0" max="90" required></div>
-            <div class="field"><label>USD to GHS Rate</label><input type="number" step="0.1" id="stGhs" value="${st.ghsRate}" min="1" required></div>
-            <div class="field"><label>Express 24h Fee (USD $)</label><input type="number" id="stExp" value="${st.expressFeeUsd}" min="0" required></div>
-            <div class="field full-col"><label>Hero Subheadline</label><textarea id="stHeroSub" rows="3">${esc(st.heroSub)}</textarea></div>
-            <div class="field full-col"><button type="submit" class="btn-solid">Save Store Settings</button></div>
-          </form>
-        </div>
-      `;
 
       document.getElementById('settingsForm').addEventListener('submit', (e) => {
         e.preventDefault();
@@ -403,51 +699,11 @@
           phoneDisplay: document.getElementById('stPhoneDisp').value.trim(),
           phoneRaw: document.getElementById('stPhoneRaw').value.replace(/\D/g, ''),
           email: document.getElementById('stEmail').value.trim(),
-          portfolioUrl: document.getElementById('stPortUrl').value.trim(),
           promoCode: document.getElementById('stPromo').value.trim().toUpperCase(),
           promoDiscountPct: Number(document.getElementById('stDisc').value) || 0,
-          ghsRate: Number(document.getElementById('stGhs').value) || 15.5,
-          expressFeeUsd: Number(document.getElementById('stExp').value) || 20,
-          heroSub: document.getElementById('stHeroSub').value.trim()
+          ghsRate: Number(document.getElementById('stGhs').value) || 15.5
         };
-        saveAndNotify('Store settings updated!');
-      });
-      return;
-    }
-
-    if (activeTab === 'backup') {
-      titleEl.textContent = 'Backup & Security';
-      subEl.textContent = 'Export your store configuration, restore defaults, or update your Superadmin passcode.';
-      body.innerHTML = `
-        <div class="panel-card">
-          <h3>Export / Reset Store Data</h3>
-          <div style="display:flex; gap:10px; flex-wrap:wrap;">
-            <button type="button" class="btn-solid" id="exportJsonBtn">Download JSON Backup</button>
-            <button type="button" class="btn-danger-sm" id="resetCmsBtn">Reset to Default Catalog</button>
-          </div>
-        </div>
-        <div class="panel-card">
-          <h3>Change Superadmin Passcode</h3>
-          <form id="passForm" class="form-grid">
-            <div class="field"><label>New Passcode *</label><input type="password" id="newPassInput" required minlength="4" placeholder="Enter new passcode"></div>
-            <div class="field" style="display:flex; align-items:flex-end;"><button type="submit" class="btn-solid">Update Passcode</button></div>
-          </form>
-        </div>
-      `;
-
-      document.getElementById('exportJsonBtn').addEventListener('click', () => {
-        const blob = new Blob([JSON.stringify(cmsData, null, 2)], { type: 'application/json' });
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = 'ernest-studio-store-backup.json';
-        a.click();
-        toast('Backup downloaded!');
-      });
-
-      document.getElementById('resetCmsBtn').addEventListener('click', () => {
-        cmsData = CMS.resetStoreCMS();
-        toast('Store reset to default catalog!');
-        renderTab();
+        saveStore('Store settings saved!');
       });
 
       document.getElementById('passForm').addEventListener('submit', async (e) => {
@@ -456,7 +712,22 @@
         const hash = await CMS.sha256Hex(np);
         localStorage.setItem(CMS.PASS_HASH_KEY, hash);
         document.getElementById('newPassInput').value = '';
-        toast('Superadmin passcode updated!');
+        toast('Passcode updated!');
+      });
+
+      document.getElementById('exportJsonBtn').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(cmsData, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'ernest-studio-backup.json';
+        a.click();
+        toast('Backup downloaded!');
+      });
+
+      document.getElementById('resetCmsBtn').addEventListener('click', () => {
+        cmsData = CMS.resetStoreCMS();
+        toast('Store reset to default catalog!');
+        renderTab();
       });
     }
   }
