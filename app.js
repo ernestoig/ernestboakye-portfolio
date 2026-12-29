@@ -232,6 +232,13 @@
     const p = data.profile;
     const companyName = (p.companyName && p.companyName.trim()) ? p.companyName.trim() : ((p.name && p.name.trim()) ? p.name.trim() : 'Ernesto Connect');
     const ownerName = (p.ownerName && p.ownerName.trim()) ? p.ownerName.trim() : 'Ernest Boakye';
+    if (!localStorage.getItem('eb-footer-v2-migrated')) {
+      localStorage.setItem('eb-footer-v2-migrated', '1');
+      if (p.footerName === 'Ernest Boakye') {
+        p.footerName = 'Ernesto Connect';
+        try { localStorage.setItem(PUBLISHED_KEY, JSON.stringify(data)); } catch {}
+      }
+    }
     const footerName = (p.footerName && p.footerName.trim()) ? p.footerName.trim() : companyName;
     document.title = `${companyName} — ${ownerName}`;
     const navBrandEl = document.getElementById('navBrandNameText');
