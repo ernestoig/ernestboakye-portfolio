@@ -1616,4 +1616,206 @@ a { color: inherit; text-decoration: none; }
     justify-content: space-between;
   }
   .hero-floating-note { display: none; }
+  .argon-widget {
+    bottom: 82px;
+    left: 14px;
+  }
+  .argon-panel {
+    width: calc(100vw - 28px);
+  }
 }
+
+/* ==========================================================================
+   Argon AI — Studio Assistant Widget
+   ========================================================================== */
+.argon-widget {
+  position: fixed;
+  bottom: 22px;
+  left: 22px;
+  z-index: 860;
+}
+.argon-fab {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  height: 46px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1.5px solid var(--ink);
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 0.85rem;
+  box-shadow: var(--shadow-lg);
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-spring), background 0.2s;
+}
+.argon-fab:hover {
+  transform: translateY(-2px);
+  background: var(--accent);
+  color: #111214;
+}
+.argon-fab-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--whatsapp);
+  box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.55);
+  animation: pulse-green 1.8s infinite;
+}
+.argon-panel {
+  position: absolute;
+  bottom: 58px;
+  left: 0;
+  width: 360px;
+  max-height: 500px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(12px) scale(0.97);
+  pointer-events: none;
+  transition: opacity 0.25s var(--ease-out), transform 0.25s var(--ease-out);
+}
+.argon-panel.open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+.argon-head {
+  background: #111214;
+  color: #F4F2EC;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.argon-head-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.argon-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #111214;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.argon-head-info strong {
+  display: block;
+  font-size: 0.9rem;
+}
+.argon-head-info span {
+  display: block;
+  font-size: 0.72rem;
+  color: #A9ADB5;
+}
+.argon-close {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border: 0;
+  width: 30px;
+  height: 30px;
+  font-size: 1.1rem;
+}
+.argon-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 220px;
+  max-height: 290px;
+  background: var(--bg);
+}
+.argon-msg {
+  max-width: 86%;
+  padding: 10px 13px;
+  border-radius: 14px;
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+.argon-msg.bot {
+  align-self: flex-start;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-bottom-left-radius: 4px;
+}
+.argon-msg.user {
+  align-self: flex-end;
+  background: #111214;
+  color: #F4F2EC;
+  border-bottom-right-radius: 4px;
+}
+.argon-quick-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px 12px;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+.argon-chip {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+.argon-chip:hover {
+  background: var(--accent);
+  color: #111214;
+  border-color: #111214;
+}
+.argon-form {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+.argon-form input {
+  flex: 1;
+  padding: 9px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  font-size: 0.84rem;
+}
+.argon-send {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 800;
+  cursor: pointer;
+}
+.footer-bottom-links {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+}
+.admin-entry-link {
+  color: #A9ADB5 !important;
+  font-weight: 600;
+}
+.admin-entry-link:hover {
+  color: var(--accent) !important;
+}
+

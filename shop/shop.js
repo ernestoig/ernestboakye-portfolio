@@ -3,294 +3,21 @@
    ========================================================================== */
 
 (function () {
-  const PHONE_DISPLAY = '+233 50 183 6303';
-  const PHONE_RAW = '233501836303';
-  const PORTFOLIO_URL = '../index.html';
+  const CMS = window.EBStoreCMS ? window.EBStoreCMS.loadStoreCMS() : null;
+  const SETTINGS = CMS ? CMS.settings : {};
+  const PHONE_DISPLAY = SETTINGS.phoneDisplay || '+233 50 183 6303';
+  const PHONE_RAW = SETTINGS.phoneRaw || '233501836303';
+  const PORTFOLIO_URL = SETTINGS.portfolioUrl || '../index.html';
+  const PROMO_CODE = (SETTINGS.promoCode || 'ERNEST10').toUpperCase();
+  const PROMO_PCT = Number(SETTINGS.promoDiscountPct ?? 10);
+  const EXPRESS_FEE = Number(SETTINGS.expressFeeUsd ?? 20);
   const BAG_KEY = 'eb-store-bag-v1';
   const WISH_KEY = 'eb-store-wish-v1';
-  const GHS_RATE = 15.5;
+  const GHS_RATE = Number(SETTINGS.ghsRate || 15.5);
 
-  const DESIGNS = [
-    {
-      id: 'd1',
-      sku: 'EB-DES-01',
-      title: 'Sisi Pop — Sweet Popcorn',
-      category: 'food',
-      categoryLabel: 'Food & Beverage',
-      subtitle: 'Event & retail promotional flyer',
-      description: 'High-contrast retail & snack campaign flyer with bold typographic hierarchy and vibrant red-to-gold energy.',
-      image: '../assets/sisi-pop.jpg',
-      basePrice: 45,
-      rating: 4.9,
-      reviews: 28,
-      tiers: [
-        { name: 'Flyer Adaptation', mult: 1 },
-        { name: 'Full Social Kit', mult: 1.6 },
-        { name: 'Print + Source', mult: 2.2 }
-      ]
-    },
-    {
-      id: 'd2',
-      sku: 'EB-DES-02',
-      title: 'Chop Slow Delicious',
-      category: 'food',
-      categoryLabel: 'Food & Beverage',
-      subtitle: 'Restaurant menu & delivery flyer',
-      description: 'Appetizing Ghanaian & West African food delivery campaign highlighting Waakye, Ampesi, and Beefy Jollof Rice.',
-      image: '../assets/chop-slow.png',
-      basePrice: 55,
-      rating: 5.0,
-      reviews: 34,
-      tiers: [
-        { name: 'Single Menu Flyer', mult: 1 },
-        { name: 'Menu + IG Stories', mult: 1.5 },
-        { name: 'Full Brand Pack', mult: 2.3 }
-      ]
-    },
-    {
-      id: 'd3',
-      sku: 'EB-DES-03',
-      title: 'Name 12 Juice',
-      category: 'food',
-      categoryLabel: 'Food & Beverage',
-      subtitle: 'Beverage packaging & flavor showcase',
-      description: 'Dual-flavor beverage packaging and promotional showcase for natural Mango & Strawberry juices.',
-      image: '../assets/name12-juice.png',
-      basePrice: 75,
-      rating: 4.9,
-      reviews: 19,
-      tiers: [
-        { name: 'Label Design', mult: 1 },
-        { name: '2-Flavor Pack', mult: 1.5 },
-        { name: 'Print + 3D Mockup', mult: 2.0 }
-      ]
-    },
-    {
-      id: 'd4',
-      sku: 'EB-DES-04',
-      title: 'Native Sunday',
-      category: 'events',
-      categoryLabel: 'Events & Faith',
-      subtitle: 'Cultural church celebration flyer',
-      description: 'Cultural church event poster blending Kente-inspired framing with warm sunlit editorial typography.',
-      image: '../assets/native-sunday.png',
-      basePrice: 40,
-      rating: 4.9,
-      reviews: 41,
-      tiers: [
-        { name: 'Digital Flyer', mult: 1 },
-        { name: 'Flyer + Banner', mult: 1.6 },
-        { name: 'Full Event Suite', mult: 2.2 }
-      ]
-    },
-    {
-      id: 'd5',
-      sku: 'EB-DES-05',
-      title: 'Union By Grace — Night of Glory',
-      category: 'events',
-      categoryLabel: 'Events & Faith',
-      subtitle: 'Worship & conference event poster',
-      description: 'High-impact worship & conference poster balancing deep navy contrast with crisp event scheduling.',
-      image: '../assets/night-of-glory.png',
-      basePrice: 45,
-      rating: 5.0,
-      reviews: 31,
-      tiers: [
-        { name: 'Event Poster', mult: 1 },
-        { name: 'Poster + Countdown', mult: 1.5 },
-        { name: 'Conference Kit', mult: 2.2 }
-      ]
-    },
-    {
-      id: 'd6',
-      sku: 'EB-DES-06',
-      title: 'Ridex Arena',
-      category: 'beauty',
-      categoryLabel: 'Beauty & Lifestyle',
-      subtitle: 'Fragrance & body splash campaign',
-      description: 'Luxury fragrance & lifestyle flyer combining warm golden tones with clean product bottle compositing.',
-      image: '../assets/ridex-arena.png',
-      basePrice: 60,
-      rating: 4.8,
-      reviews: 22,
-      tiers: [
-        { name: 'Campaign Flyer', mult: 1 },
-        { name: 'Carousel + Reel Cover', mult: 1.6 },
-        { name: 'Full Launch Kit', mult: 2.1 }
-      ]
-    },
-    {
-      id: 'd7',
-      sku: 'EB-DES-07',
-      title: 'Fuel Your Sharp Minds',
-      category: 'beauty',
-      categoryLabel: 'Beauty & Lifestyle',
-      subtitle: 'Luxury fragrance editorial poster',
-      description: 'Editorial perfume poster featuring dramatic warm spotlighting and condensed display typography.',
-      image: '../assets/sharp-minds.png',
-      basePrice: 65,
-      rating: 4.9,
-      reviews: 17,
-      tiers: [
-        { name: 'Editorial Poster', mult: 1 },
-        { name: 'Print + Social', mult: 1.5 },
-        { name: 'Full Campaign', mult: 2.0 }
-      ]
-    },
-    {
-      id: 'd8',
-      sku: 'EB-DES-08',
-      title: "Happy Farmer's Day",
-      category: 'brand',
-      categoryLabel: 'Brand & Services',
-      subtitle: 'Seasonal brand tribute poster',
-      description: 'Corporate seasonal tribute poster celebrating agricultural heroes with lush green compositing.',
-      image: '../assets/farmers-day.png',
-      basePrice: 35,
-      rating: 4.8,
-      reviews: 25,
-      tiers: [
-        { name: 'Branded Greeting', mult: 1 },
-        { name: '3-Holiday Bundle', mult: 2.2 },
-        { name: 'Annual Pack', mult: 3.5 }
-      ]
-    },
-    {
-      id: 'd9',
-      sku: 'EB-DES-09',
-      title: 'Grow & Gardening Services',
-      category: 'brand',
-      categoryLabel: 'Brand & Services',
-      subtitle: 'Agricultural & landscaping flyer',
-      description: 'Clean landscaping and agricultural services flyer with stacked circular photo cutouts.',
-      image: '../assets/grow-gardening.png',
-      basePrice: 50,
-      rating: 4.9,
-      reviews: 20,
-      tiers: [
-        { name: 'Service Flyer', mult: 1 },
-        { name: 'Flyer + Business Card', mult: 1.6 },
-        { name: 'Brand Starter', mult: 2.4 }
-      ]
-    },
-    {
-      id: 'd10',
-      sku: 'EB-DES-10',
-      title: 'Creator Brand Banner Pack',
-      category: 'brand',
-      categoryLabel: 'Brand & Services',
-      subtitle: 'YouTube & social channel identity',
-      description: 'Personal brand YouTube, LinkedIn, and social channel banner uniting portrait photography and bold color.',
-      image: '../assets/ernest-banner.jpg',
-      basePrice: 55,
-      rating: 5.0,
-      reviews: 33,
-      tiers: [
-        { name: 'Banner Only', mult: 1 },
-        { name: 'Banner + Avatar', mult: 1.4 },
-        { name: 'Creator Identity', mult: 2.1 }
-      ]
-    }
-  ];
-
-  const SERVICES = [
-    {
-      id: 'srv-design',
-      sku: 'EB-SRV-01',
-      title: 'Graphic Design & Brand Identity',
-      category: 'service',
-      categoryLabel: 'Visual Studio',
-      subtitle: 'Logos, flyers, packaging & full brand systems',
-      description: 'Bespoke visual identity and high-converting marketing collateral tailored to make your business unforgettable.',
-      image: '../assets/service-design.jpg',
-      basePrice: 120,
-      rating: 5.0,
-      reviews: 46,
-      features: [
-        'Custom Logo & Color Palette',
-        'Social Media & Event Flyers',
-        'Print-Ready Source Files',
-        'Unlimited Minor Revisions'
-      ],
-      tiers: [
-        { name: 'Starter Pack', mult: 1 },
-        { name: 'Brand Pro', mult: 1.8 },
-        { name: 'Full Agency', mult: 2.8 }
-      ]
-    },
-    {
-      id: 'srv-network',
-      sku: 'EB-SRV-02',
-      title: 'Cisco Networking & Technical IT',
-      category: 'service',
-      categoryLabel: 'Infrastructure',
-      subtitle: 'Router/switch setup, Wi-Fi & IT troubleshooting',
-      description: 'Cisco-certified network architecture, office LAN/Wi-Fi optimization, and rapid hardware/software support.',
-      image: '../assets/service-networking.jpg',
-      basePrice: 150,
-      rating: 4.9,
-      reviews: 29,
-      features: [
-        'Cisco Router & Switch Config',
-        'Office Wi-Fi & LAN Optimization',
-        'Hardware & OS Diagnostics',
-        'Remote & On-Site Support'
-      ],
-      tiers: [
-        { name: 'Diagnostic Audit', mult: 1 },
-        { name: 'Office Setup', mult: 2.0 },
-        { name: 'Monthly Support', mult: 3.0 }
-      ]
-    },
-    {
-      id: 'srv-va',
-      sku: 'EB-SRV-03',
-      title: 'Executive Virtual Assistance',
-      category: 'service',
-      categoryLabel: 'Operations',
-      subtitle: 'ALX-certified inbox, calendar & client ops',
-      description: 'Dedicated executive operations, calendar mastery, and customer communication that give founders their time back.',
-      image: '../assets/service-va.jpg',
-      basePrice: 180,
-      rating: 5.0,
-      reviews: 37,
-      features: [
-        'Inbox & Calendar Management',
-        'Client Onboarding & Follow-ups',
-        'Research & Admin Workflows',
-        'Weekly Progress Reports'
-      ],
-      tiers: [
-        { name: '10 Hrs / Week', mult: 1 },
-        { name: '20 Hrs / Week', mult: 1.85 },
-        { name: 'Full Retainer', mult: 3.2 }
-      ]
-    },
-    {
-      id: 'srv-content',
-      sku: 'EB-SRV-04',
-      title: 'Content Creation & Copywriting',
-      category: 'service',
-      categoryLabel: 'Media & Copy',
-      subtitle: 'Social storytelling, scripts & campaign captions',
-      description: 'Engaging social media storytelling, short-form reel concepts, and persuasive copy built for audience growth.',
-      image: '../assets/ernest-banner.jpg',
-      basePrice: 95,
-      rating: 4.9,
-      reviews: 31,
-      features: [
-        'Monthly Content Calendar',
-        'Captions & Brand Storytelling',
-        'Short-Form Video Scripting',
-        'Campaign Launch Copy'
-      ],
-      tiers: [
-        { name: 'Starter (8 Posts)', mult: 1 },
-        { name: 'Growth (16 Posts)', mult: 1.7 },
-        { name: 'Full Monthly', mult: 2.6 }
-      ]
-    }
-  ];
+  const DESIGNS = CMS ? CMS.designs : [];
+  const SERVICES = CMS ? CMS.services : [];
+  const SOCIALS = CMS ? CMS.socials : [];
 
   const REVIEWS = [
     { quote: "The logo and branding package transformed our business. Professional, unique, and gets compliments constantly.", author: 'Genesis Shishidzee', role: 'Design Client' },
@@ -925,12 +652,12 @@
 
   document.getElementById('applyPromoBtn').addEventListener('click', () => {
     const code = document.getElementById('promoInput').value.trim().toUpperCase();
-    if (code === 'ERNEST10') {
+    if (code === PROMO_CODE) {
       promoApplied = true;
       renderBag();
-      showToast('ERNEST10 applied — 10% off!');
+      showToast(`${PROMO_CODE} applied — ${PROMO_PCT}% off!`);
     } else {
-      showToast('Try code ERNEST10 for 10% off');
+      showToast(`Try code ${PROMO_CODE} for ${PROMO_PCT}% off`);
     }
   });
 
@@ -1005,7 +732,121 @@
     document.getElementById('scrollProgress').style.width = `${Math.min(100, Math.max(0, pct))}%`;
   }, { passive: true });
 
+  // Hydrate CMS Settings & Social Handles
+  function hydrateStoreSettingsAndSocials() {
+    const heroSub = document.querySelector('.hero-sub');
+    if (heroSub && SETTINGS.heroSub) heroSub.textContent = SETTINGS.heroSub;
+
+    const fPhone = document.getElementById('footerPhoneLink');
+    if (fPhone) {
+      fPhone.textContent = PHONE_DISPLAY;
+      fPhone.href = `tel:${PHONE_DISPLAY.replace(/\s+/g, '')}`;
+    }
+    const fWa = document.getElementById('footerWaLink');
+    if (fWa) fWa.href = `https://wa.me/${PHONE_RAW}`;
+    const fEmail = document.getElementById('footerEmailLink');
+    if (fEmail && SETTINGS.email) {
+      fEmail.textContent = SETTINGS.email;
+      fEmail.href = `mailto:${SETTINGS.email}`;
+    }
+    const cCall = document.getElementById('conciergeCallLink');
+    if (cCall) cCall.href = `tel:${PHONE_DISPLAY.replace(/\s+/g, '')}`;
+    const cText = document.getElementById('conciergePhoneText');
+    if (cText) cText.textContent = PHONE_DISPLAY;
+
+    const socialsWrap = document.getElementById('footerSocials');
+    if (socialsWrap && SOCIALS.length) {
+      socialsWrap.innerHTML = SOCIALS.filter((s) => s.active).map((s) => `
+        <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>
+      `).join('');
+    }
+  }
+
+  // Argon AI — Studio Assistant
+  const argonPanel = document.getElementById('argonPanel');
+  const argonMessages = document.getElementById('argonMessages');
+  const argonToggle = document.getElementById('argonToggle');
+  const argonClose = document.getElementById('argonClose');
+  const argonForm = document.getElementById('argonForm');
+  const argonInput = document.getElementById('argonInput');
+  let argonBooted = false;
+
+  function appendArgonMsg(text, who) {
+    const div = document.createElement('div');
+    div.className = `argon-msg ${who}`;
+    div.textContent = text;
+    argonMessages.appendChild(div);
+    argonMessages.scrollTop = argonMessages.scrollHeight;
+  }
+
+  function getArgonReply(query) {
+    const q = query.toLowerCase();
+    if (q.includes('issue') || q.includes('problem') || q.includes('help') || q.includes('error') || q.includes('support') || q.includes('trouble')) {
+      return `I'm here to help! If you're having trouble selecting a tier, applying promo code ${PROMO_CODE}, or submitting a request, click "Request Now" in the bottom-right or message Ernest directly on WhatsApp at ${PHONE_DISPLAY}.`;
+    }
+    if (q.includes('price') || q.includes('cost') || q.includes('how much') || q.includes('rate')) {
+      const minDes = DESIGNS.length ? Math.min(...DESIGNS.map((d) => d.basePrice)) : 35;
+      const minSrv = SERVICES.length ? Math.min(...SERVICES.map((s) => s.basePrice)) : 95;
+      return `Designs start from ${formatPrice(minDes)} and professional service packages start from ${formatPrice(minSrv)}. You can switch between USD ($) and GHS (₵) in the top bar, and use code ${PROMO_CODE} for ${PROMO_PCT}% off!`;
+    }
+    if (q.includes('service') || q.includes('offer') || q.includes('skill') || q.includes('network') || q.includes('va')) {
+      const names = SERVICES.map((s) => `${s.title} (from ${formatPrice(s.basePrice)})`).join(', ');
+      return `Ernest offers: ${names}. Click "Select Tier" on any service card to customize your package.`;
+    }
+    if (q.includes('order') || q.includes('request') || q.includes('pay') || q.includes('book') || q.includes('whatsapp')) {
+      return `Add any design or service to your Request Bag, then click "Proceed to Phone Request". Your brief is packaged and linked straight to Ernest's WhatsApp/Phone (${PHONE_DISPLAY}), supporting Mobile Money, bank transfer, and international cards.`;
+    }
+    if (q.includes('promo') || q.includes('discount') || q.includes('coupon')) {
+      return `Use promo code ${PROMO_CODE} inside your Request Bag to get ${PROMO_PCT}% off your total estimate!`;
+    }
+    if (q.includes('social') || q.includes('instagram') || q.includes('behance') || q.includes('tiktok')) {
+      const activeSoc = SOCIALS.filter((s) => s.active).map((s) => s.name).join(', ');
+      return `You can connect with Ernest on ${activeSoc || 'Behance, Instagram, and TikTok'} — all links are in the footer below!`;
+    }
+    return `Great question! I'm Argon AI. You can ask me about design prices, services (Design, Cisco IT, VA, Content), promo code ${PROMO_CODE}, or reach Ernest directly at ${PHONE_DISPLAY}.`;
+  }
+
+  function openArgon() {
+    argonPanel.classList.add('open');
+    argonPanel.setAttribute('aria-hidden', 'false');
+    if (!argonBooted) {
+      argonBooted = true;
+      appendArgonMsg(`Hi! I'm Argon AI, Ernest Boakye's studio assistant. Ask me about design prices, services, promo code ${PROMO_CODE}, or any issue you need help with!`, 'bot');
+    }
+  }
+
+  function closeArgon() {
+    argonPanel.classList.remove('open');
+    argonPanel.setAttribute('aria-hidden', 'true');
+  }
+
+  if (argonToggle) {
+    argonToggle.addEventListener('click', () => {
+      if (argonPanel.classList.contains('open')) closeArgon();
+      else openArgon();
+    });
+    argonClose.addEventListener('click', closeArgon);
+
+    document.getElementById('argonChips').addEventListener('click', (e) => {
+      const chip = e.target.closest('.argon-chip');
+      if (!chip) return;
+      const q = chip.dataset.q;
+      appendArgonMsg(q, 'user');
+      setTimeout(() => appendArgonMsg(getArgonReply(q), 'bot'), 260);
+    });
+
+    argonForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const q = argonInput.value.trim();
+      if (!q) return;
+      argonInput.value = '';
+      appendArgonMsg(q, 'user');
+      setTimeout(() => appendArgonMsg(getArgonReply(q), 'bot'), 260);
+    });
+  }
+
   // Init
+  hydrateStoreSettingsAndSocials();
   updateHeroFeature();
   renderCatalog();
   renderServicesStore();

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Superadmin Studio — Ernest Boakye E-Commerce Control</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111214'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23D9FF00' font-family='sans-serif' font-weight='800' font-size='28'%3EEB%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+  <script>
+    (function () {
+      var t = localStorage.getItem('eb-theme');
+      if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+</head>
+<body>
+  <div class="toast" id="adminToast" role="status" aria-live="polite"></div>
+
+  <!-- Passcode Gate -->
+  <main class="auth-gate" id="authGate">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <img src="../assets/ernest-portrait.jpg" alt="Ernest Boakye">
+        <div>
+          <strong>Ernest Boakye Studio</strong>
+          <span>Superadmin Control Center</span>
+        </div>
+      </div>
+      <h1>Unlock Store Control</h1>
+      <p>Enter your Superadmin passcode to manage designs, artworks, service prices, skills, and social media handles.</p>
+      <form id="authForm">
+        <div class="field">
+          <label for="passcodeInput">Passcode</label>
+          <input type="password" id="passcodeInput" placeholder="Enter your passcode" autocomplete="current-password" required>
+        </div>
+        <div class="auth-err" id="authErr" hidden>Incorrect passcode. Please try again.</div>
+        <button type="submit" class="btn-solid full">Unlock Superadmin &rarr;</button>
+      </form>
+      <div class="auth-links">
+        <a href="index.html">&larr; Back to Storefront</a>
+        <a href="../index.html">Main Portfolio</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Superadmin Dashboard Shell -->
+  <div class="admin-shell" id="adminShell" hidden>
+    <aside class="admin-sidebar">
+      <div class="sb-brand">
+        <img src="../assets/ernest-portrait.jpg" alt="Ernest Boakye">
+        <div>
+          <strong>Ernest Boakye</strong>
+          <small>Superadmin</small>
+        </div>
+      </div>
+
+      <nav class="sb-nav" id="sbNav">
+        <button type="button" class="sb-tab active" data-tab="overview">Overview</button>
+        <button type="button" class="sb-tab" data-tab="designs">Designs &amp; Artworks</button>
+        <button type="button" class="sb-tab" data-tab="services">Services &amp; Skills</button>
+        <button type="button" class="sb-tab" data-tab="socials">Social Media Handles</button>
+        <button type="button" class="sb-tab" data-tab="settings">Store Settings &amp; Rates</button>
+        <button type="button" class="sb-tab" data-tab="backup">Backup &amp; Security</button>
+      </nav>
+
+      <div class="sb-footer">
+        <a href="index.html" target="_blank" rel="noopener" class="btn-lime full">Open Live Store &rarr;</a>
+        <a href="../index.html" class="btn-ghost full">View Portfolio</a>
+        <button type="button" id="lockAdminBtn" class="btn-danger-ghost full">Lock Studio</button>
+      </div>
+    </aside>
+
+    <section class="admin-main">
+      <header class="admin-topbar">
+        <div>
+          <h2 id="panelTitle">Store Overview</h2>
+          <p id="panelSub">All changes save immediately and sync to your live e-commerce storefront.</p>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="btn-outline" id="adminThemeBtn">Toggle Theme</button>
+          <a href="index.html" class="btn-solid">Preview Store &rarr;</a>
+        </div>
+      </header>
+
+      <div class="admin-content" id="adminContent"></div>
+    </section>
+  </div>
+
+  <script src="store-data.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
