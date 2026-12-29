@@ -232,9 +232,9 @@
     const p = data.profile;
     const companyName = (p.companyName && p.companyName.trim()) ? p.companyName.trim() : ((p.name && p.name.trim()) ? p.name.trim() : 'Ernesto Connect');
     const ownerName = (p.ownerName && p.ownerName.trim()) ? p.ownerName.trim() : 'Ernest Boakye';
-    if (!localStorage.getItem('eb-footer-v2-migrated')) {
-      localStorage.setItem('eb-footer-v2-migrated', '1');
-      if (p.footerName === 'Ernest Boakye') {
+    if (!localStorage.getItem('eb-footer-v3-migrated')) {
+      localStorage.setItem('eb-footer-v3-migrated', '1');
+      if (!p.footerName || p.footerName.trim().toLowerCase() === 'ernest boakye') {
         p.footerName = 'Ernesto Connect';
         try { localStorage.setItem(PUBLISHED_KEY, JSON.stringify(data)); } catch {}
       }

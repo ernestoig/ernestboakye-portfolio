@@ -17,7 +17,7 @@
 
   const DEFAULT_CMS = {
     settings: {
-      storeName: 'Ernest Boakye',
+      storeName: 'Ernesto Connect',
       storeTagline: 'Studio Store',
       heroTitle: 'Curated Designs & Bespoke Services, Ready to Commission.',
       heroSub: 'Browse signature flyers, packaging, and brand campaigns—or book Cisco IT networking, virtual assistance, and content packages. Every request connects straight to Ernest’s phone and transitions you back to his portfolio.',
