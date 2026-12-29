@@ -88,13 +88,58 @@
     }
   }
 
+  function compressImageFile(file, maxDim, cb) {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        let w = img.width;
+        let h = img.height;
+        if (w > maxDim || h > maxDim) {
+          if (w >= h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+          else { w = Math.round((w * maxDim) / h); h = maxDim; }
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        const mime = file.type === 'image/png' ? 'image/png' : 'image/jpeg';
+        const out = mime === 'image/png' && (w * h < 120000)
+          ? canvas.toDataURL('image/png')
+          : canvas.toDataURL('image/jpeg', 0.84);
+        cb(out);
+      };
+      img.onerror = () => cb(reader.result);
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
   function savePortfolioData(pData, msg) {
-    localStorage.setItem(PORT_DRAFT_KEY, JSON.stringify(pData));
-    localStorage.setItem(PORT_PUB_KEY, JSON.stringify(pData));
-    toast(msg || 'Published live to Mini Portfolio!');
+    const json = JSON.stringify(pData);
+    try {
+      localStorage.setItem(PORT_PUB_KEY, json);
+      try {
+        localStorage.setItem(PORT_DRAFT_KEY, json);
+      } catch {
+        localStorage.removeItem(PORT_DRAFT_KEY);
+      }
+      toast(msg || 'Published live to Mini Portfolio!');
+    } catch (err) {
+      toast('Storage full — try a smaller image or remove unused items.');
+    }
   }
 
   function syncStoreItemsToPortfolio(pData) {
+    const st = cmsData.settings || {};
+    if (st.storeName) pData.profile.name = st.storeName;
+    if (st.storeLogo) {
+      pData.profile.logo = st.storeLogo.startsWith('../') ? st.storeLogo.replace(/^\.\.\//, '') : st.storeLogo;
+    }
+    if (st.phoneDisplay) pData.profile.phone = st.phoneDisplay;
+    if (st.email) pData.profile.email = st.email;
+
     pData.designs = cmsData.designs.map((d) => ({
       id: d.id,
       title: d.title,
@@ -729,6 +774,10 @@
         const cur = loadPortfolioData();
         cur.profile[slotKey] = newVal;
         savePortfolioData(cur, 'Image updated & published live to Mini Portfolio!');
+        if (slotKey === 'logo') {
+          cmsData.settings.storeLogo = resolvePortImg(newVal);
+          CMS.saveStoreCMS(cmsData);
+        }
       }
 
       function bindFileSlot(fileId, slotKey) {
@@ -737,9 +786,8 @@
         fEl.addEventListener('change', (e) => {
           const file = e.target.files && e.target.files[0];
           if (!file) return;
-          const r = new FileReader();
-          r.onload = () => applyImageSlot(slotKey, r.result);
-          r.readAsDataURL(file);
+          const maxDim = slotKey === 'logo' ? 320 : 960;
+          compressImageFile(file, maxDim, (dataUrl) => applyImageSlot(slotKey, dataUrl));
         });
       }
       bindFileSlot('ppLogoFile', 'logo');
@@ -907,12 +955,14 @@
         stLogoFile.addEventListener('change', (e) => {
           const f = e.target.files && e.target.files[0];
           if (!f) return;
-          const r = new FileReader();
-          r.onload = () => {
-            document.getElementById('stStoreLogo').value = r.result;
-            toast('Logo loaded — click Save Store Settings!');
-          };
-          r.readAsDataURL(f);
+          compressImageFile(f, 320, (dataUrl) => {
+            document.getElementById('stStoreLogo').value = dataUrl;
+            cmsData.settings.storeLogo = dataUrl;
+            saveStore('Store logo updated!');
+            const cur = loadPortfolioData();
+            cur.profile.logo = dataUrl;
+            savePortfolioData(cur, 'Logo updated for both Store & Portfolio!');
+          });
         });
       }
 

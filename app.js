@@ -1393,6 +1393,12 @@
   }
 
   renderPublicSite(publishedData);
+  window.addEventListener('storage', (e) => {
+    if (e.key === PUBLISHED_KEY) {
+      publishedData = loadPublished();
+      renderPublicSite(publishedData);
+    }
+  });
   syncAdminBar();
 
   const urlParams = new URLSearchParams(window.location.search);

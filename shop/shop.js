@@ -869,4 +869,8 @@
   renderServicesStore();
   renderReviewsAndFaq();
   renderBag();
+
+  window.addEventListener('storage', (e) => {
+    if (e.key === 'eb-store-cms-v1') window.location.reload();
+  });
 })();
