@@ -4551,7 +4551,7 @@ body {
   height: auto;
   z-index: 1;
   right: 8%;
-  top: 28%;
+  top: 16%;
   pointer-events: none;
   animation: scribbleFloat 6s ease-in-out infinite;
 }
@@ -4594,7 +4594,7 @@ body {
 }
 
 .proto-note-left {
-  top: 76px;
+  top: 18px;
   left: 4px;
   display: flex;
   flex-direction: column;
@@ -4602,7 +4602,7 @@ body {
 }
 
 .proto-note-right {
-  top: 72px;
+  top: 14px;
   right: 0;
   text-align: left;
   transform: rotate(7deg);
@@ -4610,7 +4610,7 @@ body {
 
 .proto-sticky-note {
   position: absolute;
-  bottom: 18px;
+  bottom: 92px;
   right: 6px;
   z-index: 4;
   background: #FAF6EA;
