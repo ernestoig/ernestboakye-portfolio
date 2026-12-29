@@ -51,7 +51,8 @@
           var bImg = loader.querySelector('.eb-boot-img');
           var bName = loader.querySelector('.eb-boot-brand strong');
           if (bImg && (p.bootAvatar || p.avatar || p.logo)) bImg.src = p.bootAvatar || p.avatar || p.logo;
-          if (bName && p.name) bName.innerHTML = p.name.replace(/</g, '&lt;') + '<span class="eb-boot-dot">.</span>';
+          var bootDisplayName = (p.ownerName && p.ownerName.trim()) ? p.ownerName.trim() : 'Ernest Boakye';
+          if (bName) bName.innerHTML = bootDisplayName.replace(/</g, '&lt;') + '<span class="eb-boot-dot">.</span>';
         }
       } catch (e) {}
       function launchSite() {
@@ -625,6 +626,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=20261229"></script>
+  <script src="app.js?v=20261229c"></script>
 </body>
 </html>
