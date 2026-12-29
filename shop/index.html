@@ -44,6 +44,16 @@
       var loader = document.getElementById('ebBootLoader');
       var skip = document.getElementById('ebBootSkip');
       if (!loader) return;
+      try {
+        var raw = localStorage.getItem('eb-store-cms-v1');
+        if (raw) {
+          var st = (JSON.parse(raw) || {}).settings || {};
+          var bImg = loader.querySelector('.eb-boot-img');
+          var bName = loader.querySelector('.eb-boot-brand strong');
+          if (bImg && st.storeLogo) bImg.src = st.storeLogo;
+          if (bName && st.storeName) bName.innerHTML = st.storeName.replace(/</g, '&lt;') + '<span class="eb-boot-dot">.</span>';
+        }
+      } catch (e) {}
       function launchSite() {
         if (loader.classList.contains('done')) return;
         loader.classList.add('done');

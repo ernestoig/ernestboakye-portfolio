@@ -390,3 +390,98 @@ a { color: inherit; text-decoration: none; }
 }
 .admin-modal-head h3 { margin: 0; font-size: 1.2rem; }
 
+/* Visual Image Slot Cards & Studio Gallery Picker */
+.img-slot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 14px;
+}
+.img-slot-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.img-slot-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.img-slot-preview {
+  width: 64px;
+  height: 64px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  flex-shrink: 0;
+}
+.img-slot-preview.circle { border-radius: 50%; }
+.img-slot-top strong { display: block; font-size: 0.9rem; }
+.img-slot-top small { font-size: 0.76rem; color: var(--ink-muted); }
+.img-slot-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.upload-label-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.upload-label-btn input { display: none; }
+.gallery-pick-btn {
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.gallery-pick-btn:hover { border-color: var(--ink); }
+
+.asset-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 10px;
+  grid-column: 1 / -1;
+}
+.asset-pick-item {
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 6px;
+  background: var(--bg);
+  cursor: pointer;
+  text-align: center;
+  transition: transform 0.15s, border-color 0.15s;
+}
+.asset-pick-item:hover {
+  transform: translateY(-2px);
+  border-color: var(--ink);
+}
+.asset-pick-item img {
+  width: 100%;
+  height: 76px;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-bottom: 4px;
+}
+.asset-pick-item span {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+

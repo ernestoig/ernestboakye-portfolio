@@ -28,6 +28,12 @@
       .replace(/"/g, '&quot;');
   }
 
+  function resolvePortImg(src) {
+    if (!src) return '../assets/ernest-portrait.jpg';
+    if (src.startsWith('data:') || src.startsWith('http') || src.startsWith('../')) return src;
+    return '../' + src.replace(/^\//, '');
+  }
+
   function saveStore(msg) {
     CMS.saveStoreCMS(cmsData);
     toast(msg || 'Saved to E-Commerce Store!');
@@ -190,13 +196,55 @@
     if (btn) goToTab(btn.dataset.tab);
   });
 
-  // Edit Item Modal
+  // Edit Item Modal & Visual Studio Asset Gallery Picker
+  const STUDIO_ASSETS = [
+    { label: 'Ernest Portrait', path: 'assets/ernest-portrait.jpg' },
+    { label: 'Ernest Banner', path: 'assets/ernest-banner.jpg' },
+    { label: 'Design Studio', path: 'assets/service-design.jpg' },
+    { label: 'Networking IT', path: 'assets/service-networking.jpg' },
+    { label: 'Virtual Assistant', path: 'assets/service-va.jpg' },
+    { label: 'Sisi Pop', path: 'assets/sisi-pop.jpg' },
+    { label: 'Chop Slow', path: 'assets/chop-slow.png' },
+    { label: 'Name 12 Juice', path: 'assets/name12-juice.png' },
+    { label: 'Native Sunday', path: 'assets/native-sunday.png' },
+    { label: 'Night of Glory', path: 'assets/night-of-glory.png' },
+    { label: 'Ridex Arena', path: 'assets/ridex-arena.png' },
+    { label: 'Sharp Minds', path: 'assets/sharp-minds.png' },
+    { label: "Farmer's Day", path: 'assets/farmers-day.png' },
+    { label: 'Grow Gardening', path: 'assets/grow-gardening.png' }
+  ];
+
   const editModal = document.getElementById('editModal');
   const editModalForm = document.getElementById('editModalForm');
   document.getElementById('emClose').addEventListener('click', () => {
     editModal.classList.remove('open');
     editModal.setAttribute('aria-hidden', 'true');
   });
+
+  function openAssetGalleryPicker(slotTitle, onSelect) {
+    document.getElementById('emTitle').textContent = `Choose Image for ${slotTitle}`;
+    editModalForm.onsubmit = (e) => e.preventDefault();
+    editModalForm.innerHTML = `
+      <div class="asset-gallery-grid">
+        ${STUDIO_ASSETS.map((a) => `
+          <button type="button" class="asset-pick-item" data-pick-path="${esc(a.path)}">
+            <img src="../${esc(a.path)}" alt="${esc(a.label)}">
+            <span>${esc(a.label)}</span>
+          </button>
+        `).join('')}
+      </div>
+    `;
+    editModalForm.querySelectorAll('[data-pick-path]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const chosen = btn.dataset.pickPath;
+        editModal.classList.remove('open');
+        editModal.setAttribute('aria-hidden', 'true');
+        onSelect(chosen);
+      });
+    });
+    editModal.classList.add('open');
+    editModal.setAttribute('aria-hidden', 'false');
+  }
 
   function openEditDesignModal(idx) {
     const d = cmsData.designs[idx];
@@ -566,33 +614,67 @@
         </div>
 
         <div class="panel-card">
-          <h3>Brand Name, Small Logo &amp; Page Images</h3>
+          <h3>Visual Image &amp; Logo Studio (Click to Change Anytime)</h3>
+          <p style="margin:0 0 14px; font-size:0.84rem; color:var(--ink-muted);">Upload any new photo or choose from your Studio Gallery. Changes apply to your portfolio immediately.</p>
+          <div class="img-slot-grid">
+            <div class="img-slot-card">
+              <div class="img-slot-top">
+                <img class="img-slot-preview circle" id="prevLogo" src="${esc(resolvePortImg(pr.logo || 'assets/ernest-portrait.jpg'))}" alt="Small Logo">
+                <div><strong>Small Logo (Navbar &amp; Footer)</strong><small>Appears top-left &amp; footer</small></div>
+              </div>
+              <div class="img-slot-actions">
+                <label class="upload-label-btn">Upload Image<input type="file" id="ppLogoFile" accept="image/*"></label>
+                <button type="button" class="gallery-pick-btn" data-gallery-slot="logo" data-gallery-label="Small Logo">Choose from Gallery</button>
+              </div>
+            </div>
+
+            <div class="img-slot-card">
+              <div class="img-slot-top">
+                <img class="img-slot-preview circle" id="prevAvatar" src="${esc(resolvePortImg(pr.avatar || 'assets/ernest-portrait.jpg'))}" alt="Hero Portrait">
+                <div><strong>Center Hero Portrait</strong><small>Main circular centerpiece</small></div>
+              </div>
+              <div class="img-slot-actions">
+                <label class="upload-label-btn">Upload Image<input type="file" id="ppAvatarFile" accept="image/*"></label>
+                <button type="button" class="gallery-pick-btn" data-gallery-slot="avatar" data-gallery-label="Center Hero Portrait">Choose from Gallery</button>
+              </div>
+            </div>
+
+            <div class="img-slot-card">
+              <div class="img-slot-top">
+                <img class="img-slot-preview" id="prevBanner" src="${esc(resolvePortImg(pr.laptopBanner || 'assets/ernest-banner.jpg'))}" alt="Middle Banner">
+                <div><strong>Middle Featured Banner</strong><small>Showcase laptop image</small></div>
+              </div>
+              <div class="img-slot-actions">
+                <label class="upload-label-btn">Upload Image<input type="file" id="ppBannerFile" accept="image/*"></label>
+                <button type="button" class="gallery-pick-btn" data-gallery-slot="laptopBanner" data-gallery-label="Middle Featured Banner">Choose from Gallery</button>
+              </div>
+            </div>
+
+            <div class="img-slot-card">
+              <div class="img-slot-top">
+                <img class="img-slot-preview" id="prevAboutImg" src="${esc(resolvePortImg(pr.aboutAvatar || pr.avatar || 'assets/ernest-portrait.jpg'))}" alt="About Portrait">
+                <div><strong>About Card Portrait</strong><small>About Me section photo</small></div>
+              </div>
+              <div class="img-slot-actions">
+                <label class="upload-label-btn">Upload Image<input type="file" id="ppAboutImgFile" accept="image/*"></label>
+                <button type="button" class="gallery-pick-btn" data-gallery-slot="aboutAvatar" data-gallery-label="About Card Portrait">Choose from Gallery</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <h3>Brand Name, Bio &amp; Stats</h3>
           <form id="portProfileForm" class="form-grid">
             <div class="field"><label>Brand / Display Name</label><input id="ppName" value="${esc(pr.name || 'Ernest Boakye')}"></div>
             <div class="field"><label>Availability Badge</label><input id="ppAvail" value="${esc(pr.availText || 'Available Remotely')}"></div>
             <div class="field"><label>Role Line (About Card)</label><input id="ppRole" value="${esc(pr.roleLine || 'Designer • Content Creator • Technical IT')}"></div>
             <div class="field"><label>Location Line</label><input id="ppLoc" value="${esc(pr.location)}"></div>
 
-            <div class="field">
-              <label>Small Navbar / Footer Logo URL</label>
-              <input id="ppLogo" value="${esc(pr.logo || 'assets/ernest-portrait.jpg')}">
-              <input type="file" id="ppLogoFile" accept="image/*" style="margin-top:6px;">
-            </div>
-            <div class="field">
-              <label>Center Hero Portrait URL</label>
-              <input id="ppAvatar" value="${esc(pr.avatar || 'assets/ernest-portrait.jpg')}">
-              <input type="file" id="ppAvatarFile" accept="image/*" style="margin-top:6px;">
-            </div>
-            <div class="field">
-              <label>Middle Featured Banner URL</label>
-              <input id="ppBanner" value="${esc(pr.laptopBanner || 'assets/ernest-banner.jpg')}">
-              <input type="file" id="ppBannerFile" accept="image/*" style="margin-top:6px;">
-            </div>
-            <div class="field">
-              <label>About Card Portrait URL</label>
-              <input id="ppAboutImg" value="${esc(pr.aboutAvatar || pr.avatar || 'assets/ernest-portrait.jpg')}">
-              <input type="file" id="ppAboutImgFile" accept="image/*" style="margin-top:6px;">
-            </div>
+            <input type="hidden" id="ppLogo" value="${esc(pr.logo || 'assets/ernest-portrait.jpg')}">
+            <input type="hidden" id="ppAvatar" value="${esc(pr.avatar || 'assets/ernest-portrait.jpg')}">
+            <input type="hidden" id="ppBanner" value="${esc(pr.laptopBanner || 'assets/ernest-banner.jpg')}">
+            <input type="hidden" id="ppAboutImg" value="${esc(pr.aboutAvatar || pr.avatar || 'assets/ernest-portrait.jpg')}">
 
             <div class="field"><label>Badge Subtitle</label><input id="ppBadge" value="${esc(pr.badgeSub)}"></div>
             <div class="field"><label>Hero Sticky Stat</label><input id="ppStatBadge" value="${esc(pr.statBadge || '50+ Projects')}"></div>
@@ -632,25 +714,46 @@
         </div>
       `;
 
-      function bindFileToInput(fileId, textId) {
+      const slotMap = {
+        logo: { inputId: 'ppLogo', prevId: 'prevLogo' },
+        avatar: { inputId: 'ppAvatar', prevId: 'prevAvatar' },
+        laptopBanner: { inputId: 'ppBanner', prevId: 'prevBanner' },
+        aboutAvatar: { inputId: 'ppAboutImg', prevId: 'prevAboutImg' }
+      };
+
+      function applyImageSlot(slotKey, newVal) {
+        const cfg = slotMap[slotKey];
+        if (!cfg) return;
+        document.getElementById(cfg.inputId).value = newVal;
+        document.getElementById(cfg.prevId).src = resolvePortImg(newVal);
+        const cur = loadPortfolioData();
+        cur.profile[slotKey] = newVal;
+        savePortfolioData(cur, 'Image updated & published live to Mini Portfolio!');
+      }
+
+      function bindFileSlot(fileId, slotKey) {
         const fEl = document.getElementById(fileId);
-        const tEl = document.getElementById(textId);
-        if (!fEl || !tEl) return;
+        if (!fEl) return;
         fEl.addEventListener('change', (e) => {
           const file = e.target.files && e.target.files[0];
           if (!file) return;
           const r = new FileReader();
-          r.onload = () => {
-            tEl.value = r.result;
-            toast('Image loaded — click Save & Publish to apply!');
-          };
+          r.onload = () => applyImageSlot(slotKey, r.result);
           r.readAsDataURL(file);
         });
       }
-      bindFileToInput('ppLogoFile', 'ppLogo');
-      bindFileToInput('ppAvatarFile', 'ppAvatar');
-      bindFileToInput('ppBannerFile', 'ppBanner');
-      bindFileToInput('ppAboutImgFile', 'ppAboutImg');
+      bindFileSlot('ppLogoFile', 'logo');
+      bindFileSlot('ppAvatarFile', 'avatar');
+      bindFileSlot('ppBannerFile', 'laptopBanner');
+      bindFileSlot('ppAboutImgFile', 'aboutAvatar');
+
+      body.querySelectorAll('[data-gallery-slot]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const slotKey = btn.dataset.gallerySlot;
+          const label = btn.dataset.galleryLabel;
+          openAssetGalleryPicker(label, (chosenPath) => applyImageSlot(slotKey, chosenPath));
+        });
+      });
 
       document.getElementById('syncPortBtn').addEventListener('click', () => {
         const updated = syncStoreItemsToPortfolio(loadPortfolioData());
