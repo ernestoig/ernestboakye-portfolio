@@ -1229,12 +1229,64 @@
     window.location.href = `mailto:${publishedData.profile.email}?subject=${encodeURIComponent(`Inquiry: ${service} — ${name}`)}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\nService: ${service}\n\n${msg}`)}`;
   });
 
+  const phOverlay = document.getElementById('portHandoffOverlay');
+  if (phOverlay) {
+    document.getElementById('phCloseBtn').addEventListener('click', () => {
+      phOverlay.classList.remove('open', 'burst');
+      phOverlay.setAttribute('aria-hidden', 'true');
+    });
+  }
+
+  function launchPortfolioPhoneHandoff(waUrl) {
+    if (!phOverlay) {
+      window.open(waUrl, '_blank', 'noopener');
+      return;
+    }
+    const ring = document.getElementById('phRingProgress');
+    const p1 = document.getElementById('phpill1');
+    const p2 = document.getElementById('phpill2');
+    const p3 = document.getElementById('phpill3');
+    const h = document.getElementById('phHeading');
+    const sub = document.getElementById('phSub');
+    const acts = document.getElementById('phActions');
+    document.getElementById('phWaLink').href = waUrl;
+
+    phOverlay.classList.remove('burst');
+    phOverlay.classList.add('open');
+    phOverlay.setAttribute('aria-hidden', 'false');
+    p1.className = 'ph-pill active';
+    p2.className = 'ph-pill';
+    p3.className = 'ph-pill';
+    acts.hidden = true;
+    ring.style.strokeDashoffset = '220';
+    h.textContent = 'Sealing Your Inquiry...';
+    sub.textContent = 'Packaging your project brief for Ernest Boakye.';
+
+    setTimeout(() => {
+      p1.className = 'ph-pill done';
+      p2.className = 'ph-pill active';
+      ring.style.strokeDashoffset = '95';
+      phOverlay.classList.add('burst');
+      h.textContent = 'Linked to +233 50 183 6303';
+      sub.textContent = 'Your brief is ready—connect via WhatsApp or direct call.';
+    }, 850);
+
+    setTimeout(() => {
+      p2.className = 'ph-pill done';
+      p3.className = 'ph-pill active';
+      ring.style.strokeDashoffset = '0';
+      acts.hidden = false;
+    }, 1700);
+  }
+
   document.getElementById('whatsappDirectBtn').addEventListener('click', () => {
     const name = document.getElementById('cName').value.trim();
     const service = document.getElementById('cService').value;
     const msg = document.getElementById('cMessage').value.trim();
     const text = name || msg ? `Hello Ernest, I'm ${name || 'a client'}. Interested in ${service || 'your services'}. ${msg}` : 'Hello Ernest, I saw your portfolio and would like to discuss a project.';
-    window.open(`https://wa.me/233501836303?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+    const waUrl = `https://wa.me/233501836303?text=${encodeURIComponent(text)}`;
+    window.open(waUrl, '_blank', 'noopener');
+    launchPortfolioPhoneHandoff(waUrl);
   });
 
   document.addEventListener('keydown', (e) => {
