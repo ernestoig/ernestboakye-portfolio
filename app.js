@@ -244,7 +244,7 @@
     const footSigEl = document.getElementById('footerSignatureName');
     if (footSigEl) footSigEl.textContent = footerName;
     const footCopyEl = document.getElementById('footerCopyName');
-    if (footCopyEl) footCopyEl.textContent = (p.copyrightName && p.copyrightName.trim()) ? p.copyrightName.trim() : 'ernestboakye';
+    if (footCopyEl) footCopyEl.textContent = (p.copyrightName && p.copyrightName.trim()) ? p.copyrightName.trim() : 'Ernestboakye';
 
     try {
       const storeRaw = localStorage.getItem('eb-store-cms-v1');
