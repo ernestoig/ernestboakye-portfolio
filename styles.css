@@ -4203,22 +4203,22 @@ body {
 }
 
 .navbar.proto-nav {
-  background: rgba(244, 242, 236, 0.88);
+  background: rgba(244, 242, 236, 0.92) !important;
   border-bottom: 1px solid var(--border);
   backdrop-filter: blur(14px);
 }
 
 [data-theme="dark"] .navbar.proto-nav {
-  background: rgba(17, 18, 20, 0.9);
+  background: rgba(17, 18, 20, 0.92) !important;
 }
 
 .navbar.proto-nav.scrolled {
-  background: rgba(244, 242, 236, 0.97);
+  background: rgba(244, 242, 236, 0.98) !important;
   box-shadow: 0 10px 28px rgba(17, 18, 20, 0.06);
 }
 
 [data-theme="dark"] .navbar.proto-nav.scrolled {
-  background: rgba(17, 18, 20, 0.97);
+  background: rgba(17, 18, 20, 0.98) !important;
 }
 
 .navbar.proto-nav .brand {
@@ -4857,7 +4857,7 @@ body {
 .proto-footer {
   background: var(--surface);
   border-top: 1px solid var(--border);
-  padding: 46px 0;
+  padding: 46px 0 92px;
   color: var(--ink);
 }
 
@@ -4970,9 +4970,24 @@ body {
   color: #FFFFFF;
 }
 
+.proto-showcase-band {
+  overflow-x: hidden;
+}
+
+.proto-showcase-grid > *,
+.proto-laptop-col,
+.proto-laptop-frame,
+.proto-metrics-col {
+  min-width: 0;
+  max-width: 100%;
+}
+
 @media (max-width: 960px) {
   .proto-avail-pill {
     display: none;
+  }
+  .proto-hero {
+    padding-top: calc(var(--nav-h) + 52px);
   }
   .proto-hero-grid,
   .proto-showcase-grid,
@@ -4995,9 +5010,14 @@ body {
   .proto-laptop-screen {
     grid-template-columns: 1fr;
     text-align: center;
+    padding: 18px;
   }
-  .proto-metrics-row {
+  .sales-metrics-row.proto-metrics-row {
     grid-template-columns: 1fr;
+  }
+  .proto-note-blob {
+    align-items: center;
+    transform: none;
   }
   .proto-footer-right {
     align-items: center;
