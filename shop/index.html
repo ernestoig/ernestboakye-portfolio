@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Ernest Boakye Studio — Design &amp; Service Storefront</title>
+  <meta name="description" content="Explore and request signature graphic designs, brand identities, Cisco IT networking, content creation, and virtual assistance packages by Ernest Boakye.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111214'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23D9FF00' font-family='sans-serif' font-weight='800' font-size='28'%3EEB%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="shop.css">
+  <script>
+    (function () {
+      var t = localStorage.getItem('eb-theme');
+      if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Top Editorial Announcement Bar -->
+  <div class="promo-ribbon">
+    <div class="container promo-ribbon-inner">
+      <span>Direct-to-Phone Studio Concierge: <strong>+233 50 183 6303</strong></span>
+      <span class="ribbon-sep" aria-hidden="true">&bull;</span>
+      <span>Use code <strong>ERNEST10</strong> for 10% off bundle requests</span>
+      <a href="../index.html" class="ribbon-portfolio-link">Back to Portfolio &rarr;</a>
+    </div>
+  </div>
+
+  <!-- Storefront Header -->
+  <header class="shop-header" id="shopHeader">
+    <div class="container shop-nav-inner">
+      <a href="#top" class="brand" aria-label="Ernest Boakye Studio Store">
+        <span class="brand-mark"><img src="../assets/ernest-portrait.jpg" alt="Ernest Boakye"></span>
+        <span class="brand-text">
+          <strong>Ernest Boakye<span class="brand-dot">.</span></strong>
+          <small>Studio Store</small>
+        </span>
+      </a>
+
+      <nav class="shop-nav" aria-label="Store Navigation">
+        <a href="#catalog" class="nav-link">Designs</a>
+        <a href="#services-store" class="nav-link">Services</a>
+        <a href="#how-it-works" class="nav-link">Process</a>
+        <a href="#faq" class="nav-link">FAQ</a>
+        <a href="../index.html" class="nav-link">Portfolio</a>
+      </nav>
+
+      <div class="shop-actions">
+        <div class="currency-switch" role="group" aria-label="Currency Selector">
+          <button type="button" class="curr-btn active" data-currency="USD">USD $</button>
+          <button type="button" class="curr-btn" data-currency="GHS">GHS &#8373;</button>
+        </div>
+
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle color theme" title="Toggle Light/Dark Mode">
+          <svg id="iconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg id="iconMoon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+
+        <button type="button" class="icon-btn wishlist-nav-btn" id="wishlistFilterBtn" aria-label="View saved items" title="Saved Favorites">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+          <span class="badge-count" id="wishlistCount">0</span>
+        </button>
+
+        <button type="button" class="bag-btn" id="openBagBtn" aria-label="Open Request Bag">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span>Request Bag</span>
+          <span class="bag-count" id="bagCount">0</span>
+        </button>
+
+        <button type="button" class="icon-btn menu-toggle" id="menuToggle" aria-label="Open menu">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <button type="button" class="icon-btn drawer-close" id="drawerClose" aria-label="Close menu">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <a href="#catalog">Designs Store</a>
+    <a href="#services-store">Service Packages</a>
+    <a href="#how-it-works">How It Works</a>
+    <a href="#faq">FAQ</a>
+    <a href="../index.html">Main Portfolio</a>
+    <a href="tel:+233501836303" class="drawer-phone-link">Call +233 50 183 6303</a>
+  </div>
+
+  <main id="top">
+    <!-- Hero Showcase -->
+    <section class="store-hero">
+      <div class="container store-hero-grid">
+        <div class="hero-copy reveal">
+          <div class="hero-eyebrow">
+            <span class="status-dot"></span>
+            <span>Accra, Ghana &bull; Worldwide Delivery</span>
+          </div>
+
+          <h1 class="hero-title">
+            Curated Designs &amp;<br>
+            Bespoke <em>Services,</em><br>
+            Ready to Commission.
+          </h1>
+
+          <p class="hero-sub">
+            Browse signature flyers, packaging, and brand campaigns—or book Cisco IT networking, virtual assistance, and content packages. Every request connects straight to Ernest&rsquo;s phone and transitions you back to his portfolio.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="#catalog" class="btn-primary-solid">Explore Catalog &rarr;</a>
+            <button type="button" class="btn-outline-phone" id="heroQuickRequestBtn">
+              <span class="phone-pulse" aria-hidden="true"></span>
+              <span>Quick Phone Request</span>
+            </button>
+          </div>
+
+          <div class="hero-trust-strip">
+            <div class="trust-item">
+              <strong>24h&ndash;72h</strong>
+              <span>Express Turnaround</span>
+            </div>
+            <div class="trust-divider" aria-hidden="true"></div>
+            <div class="trust-item">
+              <strong>50+</strong>
+              <span>Delivered Projects</span>
+            </div>
+            <div class="trust-divider" aria-hidden="true"></div>
+            <div class="trust-item">
+              <strong>Direct Line</strong>
+              <span>+233 50 183 6303</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Featured Showcase Deck -->
+        <div class="hero-showcase reveal" style="--delay: 120ms;">
+          <div class="showcase-card-stack">
+            <div class="showcase-feature-card">
+              <div class="showcase-media-wrap">
+                <img id="heroFeatureImg" src="../assets/sisi-pop.jpg" alt="Featured Design Showcase">
+                <span class="showcase-badge" id="heroFeatureCat">Food &amp; Beverage</span>
+                <span class="showcase-price-tag" id="heroFeaturePrice">$45</span>
+              </div>
+              <div class="showcase-card-body">
+                <div>
+                  <h2 id="heroFeatureTitle">Sisi Pop &mdash; Sweet Popcorn</h2>
+                  <p id="heroFeatureSub">Custom campaign flyer &amp; retail print-ready pack</p>
+                </div>
+                <button type="button" class="btn-lime-sm" id="heroFeatureAddBtn">Request Design &rarr;</button>
+              </div>
+            </div>
+
+            <div class="hero-floating-note" aria-hidden="true">
+              <span>Tap any item &rarr;</span>
+              <small>Instant WhatsApp &amp; Phone Link</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Value Pillars -->
+    <section class="pillars-strip">
+      <div class="container pillars-grid">
+        <div class="pillar-card">
+          <span class="pillar-num">01</span>
+          <div>
+            <strong>Tailored &amp; Editable</strong>
+            <p>Every design is customized to your brand colors, copy, and dimensions.</p>
+          </div>
+        </div>
+        <div class="pillar-card">
+          <span class="pillar-num">02</span>
+          <div>
+            <strong>Direct Phone Handoff</strong>
+            <p>Requests dispatch directly to +233 50 183 6303 with your full brief.</p>
+          </div>
+        </div>
+        <div class="pillar-card">
+          <span class="pillar-num">03</span>
+          <div>
+            <strong>Revisions Included</strong>
+            <p>Refinements included until your deliverable is launch-ready.</p>
+          </div>
+        </div>
+        <div class="pillar-card">
+          <span class="pillar-num">04</span>
+          <div>
+            <strong>Global Payment &amp; Support</strong>
+            <p>View estimates in USD or GHS with remote worldwide delivery.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Designs & Templates Storefront -->
+    <section id="catalog" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Design Storefront</span>
+            <h2 class="section-title">Signature Designs &amp; Creative Assets</h2>
+            <p class="section-desc">Commission a customized version of any signature style or order a fresh design tailored to your business.</p>
+          </div>
+        </div>
+
+        <!-- Search, Filter & Sort Toolbar -->
+        <div class="store-toolbar">
+          <div class="search-box">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" id="catalogSearch" placeholder="Search flyers, packaging, branding, events..." aria-label="Search designs">
+          </div>
+
+          <div class="filter-pills" id="categoryFilters" role="tablist" aria-label="Filter catalog by category">
+            <button type="button" class="filter-pill active" data-cat="all">All Designs</button>
+            <button type="button" class="filter-pill" data-cat="food">Food &amp; Beverage</button>
+            <button type="button" class="filter-pill" data-cat="events">Events &amp; Faith</button>
+            <button type="button" class="filter-pill" data-cat="beauty">Beauty &amp; Lifestyle</button>
+            <button type="button" class="filter-pill" data-cat="brand">Brand &amp; Services</button>
+          </div>
+
+          <div class="sort-wrap">
+            <label for="catalogSort" class="sr-only">Sort designs</label>
+            <select id="catalogSort" aria-label="Sort designs">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating">Top Rated</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="products-grid" id="productsGrid"></div>
+        <div class="empty-state" id="catalogEmpty" hidden>
+          <h3>No matching designs found</h3>
+          <p>Try clearing your search or switching category filters.</p>
+          <button type="button" class="btn-outline-sm" id="resetFiltersBtn">Reset Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bespoke Services Marketplace -->
+    <section id="services-store" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Bookable Services</span>
+            <h2 class="section-title">Professional Service Packages</h2>
+            <p class="section-desc">Select a tier and add it to your Request Bag or send an instant phone-linked inquiry.</p>
+          </div>
+        </div>
+
+        <div class="services-store-grid" id="servicesStoreGrid"></div>
+      </div>
+    </section>
+
+    <!-- How the Phone-Linked Request Flow Works -->
+    <section id="how-it-works" class="section">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="section-kicker">Seamless Handoff</span>
+          <h2 class="section-title">From Selection to Ernest&rsquo;s Phone in Seconds</h2>
+          <p class="section-desc">No complicated forms or lost emails. Your request is packaged, animated, and sent directly to Ernest&rsquo;s WhatsApp &amp; phone line.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-icon">01</div>
+            <h3>Select Designs or Services</h3>
+            <p>Choose your preferred style, package tier, and turnaround speed, then add to your Request Bag.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-icon">02</div>
+            <h3>Add Your Brief</h3>
+            <p>Enter your name, contact number, and project details. Apply bundle codes like <code>ERNEST10</code> if eligible.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-icon">03</div>
+            <h3>Animated Phone Link</h3>
+            <p>Watch your brief seal and connect straight to <strong>+233 50 183 6303</strong> via WhatsApp or direct call.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-icon">04</div>
+            <h3>Return to Portfolio</h3>
+            <p>Once dispatched, you&rsquo;re smoothly guided back to Ernest&rsquo;s main portfolio showcase.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Client Reviews & FAQ -->
+    <section id="faq" class="section section-alt">
+      <div class="container faq-reviews-grid">
+        <div>
+          <span class="section-kicker">Verified Feedback</span>
+          <h2 class="section-title" style="margin-bottom: 20px;">Client Trust</h2>
+          <div class="mini-reviews" id="miniReviews"></div>
+        </div>
+
+        <div>
+          <span class="section-kicker">Common Questions</span>
+          <h2 class="section-title" style="margin-bottom: 20px;">Before You Request</h2>
+          <div class="faq-list" id="faqList"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="shop-footer">
+    <div class="container shop-footer-grid">
+      <div>
+        <div class="brand" style="margin-bottom: 12px;">
+          <span class="brand-mark"><img src="../assets/ernest-portrait.jpg" alt="Ernest Boakye"></span>
+          <span class="brand-text">
+            <strong>Ernest Boakye<span class="brand-dot">.</span></strong>
+            <small>Studio Store</small>
+          </span>
+        </div>
+        <p class="footer-note">Graphic Design, Content Creation, Cisco Networking &amp; Virtual Assistance. Based in Accra, Ghana &mdash; serving clients worldwide.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Store</h4>
+        <a href="#catalog">Designs Catalog</a>
+        <a href="#services-store">Service Packages</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="../index.html">Main Portfolio</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Direct Contact</h4>
+        <a href="tel:+233501836303">+233 50 183 6303</a>
+        <a href="https://wa.me/233501836303" target="_blank" rel="noopener">WhatsApp Studio</a>
+        <a href="mailto:boakyeernestkweku@gmail.com">boakyeernestkweku@gmail.com</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Socials</h4>
+        <a href="https://www.behance.net/ernestboakye5" target="_blank" rel="noopener">Behance</a>
+        <a href="https://www.instagram.com/ernestotrends?igsh=MXFvYzUyYWF0eGJ2" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.tiktok.com/@ernestomyguy?_r=1&_t=ZS-9CTMWc68ziA" target="_blank" rel="noopener">TikTok</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>&copy; 2026 Ernest Boakye Studio. All rights reserved.</span>
+      <span>Linked to <a href="../index.html">ernestboakye-portfolio</a></span>
+    </div>
+  </footer>
+
+  <!-- Floating Phone Concierge Pill -->
+  <div class="phone-concierge" id="phoneConcierge">
+    <a href="tel:+233501836303" class="concierge-call" aria-label="Call Ernest Boakye">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      <span>+233 50 183 6303</span>
+    </a>
+    <button type="button" class="concierge-request" id="floatingRequestBtn">Request Now</button>
+  </div>
+
+  <!-- Product / Service Quick-View Configurator Modal -->
+  <div class="modal-backdrop" id="itemModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="imTitle">
+    <div class="item-modal-card">
+      <button type="button" class="icon-btn modal-close-abs" id="imClose" aria-label="Close modal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <div class="im-media">
+        <img id="imImg" src="" alt="">
+        <span class="im-cat-badge" id="imCat">Category</span>
+      </div>
+      <div class="im-body">
+        <div class="im-meta-row">
+          <span class="im-rating" id="imRating">&#9733; 4.9 (24)</span>
+          <span class="im-sku" id="imSku">EB-01</span>
+        </div>
+        <h3 id="imTitle">Item Title</h3>
+        <p id="imDesc" class="im-desc"></p>
+
+        <div class="im-config">
+          <div class="config-group">
+            <label>Package Tier</label>
+            <div class="tier-options" id="imTiers"></div>
+          </div>
+
+          <div class="config-group">
+            <label>Turnaround Speed</label>
+            <div class="speed-options" id="imSpeeds">
+              <button type="button" class="speed-btn active" data-speed="standard" data-extra="0">Standard (3&ndash;5 Days)</button>
+              <button type="button" class="speed-btn" data-speed="express" data-extra="20">Express 24h (+<span class="express-fee">$20</span>)</button>
+            </div>
+          </div>
+
+          <div class="config-group">
+            <label for="imCustomNote">Brand Name / Custom Notes (Optional)</label>
+            <input type="text" id="imCustomNote" placeholder="e.g. Brand name, preferred colors, or target date">
+          </div>
+        </div>
+
+        <div class="im-footer">
+          <div class="im-price-box">
+            <small>Estimated Total</small>
+            <strong id="imTotalPrice">$45</strong>
+          </div>
+          <div class="im-cta-row">
+            <button type="button" class="btn-outline-sm" id="imAddBagBtn">Add to Bag</button>
+            <button type="button" class="btn-primary-solid" id="imDirectRequestBtn">Request via Phone &rarr;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Request Bag (Cart) Drawer -->
+  <div class="drawer-backdrop" id="bagDrawer" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="bagTitle">
+    <aside class="bag-panel">
+      <div class="bag-head">
+        <div>
+          <h3 id="bagTitle">Your Request Bag</h3>
+          <small id="bagSub">Items ready to send to Ernest&rsquo;s phone</small>
+        </div>
+        <button type="button" class="icon-btn" id="closeBagBtn" aria-label="Close Request Bag">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="bag-items" id="bagItems"></div>
+
+      <div class="bag-promo">
+        <input type="text" id="promoInput" placeholder="Promo code (try ERNEST10)" aria-label="Promo code">
+        <button type="button" id="applyPromoBtn">Apply</button>
+      </div>
+
+      <div class="bag-summary">
+        <div class="summary-line">
+          <span>Subtotal</span>
+          <span id="bagSubtotal">$0</span>
+        </div>
+        <div class="summary-line discount" id="bagDiscountRow" hidden>
+          <span>Promo (ERNEST10)</span>
+          <span id="bagDiscount">-$0</span>
+        </div>
+        <div class="summary-line total">
+          <span>Total Estimate</span>
+          <strong id="bagTotal">$0</strong>
+        </div>
+        <button type="button" class="btn-primary-solid full-width" id="proceedCheckoutBtn" disabled>
+          Proceed to Phone Request &rarr;
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Checkout / Direct Service Request Modal -->
+  <div class="modal-backdrop" id="checkoutModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="coTitle">
+    <div class="checkout-card">
+      <div class="co-head">
+        <div>
+          <span class="section-kicker">Direct Phone Dispatch</span>
+          <h3 id="coTitle">Complete Your Request</h3>
+        </div>
+        <button type="button" class="icon-btn" id="coClose" aria-label="Close checkout">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <form id="checkoutForm" class="co-form">
+        <div class="co-order-preview" id="coOrderPreview"></div>
+
+        <div class="co-grid">
+          <div class="field">
+            <label for="coName">Your Full Name *</label>
+            <input type="text" id="coName" required placeholder="e.g. Kwame Mensah">
+          </div>
+          <div class="field">
+            <label for="coPhone">Your Phone / WhatsApp *</label>
+            <input type="tel" id="coPhone" required placeholder="e.g. +233 24 000 0000">
+          </div>
+        </div>
+
+        <div class="co-grid">
+          <div class="field">
+            <label for="coEmail">Email Address</label>
+            <input type="email" id="coEmail" placeholder="you@company.com">
+          </div>
+          <div class="field">
+            <label for="coChannel">Preferred Response</label>
+            <select id="coChannel">
+              <option value="whatsapp">WhatsApp (+233 50 183 6303)</option>
+              <option value="call">Direct Phone Call (+233 50 183 6303)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="coNotes">Project Brief / Instructions *</label>
+          <textarea id="coNotes" rows="3" required placeholder="Describe your brand, text to include, or IT/VA requirements..."></textarea>
+        </div>
+
+        <div class="co-actions">
+          <button type="submit" class="btn-primary-solid full-width">
+            Confirm &amp; Link to +233 50 183 6303 &rarr;
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3-Stage Animated Phone-Link & Portfolio Redirect Overlay -->
+  <div class="handoff-overlay" id="handoffOverlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="handoffHeading">
+    <div class="handoff-stage">
+      <div class="handoff-particles" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+
+      <div class="handoff-orb-wrap">
+        <svg class="handoff-ring" viewBox="0 0 120 120" aria-hidden="true">
+          <circle class="ring-track" cx="60" cy="60" r="52"></circle>
+          <circle class="ring-progress" id="handoffRingProgress" cx="60" cy="60" r="52"></circle>
+        </svg>
+        <div class="handoff-icon-core" id="handoffIconCore">
+          <!-- Phone / Check SVG swapped dynamically -->
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </div>
+      </div>
+
+      <div class="handoff-step-pills">
+        <span class="hpill active" id="hpill1">1. Sealing Brief</span>
+        <span class="hpill" id="hpill2">2. Linking +233 50 183 6303</span>
+        <span class="hpill" id="hpill3">3. Opening Portfolio</span>
+      </div>
+
+      <h2 id="handoffHeading">Packaging Your Request...</h2>
+      <p id="handoffSub">Generating reference <strong id="handoffRefCode">EB-2026-0001</strong></p>
+
+      <div class="handoff-dispatch-box" id="handoffDispatchBox" hidden>
+        <div class="dispatch-actions">
+          <a id="handoffWhatsappLink" href="https://wa.me/233501836303" target="_blank" rel="noopener" class="btn-whatsapp-solid">
+            Open WhatsApp (+233 50 183 6303) &rarr;
+          </a>
+          <a href="tel:+233501836303" class="btn-call-outline">
+            Call Now
+          </a>
+        </div>
+        <button type="button" class="copy-brief-btn" id="copyBriefBtn">Copy Request Brief</button>
+      </div>
+
+      <div class="handoff-redirect-bar" id="handoffRedirectBar" hidden>
+        <div class="redirect-progress-track">
+          <div class="redirect-progress-fill" id="redirectProgressFill"></div>
+        </div>
+        <p class="redirect-status">
+          Taking you to Ernest Boakye&rsquo;s Portfolio in <strong id="redirectCountdown">5</strong>s&hellip;
+        </p>
+        <div class="redirect-controls">
+          <a href="../index.html" class="btn-primary-solid btn-sm" id="goPortfolioNowBtn">Go to Portfolio Now &rarr;</a>
+          <button type="button" class="btn-ghost-sm" id="stayOnStoreBtn">Stay on Store</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="shop.js"></script>
+</body>
+</html>
