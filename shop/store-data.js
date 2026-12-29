@@ -131,7 +131,7 @@
           { title: "Happy Farmer's Day Poster", image: '../assets/drive/design-01.png' },
         ],
         tiers: [
-          { name: 'Standard Design Package (₵70)', delta: 0 },
+          { name: 'Standard Design Package', delta: 0 },
           { name: 'Print + Social Story Format', delta: 3.23 },
         ],
       },
@@ -154,7 +154,7 @@
           { title: 'ESTO Bold Editorial Banner', image: '../assets/drive/design-02.png' },
         ],
         tiers: [
-          { name: 'Standard Design Package (₵70)', delta: 0 },
+          { name: 'Standard Design Package', delta: 0 },
           { name: 'Multi-Format Ad + Banner Pack', delta: 3.23 },
         ],
       },
@@ -177,7 +177,7 @@
           { title: 'Name 12 Juice Brand Mark', image: '../assets/drive/design-06.png' },
         ],
         tiers: [
-          { name: 'Standard Design Package (₵70)', delta: 0 },
+          { name: 'Standard Design Package', delta: 0 },
           { name: 'Logo + Social Brand Kit', delta: 4.52 },
         ],
       },

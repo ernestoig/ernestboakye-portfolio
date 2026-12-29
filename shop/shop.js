@@ -434,7 +434,7 @@
       : [{ name: 'Standard Package', delta: 0 }];
     const tier = tiers[selectedTierIdx] || tiers[0];
     const extra = selectedSpeed === 'express' ? EXPRESS_FEE : 0;
-    return Math.round(getTierPrice(modalItem, tier) + extra);
+    return getTierPrice(modalItem, tier) + extra;
   }
 
   function updateModalTotal() {
