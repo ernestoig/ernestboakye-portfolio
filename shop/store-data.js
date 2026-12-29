@@ -4,7 +4,7 @@
    ========================================================================== */
 
 (function (global) {
-  const CMS_KEY = 'eb-store-cms-v2';
+  const CMS_KEY = 'eb-store-cms-v3';
 
   const DEFAULT_CMS = {
     settings: {
@@ -69,11 +69,11 @@
       {
         id: 'networking',
         slug: 'networking',
-        title: 'Networking, Cabling & IT',
-        badge: 'Cisco & Systems',
-        subtitle: 'Internet cabling, router & switch setup, office Wi-Fi, hardware & OS support',
+        title: 'Networking, CCTV & Technical IT',
+        badge: 'Cisco & Technician',
+        subtitle: 'CCTV & safety equipment installation, internet cabling, router & switch setup, hardware & OS support',
         description:
-          'Reliable LAN cabling, Cisco router & switch configuration, Wi-Fi coverage optimization, hardware diagnostics, and cybersecurity checks.',
+          'On-site CCTV & safety equipment installation, structured LAN cabling, Cisco router & switch configuration, Wi-Fi optimization, and hardware diagnostics.',
         image: '../assets/service-networking.jpg',
       },
       {
@@ -245,7 +245,25 @@
         ],
       },
 
-      // ── 2. NETWORKING, CABLING & TECHNICAL IT ──
+      // ── 2. NETWORKING, CCTV & TECHNICAL IT ──
+      {
+        id: 'net-cctv-safety',
+        serviceId: 'networking',
+        sku: 'TEC-001',
+        title: 'Technician: CCTV & Safety Equipment',
+        subtitle: 'CCTV cameras, alarms & safety gear installation (₵1,500)',
+        description:
+          'Complete on-site technician installation of CCTV security cameras, DVR/NVR recording, remote mobile viewing setup, and home or workplace safety equipment.',
+        image: '../assets/service-networking.jpg',
+        basePrice: 96.77,
+        rating: 5.0,
+        reviews: 29,
+        tiers: [
+          { name: 'Standard CCTV & Safety Installation (₵1,500)', delta: 0 },
+          { name: 'Multi-Camera + Remote App & Cabling', delta: 48.39 },
+          { name: 'Full Commercial Security & Safety Suite', delta: 116.13 },
+        ],
+      },
       {
         id: 'net-cabling',
         serviceId: 'networking',

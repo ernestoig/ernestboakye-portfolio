@@ -115,9 +115,9 @@
           <span class="badge-count" id="wishlistCount">0</span>
         </button>
 
-        <button type="button" class="bag-btn" id="openBagBtn" aria-label="Open Request Bag">
+        <button type="button" class="bag-btn" id="openBagBtn" aria-label="Open My Order">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-          <span>Request Bag</span>
+          <span>My Order</span>
           <span class="bag-count" id="bagCount">0</span>
         </button>
 
@@ -338,7 +338,7 @@
           <div class="step-card">
             <div class="step-icon">01</div>
             <h3>Select Designs or Services</h3>
-            <p>Choose your preferred style, package tier, and turnaround speed, then add to your Request Bag.</p>
+            <p>Choose your preferred style, package tier, and turnaround speed, then add to your Order List.</p>
           </div>
           <div class="step-card">
             <div class="step-icon">02</div>
@@ -507,7 +507,7 @@
             <strong id="imTotalPrice">$45</strong>
           </div>
           <div class="im-cta-row">
-            <button type="button" class="btn-outline-sm" id="imAddBagBtn">Add to Bag</button>
+            <button type="button" class="btn-outline-sm" id="imAddBagBtn">Add to Order</button>
             <button type="button" class="btn-primary-solid" id="imDirectRequestBtn">Request via Phone &rarr;</button>
           </div>
         </div>
@@ -515,15 +515,15 @@
     </div>
   </div>
 
-  <!-- Slide-Over Request Bag (Cart) Drawer -->
+  <!-- Slide-Over Order List (Cart) Drawer -->
   <div class="drawer-backdrop" id="bagDrawer" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="bagTitle">
     <aside class="bag-panel">
       <div class="bag-head">
         <div>
-          <h3 id="bagTitle">Your Request Bag</h3>
+          <h3 id="bagTitle">Your Order List</h3>
           <small id="bagSub">Items ready to send to Ernest&rsquo;s phone</small>
         </div>
-        <button type="button" class="icon-btn" id="closeBagBtn" aria-label="Close Request Bag">
+        <button type="button" class="icon-btn" id="closeBagBtn" aria-label="Close Order List">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
       </div>
@@ -603,10 +603,60 @@
 
         <div class="co-actions">
           <button type="submit" class="btn-primary-solid full-width">
-            Confirm &amp; Link to +233 50 183 6303 &rarr;
+            Generate Official Invoice &rarr;
           </button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- Official Studio Invoice & WhatsApp Review Modal -->
+  <div class="modal-backdrop" id="invoiceModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="invHeading">
+    <div class="invoice-card">
+      <div class="inv-head">
+        <div>
+          <span class="section-kicker">Official Service Invoice</span>
+          <h3 id="invHeading">Ernesto Connect &bull; Invoice</h3>
+          <small id="invMeta">INV-2026-0000 &bull; Date</small>
+        </div>
+        <div class="inv-head-right">
+          <span class="inv-status-pill">Pending WhatsApp Review</span>
+          <button type="button" class="icon-btn" id="invClose" aria-label="Close invoice">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="inv-client-grid" id="invClientGrid"></div>
+
+      <div class="inv-table-wrap">
+        <table class="inv-table">
+          <thead>
+            <tr>
+              <th>Service / Item</th>
+              <th>Tier &amp; Speed</th>
+              <th>Qty</th>
+              <th>Amount</th>
+            </tr>
+          </thead>
+          <tbody id="invTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="inv-totals" id="invTotals"></div>
+
+      <div class="inv-review-callout">
+        <strong>Next Step &mdash; WhatsApp Review Required:</strong>
+        <p>Please send this invoice to Ernest on WhatsApp (<strong>+233 50 183 6303</strong>) for review before we proceed into your business idea or business strategy.</p>
+      </div>
+
+      <div class="inv-actions">
+        <button type="button" class="btn-whatsapp-solid" id="invSendWaBtn">
+          Send Invoice on WhatsApp &rarr;
+        </button>
+        <button type="button" class="btn-outline-sm" id="invPrintBtn">Print / Save PDF</button>
+        <button type="button" class="btn-outline-sm" id="invCopyBtn">Copy Invoice</button>
+      </div>
     </div>
   </div>
 

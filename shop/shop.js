@@ -35,7 +35,7 @@
   ];
 
   const FAQS = [
-    { q: 'How does the phone-linked request work?', a: `When you submit your Request Bag or quick inquiry, our system packages your selected items, tier, and notes into a structured brief and links directly to Ernest's WhatsApp and phone (${PHONE_DISPLAY}), then smoothly guides you to his portfolio.` },
+    { q: 'How does the phone-linked request work?', a: `When you submit your Order List or quick inquiry, our system generates an official invoice with your selected items, tier, and notes, and prompts you to send it to Ernest's WhatsApp (${PHONE_DISPLAY}) for review before proceeding.` },
     { q: 'How do I browse items under a specific service?', a: 'Tap any Service Category card at the top — such as Graphic Design & Branding or Networking, Cabling & IT — and the catalog immediately filters to show every deliverable and price under that service.' },
     { q: 'What payment methods are accepted?', a: 'Payments are arranged directly after confirming your brief via WhatsApp/Phone—supporting Mobile Money (MTN/Telecel), bank transfer, and international cards.' },
     { q: 'How fast is delivery?', a: 'Standard turnaround is 3–5 business days (or scheduled same-week for on-site networking & cabling). Need it urgently? Select the Express 24h option inside any item configurator.' }
@@ -262,7 +262,7 @@
               </div>
               <div class="product-btns">
                 <button type="button" class="btn-outline-sm" data-open="${esc(item.id)}">Customize</button>
-                <button type="button" class="btn-quick-add" data-quickadd="${esc(item.id)}">+ Bag</button>
+                <button type="button" class="btn-quick-add" data-quickadd="${esc(item.id)}">+ Order</button>
               </div>
             </div>
           </div>
@@ -385,7 +385,7 @@
     }
     saveState();
     renderBag();
-    showToast(`Added "${itemObj.title}" to Request Bag`);
+    showToast(`Added "${itemObj.title}" to Order List`);
   }
 
   function renderBag() {
@@ -397,7 +397,7 @@
     const proceedBtn = document.getElementById('proceedCheckoutBtn');
 
     if (!bag.length) {
-      listEl.innerHTML = `<div class="bag-empty"><strong>Your Request Bag is empty</strong><p>Add any design or service package to send a bundled request to Ernest's phone.</p></div>`;
+      listEl.innerHTML = `<div class="bag-empty"><strong>Your Order List is empty</strong><p>Add any design or service package to generate your invoice and send it to Ernest's WhatsApp.</p></div>`;
       proceedBtn.disabled = true;
     } else {
       proceedBtn.disabled = false;
@@ -742,6 +742,81 @@
     if (e.target.id === 'checkoutModal') closeCheckout();
   });
 
+  let lastInvoice = null;
+
+  function openInvoiceModal(inv) {
+    lastInvoice = inv;
+    document.getElementById('invMeta').textContent = `${inv.refCode} • ${inv.dateStr}`;
+    document.getElementById('invClientGrid').innerHTML = `
+      <div><strong>Billed To</strong>${esc(inv.name)}</div>
+      <div><strong>Phone / WhatsApp</strong>${esc(inv.phone)}</div>
+      <div><strong>Email</strong>${esc(inv.email || 'Not provided')}</div>
+      <div><strong>Project Notes</strong>${esc(inv.notes)}</div>
+    `;
+
+    const rowsHtml = inv.items.length
+      ? inv.items.map((b) => `
+          <tr>
+            <td><strong>${esc(b.title)}</strong>${b.note ? `<br><small>${esc(b.note)}</small>` : ''}</td>
+            <td>${esc(b.tier)}<br><small>${b.speed === 'express' ? 'Express 24h' : 'Standard'}</small></td>
+            <td>&times;${b.qty}</td>
+            <td>${formatPrice(b.unitPrice * b.qty)}</td>
+          </tr>
+        `).join('')
+      : `
+          <tr>
+            <td><strong>Custom Service / Strategy Inquiry</strong></td>
+            <td>Tailored Consultation</td>
+            <td>&times;1</td>
+            <td>TBD on Review</td>
+          </tr>
+        `;
+    document.getElementById('invTableBody').innerHTML = rowsHtml;
+
+    const ghsTotal = Math.round(inv.total * GHS_RATE);
+    const usdTotal = Math.round(inv.total);
+    document.getElementById('invTotals').innerHTML = inv.items.length
+      ? `
+        <div>Subtotal: <strong>${formatPrice(inv.subtotal)}</strong></div>
+        ${inv.discount > 0 ? `<div style="color:var(--whatsapp);">Promo (${PROMO_CODE}): <strong>-${formatPrice(inv.discount)}</strong></div>` : ''}
+        <div class="inv-grand">Total Due: ${formatPrice(inv.total)} <small style="font-weight:600; color:var(--ink-muted);">(${currency === 'USD' ? `₵${ghsTotal.toLocaleString()}` : `$${usdTotal.toLocaleString()}`})</small></div>
+      `
+      : `<div class="inv-grand">Custom Quote — Pending Review</div>`;
+
+    document.getElementById('invoiceModal').classList.add('open');
+    document.getElementById('invoiceModal').setAttribute('aria-hidden', 'false');
+  }
+
+  function closeInvoiceModal() {
+    document.getElementById('invoiceModal').classList.remove('open');
+    document.getElementById('invoiceModal').setAttribute('aria-hidden', 'true');
+  }
+
+  document.getElementById('invClose').addEventListener('click', closeInvoiceModal);
+  document.getElementById('invoiceModal').addEventListener('click', (e) => {
+    if (e.target.id === 'invoiceModal') closeInvoiceModal();
+  });
+
+  document.getElementById('invPrintBtn').addEventListener('click', () => {
+    window.print();
+  });
+
+  document.getElementById('invCopyBtn').addEventListener('click', () => {
+    if (!lastInvoice) return;
+    navigator.clipboard?.writeText(lastInvoice.briefText).then(() => {
+      showToast('Invoice copied! Ready to paste on WhatsApp.');
+    }).catch(() => {
+      showToast('Use Print / Save PDF or Send on WhatsApp.');
+    });
+  });
+
+  document.getElementById('invSendWaBtn').addEventListener('click', () => {
+    if (!lastInvoice) return;
+    closeInvoiceModal();
+    window.open(lastInvoice.waUrl, '_blank', 'noopener');
+    triggerPhoneHandoffAnimation(lastInvoice.waUrl, lastInvoice.briefText, lastInvoice.refCode);
+  });
+
   document.getElementById('checkoutForm').addEventListener('submit', (e) => {
     e.preventDefault();
     const name = document.getElementById('coName').value.trim();
@@ -749,24 +824,39 @@
     const email = document.getElementById('coEmail').value.trim();
     const channel = document.getElementById('coChannel').value;
     const notes = document.getElementById('coNotes').value.trim();
-    const refCode = `EB-${new Date().getFullYear()}-${String(Math.floor(1000 + Math.random() * 9000))}`;
+    const refCode = `INV-${new Date().getFullYear()}-${String(Math.floor(1000 + Math.random() * 9000))}`;
 
-    const briefText = buildWhatsAppMessage(refCode, name, phone, email, channel, notes);
+    const itemsSnapshot = bag.map((b) => ({ ...b }));
+    const subtotal = itemsSnapshot.reduce((s, x) => s + x.unitPrice * x.qty, 0);
+    const discount = promoApplied ? Math.round(subtotal * (PROMO_PCT / 100)) : 0;
+    const total = Math.max(0, subtotal - discount);
+
+    const rawBrief = buildWhatsAppMessage(refCode, name, phone, email, channel, notes);
+    const briefText = `${rawBrief}\n\n[INVOICE REVIEW] Please review this invoice before we proceed into the business idea or business strategy.`;
     const waUrl = `https://wa.me/${PHONE_RAW}?text=${encodeURIComponent(briefText)}`;
 
-    // Clear bag after submission
+    // Clear order list after generating invoice
     bag = [];
     promoApplied = false;
     saveState();
     renderBag();
     closeCheckout();
 
-    // Open WhatsApp tab immediately on user submit gesture if selected
-    if (channel === 'whatsapp') {
-      window.open(waUrl, '_blank', 'noopener');
-    }
-
-    triggerPhoneHandoffAnimation(waUrl, briefText, refCode);
+    openInvoiceModal({
+      refCode,
+      dateStr: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }),
+      name,
+      phone,
+      email,
+      channel,
+      notes,
+      items: itemsSnapshot,
+      subtotal,
+      discount,
+      total,
+      briefText,
+      waUrl
+    });
   });
 
   document.getElementById('stayOnStoreBtn').addEventListener('click', () => {
@@ -899,11 +989,11 @@
       const names = SERVICE_CATEGORIES.map((s) => s.title).join(', ');
       return `Ernest offers: ${names}. Tap any Service card in Step 01 to view all items and prices under that service!`;
     }
-    if (q.includes('order') || q.includes('request') || q.includes('pay') || q.includes('book') || q.includes('whatsapp')) {
-      return `Add any design or IT/VA package to your Request Bag, then click "Proceed to Phone Request". Your brief is packaged and linked straight to Ernest's WhatsApp/Phone (${PHONE_DISPLAY}), supporting Mobile Money, bank transfer, and international cards.`;
+    if (q.includes('order') || q.includes('request') || q.includes('pay') || q.includes('book') || q.includes('whatsapp') || q.includes('invoice')) {
+      return `Add any design or IT/VA package to your Order List, then click "Proceed to Phone Request". You'll receive an official invoice to send to Ernest on WhatsApp (${PHONE_DISPLAY}) for review before we proceed into your business idea or strategy!`;
     }
     if (q.includes('promo') || q.includes('discount') || q.includes('coupon')) {
-      return `Use promo code ${PROMO_CODE} inside your Request Bag to get ${PROMO_PCT}% off your total estimate!`;
+      return `Use promo code ${PROMO_CODE} inside your Order List to get ${PROMO_PCT}% off your total estimate!`;
     }
     if (q.includes('social') || q.includes('instagram') || q.includes('behance') || q.includes('tiktok')) {
       return `You can connect with Ernest via the social links in the footer below or message ${PHONE_DISPLAY}!`;
@@ -960,6 +1050,6 @@
   renderBag();
 
   window.addEventListener('storage', (e) => {
-    if (e.key === 'eb-store-cms-v2' || e.key === 'eb-store-cms-v1') window.location.reload();
+    if (e.key === 'eb-store-cms-v3' || e.key === 'eb-store-cms-v2' || e.key === 'eb-store-cms-v1') window.location.reload();
   });
 })();
