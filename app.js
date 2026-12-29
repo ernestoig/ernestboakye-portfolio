@@ -230,9 +230,9 @@
 
   function renderPublicSite(data) {
     const p = data.profile;
-    const companyName = (p.companyName && p.companyName.trim()) ? p.companyName.trim() : ((p.name && p.name.trim()) ? p.name.trim() : 'Nesto Connect');
+    const companyName = (p.companyName && p.companyName.trim()) ? p.companyName.trim() : ((p.name && p.name.trim()) ? p.name.trim() : 'Ernesto Connect');
     const ownerName = (p.ownerName && p.ownerName.trim()) ? p.ownerName.trim() : 'Ernest Boakye';
-    const footerName = (p.footerName && p.footerName.trim()) ? p.footerName.trim() : ownerName;
+    const footerName = (p.footerName && p.footerName.trim()) ? p.footerName.trim() : companyName;
     document.title = `${companyName} — ${ownerName}`;
     const navBrandEl = document.getElementById('navBrandNameText');
     if (navBrandEl) navBrandEl.textContent = companyName;
