@@ -256,7 +256,7 @@
               ${formatPrice(item.basePrice)}
             </div>
             <div class="product-btns">
-              <button type="button" class="btn-outline-sm" data-open="${esc(item.id)}">Customize</button>
+              <button type="button" class="btn-outline-sm" data-open="${esc(item.id)}">${item.samples && item.samples.length ? 'View Samples' : 'Customize'}</button>
               <button type="button" class="btn-quick-add" data-quickadd="${esc(item.id)}">+ Order</button>
             </div>
           </div>
@@ -331,12 +331,26 @@
   }
 
   // Item Modal
+  let modalSampleIdx = 0;
+
+  function renderModalSample() {
+    if (!modalItem || !Array.isArray(modalItem.samples) || !modalItem.samples.length) return;
+    const sample = modalItem.samples[modalSampleIdx] || modalItem.samples[0];
+    document.getElementById('imImg').src = sample.image;
+    document.getElementById('imImg').alt = sample.title || modalItem.title;
+    document.getElementById('imSampleLabel').textContent = `Sample ${modalSampleIdx + 1} of ${modalItem.samples.length} • ${sample.title}`;
+    document.querySelectorAll('#imSampleThumbs .im-thumb-btn').forEach((btn, i) => {
+      btn.classList.toggle('active', i === modalSampleIdx);
+    });
+  }
+
   function openItemModal(id) {
     const item = CATALOG_ITEMS.find((x) => x.id === id);
     if (!item) return;
     modalItem = item;
     selectedTierIdx = 0;
     selectedSpeed = 'standard';
+    modalSampleIdx = 0;
 
     document.getElementById('imImg').src = item.image;
     document.getElementById('imImg').alt = item.title;
@@ -346,6 +360,37 @@
     document.getElementById('imTitle').textContent = item.title;
     document.getElementById('imDesc').textContent = item.description;
     document.getElementById('imCustomNote').value = '';
+
+    const sampleNav = document.getElementById('imSampleNav');
+    const sampleThumbs = document.getElementById('imSampleThumbs');
+    if (Array.isArray(item.samples) && item.samples.length) {
+      sampleNav.hidden = false;
+      sampleThumbs.hidden = false;
+      sampleThumbs.innerHTML = item.samples.map((s, i) => `
+        <button type="button" class="im-thumb-btn ${i === 0 ? 'active' : ''}" data-sample-idx="${i}" title="${esc(s.title)}">
+          <img src="${esc(s.image)}" alt="${esc(s.title)}">
+        </button>
+      `).join('');
+      sampleThumbs.querySelectorAll('.im-thumb-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          modalSampleIdx = Number(btn.dataset.sampleIdx);
+          renderModalSample();
+        });
+      });
+      document.getElementById('imSamplePrev').onclick = () => {
+        modalSampleIdx = (modalSampleIdx - 1 + item.samples.length) % item.samples.length;
+        renderModalSample();
+      };
+      document.getElementById('imSampleNext').onclick = () => {
+        modalSampleIdx = (modalSampleIdx + 1) % item.samples.length;
+        renderModalSample();
+      };
+      renderModalSample();
+    } else {
+      sampleNav.hidden = true;
+      sampleThumbs.hidden = true;
+      sampleThumbs.innerHTML = '';
+    }
 
     const tiers = Array.isArray(item.tiers) && item.tiers.length
       ? item.tiers
