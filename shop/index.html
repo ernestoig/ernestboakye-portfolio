@@ -46,13 +46,16 @@
       if (!loader) return;
       try {
         var raw = localStorage.getItem('eb-store-cms-v1');
-        if (raw) {
-          var st = (JSON.parse(raw) || {}).settings || {};
-          var bImg = loader.querySelector('.eb-boot-img');
-          var bName = loader.querySelector('.eb-boot-brand strong');
-          if (bImg && st.storeLogo) bImg.src = st.storeLogo;
-          if (bName && st.storeName) bName.innerHTML = st.storeName.replace(/</g, '&lt;') + '<span class="eb-boot-dot">.</span>';
+        var praw = localStorage.getItem('eb-published-data-v3');
+        var st = raw ? ((JSON.parse(raw) || {}).settings || {}) : {};
+        var pp = praw ? ((JSON.parse(praw) || {}).profile || {}) : {};
+        var bImg = loader.querySelector('.eb-boot-img');
+        var bName = loader.querySelector('.eb-boot-brand strong');
+        var chosenImg = st.bootAvatar || pp.bootAvatar || pp.avatar || st.storeLogo;
+        if (bImg && chosenImg) {
+          bImg.src = (chosenImg.indexOf('data:') === 0 || chosenImg.indexOf('http') === 0 || chosenImg.indexOf('../') === 0) ? chosenImg : '../' + chosenImg;
         }
+        if (bName && st.storeName) bName.innerHTML = st.storeName.replace(/</g, '&lt;') + '<span class="eb-boot-dot">.</span>';
       } catch (e) {}
       function launchSite() {
         if (loader.classList.contains('done')) return;

@@ -50,7 +50,7 @@
           var p = (JSON.parse(raw) || {}).profile || {};
           var bImg = loader.querySelector('.eb-boot-img');
           var bName = loader.querySelector('.eb-boot-brand strong');
-          if (bImg && (p.logo || p.avatar)) bImg.src = p.logo || p.avatar;
+          if (bImg && (p.bootAvatar || p.avatar || p.logo)) bImg.src = p.bootAvatar || p.avatar || p.logo;
           if (bName && p.name) bName.innerHTML = p.name.replace(/</g, '&lt;') + '<span class="eb-boot-dot">.</span>';
         }
       } catch (e) {}

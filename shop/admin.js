@@ -368,7 +368,7 @@
 
     if (activeTab === 'home') {
       titleEl.textContent = 'Welcome, Ernest';
-      subEl.textContent = 'Pick any card below to edit your E-Commerce Store or Mini Portfolio.';
+      subEl.textContent = 'Choose a section below to edit your Main Portfolio or E-Commerce Studio Store.';
       body.innerHTML = `
         <div class="kpi-grid">
           <div class="kpi-card"><small>Store Designs</small><strong>${cmsData.designs.length}</strong></div>
@@ -378,23 +378,37 @@
         </div>
 
         <div class="panel-card">
-          <h3>What would you like to edit?</h3>
+          <h3>Main Portfolio Controls</h3>
+          <div class="quick-grid">
+            <button type="button" class="quick-card" data-go="port-images">
+              <strong>Images, Logo &amp; Boot Animation</strong>
+              <p>Change your Center Hero Portrait (used in the Boot Animation), Small Logo, Middle Banner, and About photo.</p>
+            </button>
+            <button type="button" class="quick-card" data-go="portfolio">
+              <strong>Text, Bio, Stats &amp; Reviews</strong>
+              <p>Edit your brand name, hero intro, About bio, stats, testimonials, or sync items from your Store.</p>
+            </button>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <h3>E-Commerce Studio Store Controls</h3>
           <div class="quick-grid">
             <button type="button" class="quick-card" data-go="designs">
-              <strong>Designs &amp; Prices</strong>
-              <p>Add new artworks, upload images, or change any design price.</p>
+              <strong>Products, Designs &amp; Prices</strong>
+              <p>Add new artworks, preview images live, search items, or update prices.</p>
             </button>
             <button type="button" class="quick-card" data-go="services">
               <strong>Services &amp; Skills</strong>
               <p>Edit your service packages, deliverables, and starting rates.</p>
             </button>
-            <button type="button" class="quick-card" data-go="portfolio">
-              <strong>Mini Portfolio</strong>
-              <p>Update your bio, stats, testimonials, or sync store items to your portfolio.</p>
-            </button>
             <button type="button" class="quick-card" data-go="settings">
-              <strong>Socials &amp; Store Settings</strong>
-              <p>Connect Instagram, Behance, TikTok, or change your phone &amp; promo code.</p>
+              <strong>Store Branding, Socials &amp; Rates</strong>
+              <p>Configure store name, logo, hero title, social handles, promo code, and GHS rate.</p>
+            </button>
+            <button type="button" class="quick-card" data-go="security">
+              <strong>Backup &amp; Passcode</strong>
+              <p>Download a JSON backup, reset defaults, or change your Superadmin passcode.</p>
             </button>
           </div>
         </div>
@@ -641,46 +655,35 @@
       return;
     }
 
-    if (activeTab === 'portfolio') {
+    if (activeTab === 'port-images') {
       const pData = loadPortfolioData();
       const pr = pData.profile;
-      const stats = Array.isArray(pr.stats) && pr.stats.length >= 3 ? pr.stats : getDefaultPortfolioData().profile.stats;
-      titleEl.textContent = 'Mini Portfolio Editor';
-      subEl.textContent = 'Edit your brand name, small logo, hero portrait, middle banner, bio, stats, and testimonials.';
+      titleEl.textContent = 'Main Portfolio — Images, Logo & Animation';
+      subEl.textContent = 'Choose or upload any image for your Center Hero Portrait (used in the Boot Animation), Small Logo, Middle Banner, and About section.';
       body.innerHTML = `
         <div class="panel-card">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
-            <div>
-              <h3 style="margin-bottom:4px;">Sync E-Commerce Store &rarr; Mini Portfolio</h3>
-              <p style="margin:0; font-size:0.84rem; color:var(--ink-muted);">Copy your current store designs and services directly onto your main portfolio page.</p>
-            </div>
-            <button type="button" class="btn-lime" id="syncPortBtn">Sync Store to Portfolio Now</button>
-          </div>
-        </div>
-
-        <div class="panel-card">
-          <h3>Visual Image &amp; Logo Studio (Click to Change Anytime)</h3>
-          <p style="margin:0 0 14px; font-size:0.84rem; color:var(--ink-muted);">Upload any new photo or choose from your Studio Gallery. Changes apply to your portfolio immediately.</p>
+          <h3>Visual Image &amp; Logo Studio (Applies Immediately)</h3>
+          <p style="margin:0 0 14px; font-size:0.84rem; color:var(--ink-muted);">Your <strong>Center Hero Portrait</strong> is also used as the center profile image in your Google-style Boot Animation.</p>
           <div class="img-slot-grid">
             <div class="img-slot-card">
               <div class="img-slot-top">
+                <img class="img-slot-preview circle" id="prevAvatar" src="${esc(resolvePortImg(pr.avatar || 'assets/ernest-portrait.jpg'))}" alt="Hero Portrait">
+                <div><strong>Center Hero &amp; Boot Animation</strong><small>Main circle + boot intro image</small></div>
+              </div>
+              <div class="img-slot-actions">
+                <label class="upload-label-btn">Upload Image<input type="file" id="ppAvatarFile" accept="image/*"></label>
+                <button type="button" class="gallery-pick-btn" data-gallery-slot="avatar" data-gallery-label="Center Hero & Boot Animation">Choose from Gallery</button>
+              </div>
+            </div>
+
+            <div class="img-slot-card">
+              <div class="img-slot-top">
                 <img class="img-slot-preview circle" id="prevLogo" src="${esc(resolvePortImg(pr.logo || 'assets/ernest-portrait.jpg'))}" alt="Small Logo">
-                <div><strong>Small Logo (Navbar &amp; Footer)</strong><small>Appears top-left &amp; footer</small></div>
+                <div><strong>Small Logo (Navbar &amp; Footer)</strong><small>Synced to Portfolio &amp; Store</small></div>
               </div>
               <div class="img-slot-actions">
                 <label class="upload-label-btn">Upload Image<input type="file" id="ppLogoFile" accept="image/*"></label>
                 <button type="button" class="gallery-pick-btn" data-gallery-slot="logo" data-gallery-label="Small Logo">Choose from Gallery</button>
-              </div>
-            </div>
-
-            <div class="img-slot-card">
-              <div class="img-slot-top">
-                <img class="img-slot-preview circle" id="prevAvatar" src="${esc(resolvePortImg(pr.avatar || 'assets/ernest-portrait.jpg'))}" alt="Hero Portrait">
-                <div><strong>Center Hero Portrait</strong><small>Main circular centerpiece</small></div>
-              </div>
-              <div class="img-slot-actions">
-                <label class="upload-label-btn">Upload Image<input type="file" id="ppAvatarFile" accept="image/*"></label>
-                <button type="button" class="gallery-pick-btn" data-gallery-slot="avatar" data-gallery-label="Center Hero Portrait">Choose from Gallery</button>
               </div>
             </div>
 
@@ -707,75 +710,28 @@
             </div>
           </div>
         </div>
-
-        <div class="panel-card">
-          <h3>Brand Name, Bio &amp; Stats</h3>
-          <form id="portProfileForm" class="form-grid">
-            <div class="field"><label>Brand / Display Name</label><input id="ppName" value="${esc(pr.name || 'Ernest Boakye')}"></div>
-            <div class="field"><label>Availability Badge</label><input id="ppAvail" value="${esc(pr.availText || 'Available Remotely')}"></div>
-            <div class="field"><label>Role Line (About Card)</label><input id="ppRole" value="${esc(pr.roleLine || 'Designer • Content Creator • Technical IT')}"></div>
-            <div class="field"><label>Location Line</label><input id="ppLoc" value="${esc(pr.location)}"></div>
-
-            <input type="hidden" id="ppLogo" value="${esc(pr.logo || 'assets/ernest-portrait.jpg')}">
-            <input type="hidden" id="ppAvatar" value="${esc(pr.avatar || 'assets/ernest-portrait.jpg')}">
-            <input type="hidden" id="ppBanner" value="${esc(pr.laptopBanner || 'assets/ernest-banner.jpg')}">
-            <input type="hidden" id="ppAboutImg" value="${esc(pr.aboutAvatar || pr.avatar || 'assets/ernest-portrait.jpg')}">
-
-            <div class="field"><label>Badge Subtitle</label><input id="ppBadge" value="${esc(pr.badgeSub)}"></div>
-            <div class="field"><label>Hero Sticky Stat</label><input id="ppStatBadge" value="${esc(pr.statBadge || '50+ Projects')}"></div>
-            <div class="field"><label>Phone / WhatsApp</label><input id="ppPhone" value="${esc(pr.phone)}"></div>
-            <div class="field"><label>Email</label><input type="email" id="ppEmail" value="${esc(pr.email)}"></div>
-            <div class="field full-col"><label>CV / Resume Link</label><input id="ppCv" value="${esc(pr.cvUrl)}"></div>
-            <div class="field full-col"><label>Hero Intro</label><textarea id="ppHero" rows="2">${esc(pr.heroDesc)}</textarea></div>
-            <div class="field full-col"><label>About Me (Paragraph 1)</label><textarea id="ppAbout1" rows="3">${esc(pr.about1)}</textarea></div>
-            <div class="field full-col"><label>About Me (Paragraph 2)</label><textarea id="ppAbout2" rows="3">${esc(pr.about2)}</textarea></div>
-
-            <div class="field"><label>Stat 1 (${esc(stats[0].label)})</label><input type="number" id="ppStat0" value="${stats[0].value}"></div>
-            <div class="field"><label>Stat 2 (${esc(stats[1].label)})</label><input type="number" id="ppStat1" value="${stats[1].value}"></div>
-            <div class="field"><label>Stat 3 (${esc(stats[2].label)})</label><input type="number" id="ppStat2" value="${stats[2].value}"></div>
-            <div class="field" style="display:flex; align-items:flex-end;"><button type="submit" class="btn-solid full">Save &amp; Publish to Mini Portfolio</button></div>
-          </form>
-        </div>
-
-        <div class="panel-card">
-          <h3>Portfolio Testimonials (${pData.testimonials.length})</h3>
-          <form id="addTestForm" class="form-grid" style="margin-bottom:16px;">
-            <div class="field"><label>Client Name *</label><input id="ntAuthor" required placeholder="e.g. Ama Serwaa"></div>
-            <div class="field"><label>Client Role *</label><input id="ntRole" required placeholder="e.g. Branding Client"></div>
-            <div class="field full-col"><label>Quote *</label><textarea id="ntQuote" rows="2" required placeholder="What did the client say?"></textarea></div>
-            <div class="field full-col"><button type="submit" class="btn-outline">+ Add Testimonial</button></div>
-          </form>
-          <div class="item-list">
-            ${pData.testimonials.map((t, idx) => `
-              <div class="item-row" style="grid-template-columns: 1fr auto;">
-                <div>
-                  <h4>${esc(t.author)} <small>(${esc(t.role)})</small></h4>
-                  <small>&ldquo;${esc(t.quote)}&rdquo;</small>
-                </div>
-                <button type="button" class="btn-danger-sm" data-del-test="${idx}">Remove</button>
-              </div>
-            `).join('')}
-          </div>
-        </div>
       `;
 
       const slotMap = {
-        logo: { inputId: 'ppLogo', prevId: 'prevLogo' },
-        avatar: { inputId: 'ppAvatar', prevId: 'prevAvatar' },
-        laptopBanner: { inputId: 'ppBanner', prevId: 'prevBanner' },
-        aboutAvatar: { inputId: 'ppAboutImg', prevId: 'prevAboutImg' }
+        logo: 'prevLogo',
+        avatar: 'prevAvatar',
+        laptopBanner: 'prevBanner',
+        aboutAvatar: 'prevAboutImg'
       };
 
       function applyImageSlot(slotKey, newVal) {
-        const cfg = slotMap[slotKey];
-        if (!cfg) return;
-        document.getElementById(cfg.inputId).value = newVal;
-        document.getElementById(cfg.prevId).src = resolvePortImg(newVal);
+        const prevId = slotMap[slotKey];
+        if (prevId) document.getElementById(prevId).src = resolvePortImg(newVal);
         const cur = loadPortfolioData();
         cur.profile[slotKey] = newVal;
-        savePortfolioData(cur, 'Image updated & published live to Mini Portfolio!');
+        if (slotKey === 'avatar') cur.profile.bootAvatar = newVal;
+        savePortfolioData(cur, 'Image updated & published live!');
         if (slotKey === 'logo') {
           cmsData.settings.storeLogo = resolvePortImg(newVal);
+          CMS.saveStoreCMS(cmsData);
+        }
+        if (slotKey === 'avatar') {
+          cmsData.settings.bootAvatar = resolvePortImg(newVal);
           CMS.saveStoreCMS(cmsData);
         }
       }
@@ -802,10 +758,74 @@
           openAssetGalleryPicker(label, (chosenPath) => applyImageSlot(slotKey, chosenPath));
         });
       });
+      return;
+    }
+
+    if (activeTab === 'portfolio') {
+      const pData = loadPortfolioData();
+      const pr = pData.profile;
+      const stats = Array.isArray(pr.stats) && pr.stats.length >= 3 ? pr.stats : getDefaultPortfolioData().profile.stats;
+      titleEl.textContent = 'Main Portfolio — Text, Bio, Stats & Reviews';
+      subEl.textContent = 'Edit all text, contact details, stats, and testimonials on your Main Portfolio.';
+      body.innerHTML = `
+        <div class="panel-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+            <div>
+              <h3 style="margin-bottom:4px;">Sync E-Commerce Store &rarr; Main Portfolio</h3>
+              <p style="margin:0; font-size:0.84rem; color:var(--ink-muted);">Copy your store designs, services, brand name, and logo onto your Main Portfolio.</p>
+            </div>
+            <button type="button" class="btn-lime" id="syncPortBtn">Sync Store to Portfolio Now</button>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <h3>Brand Name, Bio &amp; Stats</h3>
+          <form id="portProfileForm" class="form-grid">
+            <div class="field"><label>Brand / Display Name</label><input id="ppName" value="${esc(pr.name || 'Ernest Boakye')}"></div>
+            <div class="field"><label>Availability Badge</label><input id="ppAvail" value="${esc(pr.availText || 'Available Remotely')}"></div>
+            <div class="field"><label>Role Line (About Card)</label><input id="ppRole" value="${esc(pr.roleLine || 'Designer • Content Creator • Technical IT')}"></div>
+            <div class="field"><label>Location Line</label><input id="ppLoc" value="${esc(pr.location)}"></div>
+            <div class="field"><label>Badge Subtitle</label><input id="ppBadge" value="${esc(pr.badgeSub)}"></div>
+            <div class="field"><label>Hero Sticky Stat</label><input id="ppStatBadge" value="${esc(pr.statBadge || '50+ Projects')}"></div>
+            <div class="field"><label>Phone / WhatsApp</label><input id="ppPhone" value="${esc(pr.phone)}"></div>
+            <div class="field"><label>Email</label><input type="email" id="ppEmail" value="${esc(pr.email)}"></div>
+            <div class="field full-col"><label>CV / Resume Link</label><input id="ppCv" value="${esc(pr.cvUrl)}"></div>
+            <div class="field full-col"><label>Hero Intro</label><textarea id="ppHero" rows="2">${esc(pr.heroDesc)}</textarea></div>
+            <div class="field full-col"><label>About Me (Paragraph 1)</label><textarea id="ppAbout1" rows="3">${esc(pr.about1)}</textarea></div>
+            <div class="field full-col"><label>About Me (Paragraph 2)</label><textarea id="ppAbout2" rows="3">${esc(pr.about2)}</textarea></div>
+
+            <div class="field"><label>Stat 1 (${esc(stats[0].label)})</label><input type="number" id="ppStat0" value="${stats[0].value}"></div>
+            <div class="field"><label>Stat 2 (${esc(stats[1].label)})</label><input type="number" id="ppStat1" value="${stats[1].value}"></div>
+            <div class="field"><label>Stat 3 (${esc(stats[2].label)})</label><input type="number" id="ppStat2" value="${stats[2].value}"></div>
+            <div class="field" style="display:flex; align-items:flex-end;"><button type="submit" class="btn-solid full">Save &amp; Publish to Main Portfolio</button></div>
+          </form>
+        </div>
+
+        <div class="panel-card">
+          <h3>Portfolio Testimonials (${pData.testimonials.length})</h3>
+          <form id="addTestForm" class="form-grid" style="margin-bottom:16px;">
+            <div class="field"><label>Client Name *</label><input id="ntAuthor" required placeholder="e.g. Ama Serwaa"></div>
+            <div class="field"><label>Client Role *</label><input id="ntRole" required placeholder="e.g. Branding Client"></div>
+            <div class="field full-col"><label>Quote *</label><textarea id="ntQuote" rows="2" required placeholder="What did the client say?"></textarea></div>
+            <div class="field full-col"><button type="submit" class="btn-outline">+ Add Testimonial</button></div>
+          </form>
+          <div class="item-list">
+            ${pData.testimonials.map((t, idx) => `
+              <div class="item-row" style="grid-template-columns: 1fr auto;">
+                <div>
+                  <h4>${esc(t.author)} <small>(${esc(t.role)})</small></h4>
+                  <small>&ldquo;${esc(t.quote)}&rdquo;</small>
+                </div>
+                <button type="button" class="btn-danger-sm" data-del-test="${idx}">Remove</button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
 
       document.getElementById('syncPortBtn').addEventListener('click', () => {
         const updated = syncStoreItemsToPortfolio(loadPortfolioData());
-        savePortfolioData(updated, 'Synced Store designs & services to Mini Portfolio!');
+        savePortfolioData(updated, 'Synced Store designs & services to Main Portfolio!');
       });
 
       document.getElementById('portProfileForm').addEventListener('submit', (e) => {
@@ -815,10 +835,6 @@
         cur.profile.availText = document.getElementById('ppAvail').value.trim();
         cur.profile.roleLine = document.getElementById('ppRole').value.trim();
         cur.profile.location = document.getElementById('ppLoc').value.trim();
-        cur.profile.logo = document.getElementById('ppLogo').value.trim();
-        cur.profile.avatar = document.getElementById('ppAvatar').value.trim();
-        cur.profile.laptopBanner = document.getElementById('ppBanner').value.trim();
-        cur.profile.aboutAvatar = document.getElementById('ppAboutImg').value.trim();
         cur.profile.badgeSub = document.getElementById('ppBadge').value.trim();
         cur.profile.statBadge = document.getElementById('ppStatBadge').value.trim();
         cur.profile.phone = document.getElementById('ppPhone').value.trim();
@@ -832,7 +848,7 @@
           cur.profile.stats[1].value = Number(document.getElementById('ppStat1').value) || 0;
           cur.profile.stats[2].value = Number(document.getElementById('ppStat2').value) || 0;
         }
-        savePortfolioData(cur, 'Mini Portfolio changes published live!');
+        savePortfolioData(cur, 'Main Portfolio changes published live!');
       });
 
       document.getElementById('addTestForm').addEventListener('submit', (e) => {
@@ -860,10 +876,44 @@
     }
 
     if (activeTab === 'settings') {
-      titleEl.textContent = 'Socials & Store Settings';
-      subEl.textContent = 'Connect your social media handles, update phone/WhatsApp, promo code, and security.';
+      titleEl.textContent = 'E-Commerce Store — Branding, Socials & Rates';
+      subEl.textContent = 'Configure your Store brand name, small logo, hero copy, social media handles, phone, and pricing rates.';
       const st = cmsData.settings;
       body.innerHTML = `
+        <div class="panel-card">
+          <h3>Store Small Logo &amp; Boot Animation</h3>
+          <div class="img-slot-grid">
+            <div class="img-slot-card">
+              <div class="img-slot-top">
+                <img class="img-slot-preview circle" id="prevStoreLogo" src="${esc(resolvePortImg(st.storeLogo || '../assets/ernest-portrait.jpg'))}" alt="Store Logo">
+                <div><strong>Store Small Logo</strong><small>Store header &amp; footer</small></div>
+              </div>
+              <div class="img-slot-actions">
+                <label class="upload-label-btn">Upload Logo<input type="file" id="stStoreLogoFile" accept="image/*"></label>
+                <button type="button" class="gallery-pick-btn" id="stPickLogoGalleryBtn">Choose from Gallery</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <h3>Store Branding, Phone, Promo &amp; Currency Rates</h3>
+          <form id="settingsForm" class="form-grid">
+            <div class="field"><label>Store Brand Name</label><input id="stStoreName" value="${esc(st.storeName || 'Ernest Boakye')}" required></div>
+            <div class="field"><label>Store Tagline</label><input id="stStoreTag" value="${esc(st.storeTagline || 'Studio Store')}" required></div>
+            <div class="field full-col"><label>Store Hero Headline (Optional override)</label><input id="stHeroTitle" value="${esc(st.storeHeroTitle || '')}" placeholder="Leave blank for default editorial headline"></div>
+            <div class="field full-col"><label>Store Hero Description</label><textarea id="stHeroSub" rows="2">${esc(st.heroSub || '')}</textarea></div>
+            <div class="field"><label>Phone Display</label><input id="stPhoneDisp" value="${esc(st.phoneDisplay)}" required></div>
+            <div class="field"><label>WhatsApp Digits (no +)</label><input id="stPhoneRaw" value="${esc(st.phoneRaw)}" required></div>
+            <div class="field"><label>Email</label><input type="email" id="stEmail" value="${esc(st.email)}" required></div>
+            <div class="field"><label>Promo Code</label><input id="stPromo" value="${esc(st.promoCode)}" required></div>
+            <div class="field"><label>Promo Discount (%)</label><input type="number" id="stDisc" value="${st.promoDiscountPct}" min="0" max="90" required></div>
+            <div class="field"><label>Express 24h Fee (USD $)</label><input type="number" id="stExpress" value="${st.expressFeeUsd ?? 20}" min="0" required></div>
+            <div class="field"><label>USD to GHS Rate</label><input type="number" step="0.1" id="stGhs" value="${st.ghsRate}" min="1" required></div>
+            <div class="field" style="display:flex; align-items:flex-end;"><button type="submit" class="btn-solid full">Save Store Settings</button></div>
+          </form>
+        </div>
+
         <div class="panel-card">
           <h3>Connected Social Media Handles</h3>
           <form id="addSocialForm" class="form-grid" style="margin-bottom:16px;">
@@ -886,40 +936,46 @@
             `).join('')}
           </div>
         </div>
-
-        <div class="panel-card">
-          <h3>Store Branding, Phone, Promo &amp; Currency Rates</h3>
-          <form id="settingsForm" class="form-grid">
-            <div class="field"><label>Store Brand Name</label><input id="stStoreName" value="${esc(st.storeName || 'Ernest Boakye')}" required></div>
-            <div class="field"><label>Store Tagline</label><input id="stStoreTag" value="${esc(st.storeTagline || 'Studio Store')}" required></div>
-            <div class="field full-col">
-              <label>Store Small Logo URL (or upload below)</label>
-              <input id="stStoreLogo" value="${esc(st.storeLogo || '../assets/ernest-portrait.jpg')}">
-              <input type="file" id="stStoreLogoFile" accept="image/*" style="margin-top:6px;">
-            </div>
-            <div class="field full-col"><label>Store Hero Description</label><textarea id="stHeroSub" rows="2">${esc(st.heroSub || '')}</textarea></div>
-            <div class="field"><label>Phone Display</label><input id="stPhoneDisp" value="${esc(st.phoneDisplay)}" required></div>
-            <div class="field"><label>WhatsApp Digits (no +)</label><input id="stPhoneRaw" value="${esc(st.phoneRaw)}" required></div>
-            <div class="field"><label>Email</label><input type="email" id="stEmail" value="${esc(st.email)}" required></div>
-            <div class="field"><label>Promo Code</label><input id="stPromo" value="${esc(st.promoCode)}" required></div>
-            <div class="field"><label>Promo Discount (%)</label><input type="number" id="stDisc" value="${st.promoDiscountPct}" min="0" max="90" required></div>
-            <div class="field"><label>USD to GHS Rate</label><input type="number" step="0.1" id="stGhs" value="${st.ghsRate}" min="1" required></div>
-            <div class="field full-col"><button type="submit" class="btn-solid">Save Store Settings</button></div>
-          </form>
-        </div>
-
-        <div class="panel-card">
-          <h3>Backup &amp; Passcode</h3>
-          <form id="passForm" class="form-grid" style="margin-bottom:14px;">
-            <div class="field"><label>New Superadmin Passcode</label><input type="password" id="newPassInput" required minlength="4" placeholder="Min 4 characters"></div>
-            <div class="field" style="display:flex; align-items:flex-end;"><button type="submit" class="btn-outline">Change Passcode</button></div>
-          </form>
-          <div style="display:flex; gap:10px; flex-wrap:wrap;">
-            <button type="button" class="btn-outline" id="exportJsonBtn">Download Store Backup (.json)</button>
-            <button type="button" class="btn-danger-sm" id="resetCmsBtn">Reset Store to Default</button>
-          </div>
-        </div>
       `;
+
+      const applyStoreLogo = (val) => {
+        const resolved = resolvePortImg(val);
+        document.getElementById('prevStoreLogo').src = resolved;
+        cmsData.settings.storeLogo = resolved;
+        saveStore('Store logo updated!');
+      };
+
+      const stLogoFile = document.getElementById('stStoreLogoFile');
+      if (stLogoFile) {
+        stLogoFile.addEventListener('change', (e) => {
+          const f = e.target.files && e.target.files[0];
+          if (!f) return;
+          compressImageFile(f, 320, applyStoreLogo);
+        });
+      }
+
+      document.getElementById('stPickLogoGalleryBtn').addEventListener('click', () => {
+        openAssetGalleryPicker('Store Small Logo', applyStoreLogo);
+      });
+
+      document.getElementById('settingsForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        cmsData.settings = {
+          ...cmsData.settings,
+          storeName: document.getElementById('stStoreName').value.trim() || 'Ernest Boakye',
+          storeTagline: document.getElementById('stStoreTag').value.trim() || 'Studio Store',
+          storeHeroTitle: document.getElementById('stHeroTitle').value.trim(),
+          heroSub: document.getElementById('stHeroSub').value.trim(),
+          phoneDisplay: document.getElementById('stPhoneDisp').value.trim(),
+          phoneRaw: document.getElementById('stPhoneRaw').value.replace(/\D/g, ''),
+          email: document.getElementById('stEmail').value.trim(),
+          promoCode: document.getElementById('stPromo').value.trim().toUpperCase(),
+          promoDiscountPct: Number(document.getElementById('stDisc').value) || 0,
+          expressFeeUsd: Number(document.getElementById('stExpress').value) || 0,
+          ghsRate: Number(document.getElementById('stGhs').value) || 15.5
+        };
+        saveStore('Store settings saved!');
+      });
 
       document.getElementById('addSocialForm').addEventListener('submit', (e) => {
         e.preventDefault();
@@ -949,40 +1005,29 @@
           renderTab();
         });
       });
+      return;
+    }
 
-      const stLogoFile = document.getElementById('stStoreLogoFile');
-      if (stLogoFile) {
-        stLogoFile.addEventListener('change', (e) => {
-          const f = e.target.files && e.target.files[0];
-          if (!f) return;
-          compressImageFile(f, 320, (dataUrl) => {
-            document.getElementById('stStoreLogo').value = dataUrl;
-            cmsData.settings.storeLogo = dataUrl;
-            saveStore('Store logo updated!');
-            const cur = loadPortfolioData();
-            cur.profile.logo = dataUrl;
-            savePortfolioData(cur, 'Logo updated for both Store & Portfolio!');
-          });
-        });
-      }
+    if (activeTab === 'security') {
+      titleEl.textContent = 'System — Backup & Passcode';
+      subEl.textContent = 'Export your Store configuration, reset defaults, or update your Superadmin passcode.';
+      body.innerHTML = `
+        <div class="panel-card">
+          <h3>Change Superadmin Passcode</h3>
+          <form id="passForm" class="form-grid">
+            <div class="field"><label>New Superadmin Passcode</label><input type="password" id="newPassInput" required minlength="4" placeholder="Min 4 characters"></div>
+            <div class="field" style="display:flex; align-items:flex-end;"><button type="submit" class="btn-solid">Change Passcode</button></div>
+          </form>
+        </div>
 
-      document.getElementById('settingsForm').addEventListener('submit', (e) => {
-        e.preventDefault();
-        cmsData.settings = {
-          ...cmsData.settings,
-          storeName: document.getElementById('stStoreName').value.trim() || 'Ernest Boakye',
-          storeTagline: document.getElementById('stStoreTag').value.trim() || 'Studio Store',
-          storeLogo: document.getElementById('stStoreLogo').value.trim() || '../assets/ernest-portrait.jpg',
-          heroSub: document.getElementById('stHeroSub').value.trim(),
-          phoneDisplay: document.getElementById('stPhoneDisp').value.trim(),
-          phoneRaw: document.getElementById('stPhoneRaw').value.replace(/\D/g, ''),
-          email: document.getElementById('stEmail').value.trim(),
-          promoCode: document.getElementById('stPromo').value.trim().toUpperCase(),
-          promoDiscountPct: Number(document.getElementById('stDisc').value) || 0,
-          ghsRate: Number(document.getElementById('stGhs').value) || 15.5
-        };
-        saveStore('Store settings saved!');
-      });
+        <div class="panel-card">
+          <h3>Backup &amp; Reset</h3>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="button" class="btn-outline" id="exportJsonBtn">Download Store Backup (.json)</button>
+            <button type="button" class="btn-danger-sm" id="resetCmsBtn">Reset Store to Default</button>
+          </div>
+        </div>
+      `;
 
       document.getElementById('passForm').addEventListener('submit', async (e) => {
         e.preventDefault();
