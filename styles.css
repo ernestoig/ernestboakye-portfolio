@@ -5075,3 +5075,46 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+/* Kinetic Studio Marquee */
+.studio-marquee {
+  background: #111214;
+  color: #F4F2EC;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+  padding: 13px 0;
+  user-select: none;
+}
+.marquee-track {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  width: max-content;
+  animation: studio-scroll 28s linear infinite;
+}
+.studio-marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+.marquee-track span {
+  font-size: 0.84rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+}
+.marquee-track em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.25rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  color: var(--accent);
+}
+.marquee-track .m-dot {
+  color: var(--accent);
+  font-size: 0.72rem;
+}
+@keyframes studio-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
