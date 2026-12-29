@@ -18,6 +18,42 @@
   </script>
 </head>
 <body>
+  <!-- Google-Style Kinetic Boot Preloader -->
+  <div class="eb-boot-loader" id="ebBootLoader" aria-hidden="true">
+    <div class="eb-boot-stage">
+      <div class="eb-boot-dots" aria-hidden="true">
+        <span class="b-dot d1"></span>
+        <span class="b-dot d2"></span>
+        <span class="b-dot d3"></span>
+        <span class="b-dot d4"></span>
+      </div>
+      <div class="eb-boot-logo-wrap">
+        <div class="eb-boot-ring"></div>
+        <img src="../assets/ernest-portrait.jpg" alt="Ernest Boakye" class="eb-boot-img">
+      </div>
+      <div class="eb-boot-brand">
+        <strong>Ernest Boakye<span class="eb-boot-dot">.</span></strong>
+        <small>Studio Store</small>
+      </div>
+      <div class="eb-boot-bar"><span class="eb-boot-bar-fill"></span></div>
+    </div>
+    <button type="button" class="eb-boot-skip" id="ebBootSkip">Skip Intro</button>
+  </div>
+  <script>
+    (function () {
+      var loader = document.getElementById('ebBootLoader');
+      var skip = document.getElementById('ebBootSkip');
+      if (!loader) return;
+      function launchSite() {
+        if (loader.classList.contains('done')) return;
+        loader.classList.add('done');
+        setTimeout(function () { loader.style.display = 'none'; }, 550);
+      }
+      var t = setTimeout(launchSite, 1950);
+      if (skip) skip.addEventListener('click', function () { clearTimeout(t); launchSite(); });
+    })();
+  </script>
+
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 

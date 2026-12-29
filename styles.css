@@ -5118,3 +5118,158 @@ body {
   0% { transform: translateX(0); }
   100% { transform: translateX(-50%); }
 }
+
+/* ==========================================================================
+   Google-Style Kinetic Boot Preloader
+   ========================================================================== */
+.eb-boot-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #111214;
+  color: #F4F2EC;
+  display: grid;
+  place-items: center;
+  transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.eb-boot-loader.done {
+  opacity: 0;
+  transform: scale(1.04);
+  pointer-events: none;
+}
+.eb-boot-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+}
+.eb-boot-dots {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 18px;
+  animation: bootDotsConverge 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+.b-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  animation: bootDotBounce 0.55s ease-in-out infinite alternate;
+}
+.b-dot.d1 { background: #D9FF00; animation-delay: 0ms; }
+.b-dot.d2 { background: #F4F2EC; animation-delay: 90ms; }
+.b-dot.d3 { background: #22C55E; animation-delay: 180ms; }
+.b-dot.d4 { background: #E5FF4D; animation-delay: 270ms; }
+
+@keyframes bootDotBounce {
+  0% { transform: translateY(0) scale(0.9); }
+  100% { transform: translateY(-10px) scale(1.15); }
+}
+@keyframes bootDotsConverge {
+  0%, 60% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0.2); height: 0; margin-bottom: 0; }
+}
+
+.eb-boot-logo-wrap {
+  position: relative;
+  width: 114px;
+  height: 114px;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transform: scale(0.35);
+  animation: bootLogoPop 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) 0.35s forwards;
+}
+@keyframes bootLogoPop {
+  0% { opacity: 0; transform: scale(0.35); }
+  100% { opacity: 1; transform: scale(1); }
+}
+.eb-boot-ring {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2.5px solid transparent;
+  border-top-color: #D9FF00;
+  border-right-color: #22C55E;
+  animation: bootRingSpin 1.2s linear infinite;
+}
+@keyframes bootRingSpin {
+  to { transform: rotate(360deg); }
+}
+.eb-boot-img {
+  width: 102px;
+  height: 102px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top center;
+  border: 3px solid #F4F2EC;
+  box-shadow: 0 18px 46px rgba(217, 255, 0, 0.22);
+}
+
+.eb-boot-brand {
+  margin-top: 20px;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: bootTextIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.72s forwards;
+}
+.eb-boot-brand strong {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 2.1rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+}
+.eb-boot-dot { color: #D9FF00; }
+.eb-boot-brand small {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #A9ADB5;
+}
+@keyframes bootTextIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.eb-boot-bar {
+  width: 150px;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+  margin-top: 18px;
+  opacity: 0;
+  animation: bootTextIn 0.3s ease 0.85s forwards;
+}
+.eb-boot-bar-fill {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #D9FF00, #22C55E);
+  animation: bootBarSweep 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.88s forwards;
+}
+@keyframes bootBarSweep {
+  to { width: 100%; }
+}
+
+.eb-boot-skip {
+  position: absolute;
+  bottom: 26px;
+  right: 26px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.06);
+  color: #C7CBD4;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.eb-boot-skip:hover {
+  color: #111214;
+  background: #D9FF00;
+  border-color: #D9FF00;
+}
