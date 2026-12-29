@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Ernest Boakye — Graphic Designer, Content Creator &amp; Technical IT</title>
   <meta name="description" content="Portfolio of Ernest Boakye: Graphic Design, Content Creation, Technical IT &amp; Cisco Networking, and Virtual Assistance based in Accra, Ghana.">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233D520B'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23B4D944' font-family='sans-serif' font-weight='800' font-size='28'%3EEB%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111214'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23D9FF00' font-family='sans-serif' font-weight='800' font-size='28'%3EEB%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script>
     (function () {
@@ -21,21 +21,20 @@
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <!-- Top Forest Green Navigation -->
-  <header class="navbar" id="navbar">
+  <!-- Editorial Top Navigation -->
+  <header class="navbar proto-nav" id="navbar">
     <div class="container nav-inner">
       <a href="#home" class="brand" aria-label="Ernest Boakye Home">
         <span class="brand-mark"><img id="brandLogoImg" src="assets/ernest-portrait.jpg" alt="Ernest Boakye Logo"></span>
-        <span>Ernest Boakye</span>
+        <span>Ernest Boakye<span class="proto-brand-dot" aria-hidden="true">.</span></span>
       </a>
 
       <nav aria-label="Primary Navigation">
         <ul class="nav-links">
           <li><a href="#home" class="nav-link active">Home</a></li>
-          <li><a href="#designs" class="nav-link">Portfolio</a></li>
-          <li><a href="#services" class="nav-link">Services</a></li>
           <li><a href="#about" class="nav-link">About</a></li>
-          <li><a href="#testimonials" class="nav-link">Testimonials</a></li>
+          <li><a href="#services" class="nav-link">Services</a></li>
+          <li><a href="#designs" class="nav-link">Work</a></li>
           <li><a href="#contact" class="nav-link">Contact</a></li>
         </ul>
       </nav>
@@ -45,7 +44,8 @@
           <svg id="iconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
           <svg id="iconMoon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
         </button>
-        <a href="#contact" class="nav-cta">Get Started</a>
+        <a href="#contact" class="nav-cta">Let's Talk &rarr;</a>
+        <span class="proto-avail-pill"><span class="proto-avail-dot"></span>Available Remotely</span>
         <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Open menu">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
@@ -59,104 +59,147 @@
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
     </button>
     <a href="#home">Home</a>
-    <a href="#designs">Portfolio</a>
-    <a href="#services">Services</a>
     <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#designs">Work</a>
     <a href="#testimonials">Testimonials</a>
     <a href="#contact">Contact</a>
   </div>
 
   <main>
-    <!-- Hero Section (SalesSync Deep Forest Green + Lime Halo) -->
-    <section id="home" class="hero sales-hero">
-      <div class="container sales-hero-grid">
-        <div class="sales-hero-left reveal" style="--delay: 40ms;">
-          <div class="eyebrow sales-eyebrow">
-            <span class="status-dot"></span>
+    <!-- Prototype Hero Section -->
+    <section id="home" class="hero proto-hero">
+      <div class="container proto-hero-grid">
+        <div class="proto-hero-left reveal" style="--delay: 40ms;">
+          <div class="proto-role-pill">
+            <span class="proto-bolt" aria-hidden="true">&#9889;</span>
+            <span id="roleDynamic" class="role-dynamic">Graphic Designer</span>
+            <span class="proto-pill-sep">&bull;</span>
             <span id="heroLocation">Accra, Ghana &bull; Available Worldwide</span>
           </div>
-          <h1 class="sales-hero-title" id="heroTitle">
-            Elevate Your Brand,<br>Power Your Tech
+
+          <h1 class="proto-hero-title" id="heroTitle">
+            Design.<br>
+            Content.<br>
+            Real <span class="proto-lime-mark"><em>Impact.</em></span>
           </h1>
-          <div class="role-rotator sales-rotator">
-            <span id="roleDynamic" class="role-dynamic">Graphic Designer</span>
-            <span>&bull; Content Creator &bull; Technical IT</span>
-          </div>
-          <p class="hero-desc sales-hero-desc" id="heroDesc"></p>
 
-          <div class="sales-cta-pill-bar">
-            <a href="#contact" class="btn-sales-lime">Start a Project</a>
-            <a href="#designs" class="btn-sales-ghost">Explore Designs</a>
-            <a id="heroCvLink" href="https://docs.google.com/document/d/1373iipCDg1QybuY1lAdkcWVq2ZpEyH8f6VcVw_jtUcI/edit?usp=sharing" target="_blank" rel="noopener" class="btn-sales-ghost">View CV</a>
+          <p class="proto-hero-desc" id="heroDesc"></p>
+
+          <div class="proto-cta-row">
+            <a href="#contact" class="btn-proto-black">Let's Grow Together &rarr;</a>
+            <a href="#designs" class="btn-proto-play">
+              <span class="play-circle" aria-hidden="true">&#9654;</span>
+              <span>See<br>My Work</span>
+            </a>
+            <a id="heroCvLink" href="https://docs.google.com/document/d/1373iipCDg1QybuY1lAdkcWVq2ZpEyH8f6VcVw_jtUcI/edit?usp=sharing" target="_blank" rel="noopener" class="btn-proto-cv">View CV</a>
           </div>
         </div>
 
-        <div class="sales-hero-right reveal" style="--delay: 140ms;" id="portraitFrame">
-          <div class="sales-lime-circle" aria-hidden="true"></div>
-          <img class="sales-hero-avatar" id="heroAvatar" src="assets/ernest-portrait.jpg" alt="Ernest Boakye Portrait">
-          <div class="sales-float-badge top">
-            <strong id="heroStatBadge">50+</strong>
-            <span>Projects Done</span>
+        <div class="proto-hero-right reveal" style="--delay: 140ms;" id="portraitFrame">
+          <!-- Handwritten editorial annotations -->
+          <div class="proto-note-left" aria-hidden="true">
+            <span>IDEAS</span>
+            <span>DESIGN</span>
+            <span>TECH IT</span>
+            <span>RESULTS</span>
+            <svg width="46" height="28" viewBox="0 0 46 28" fill="none"><path d="M4 4C16 18 28 22 42 20M42 20L35 14M42 20L36 26" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </div>
-          <div class="sales-float-badge bottom">
-            <strong>96%</strong>
-            <span>Client Satisfaction</span>
-          </div>
-        </div>
-      </div>
 
-      <!-- Trusted / Credentials Forest Strip -->
-      <div class="sales-trusted-bar">
-        <div class="container sales-trusted-inner">
-          <span>CISCO Networking</span>
-          <span>CISCO Hardware</span>
-          <span>ALX Virtual Assistant</span>
-          <span>Content Creation</span>
-          <span>Brand Design</span>
+          <div class="proto-note-right" aria-hidden="true">
+            Same<br>Goals.<br>Bigger<br>Plans.<br><span style="font-size:1.25rem;">:)</span>
+          </div>
+
+          <!-- Animated Electric Lime Scribble Behind Portrait -->
+          <svg class="proto-lime-scribble" viewBox="0 0 320 260" fill="none" aria-hidden="true">
+            <path d="M35 170C85 110 175 65 265 75C195 120 115 165 65 215C145 185 235 150 295 145C225 185 155 215 120 245" stroke="#D9FF00" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+
+          <img class="proto-hero-avatar" id="heroAvatar" src="assets/ernest-portrait.jpg" alt="Ernest Boakye Portrait">
+
+          <!-- Sticky Note Card -->
+          <div class="proto-sticky-note">
+            <p>Design today.<br>Opportunities<br>tomorrow. <span aria-hidden="true">&#8599;</span></p>
+            <small id="heroStatBadge" class="proto-sticky-stat">50+ Projects</small>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Selected Designs Section (Clean White Editorial Bento) -->
-    <section id="designs" class="section sales-light-section">
+    <!-- Floating 4-Card Services Strip (Auto-Flipping + Clickable Modal) -->
+    <section id="services" class="section proto-services-section">
+      <div class="container">
+        <div class="proto-services-shell reveal">
+          <div class="proto-services-head">
+            <span class="proto-kicker">What I Do</span>
+            <h2 class="section-title">Services Built to Stand Out</h2>
+            <p class="section-sub">Click any service card to explore its live flipping gallery, deliverables, and request a consultation.</p>
+          </div>
+          <div class="services-grid aurelia-services-grid" id="servicesGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial Showcase + Metrics + "Ideas that perform." Band -->
+    <section class="section proto-showcase-band">
+      <div class="container proto-showcase-grid">
+        <div class="proto-laptop-col reveal">
+          <div class="proto-note-vertical" aria-hidden="true">
+            BRANDS<br>IDEAS<br>PEOPLE<br>IMPACT
+          </div>
+          <div class="proto-laptop-frame">
+            <div class="proto-laptop-screen">
+              <div class="proto-laptop-copy">
+                <span class="proto-laptop-kicker">Featured Studio</span>
+                <h3>GOOD DESIGN<br>BUILDS REAL<br><span class="lime-txt">OPPORTUNITIES.</span></h3>
+                <p id="heroBadgeSub">Design &bull; Networking &bull; VA</p>
+              </div>
+              <div class="proto-laptop-media">
+                <img src="assets/ernest-banner.jpg" alt="Ernest Boakye Showcase">
+              </div>
+            </div>
+            <div class="proto-laptop-base"></div>
+          </div>
+        </div>
+
+        <div class="proto-metrics-col reveal" style="--delay: 120ms;">
+          <div class="sales-metrics-row proto-metrics-row" id="statsPanel"></div>
+
+          <div class="proto-blob-wrap">
+            <div class="proto-lime-blob">
+              <span>Ideas<br>that<br>perform.</span>
+            </div>
+            <div class="proto-note-blob" aria-hidden="true">
+              STRATEGY<br>CREATIVITY<br>CONVERSIONS
+              <svg width="36" height="24" viewBox="0 0 36 24" fill="none"><path d="M32 4C22 14 14 18 4 16M4 16L10 10M4 16L10 22" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Graphic Designs Section -->
+    <section id="designs" class="section proto-light-section">
       <div class="container">
         <div class="section-head reveal" style="justify-content:center; text-align:center; flex-direction:column; align-items:center;">
-          <span class="sales-pill-kicker">Portfolio Showcase</span>
-          <h2 class="section-title">Selected Graphic Designs</h2>
+          <span class="proto-kicker">Selected Work</span>
+          <h2 class="section-title">Graphic Designs &amp; Campaigns</h2>
           <p class="section-sub">
-            Click any design to inspect it in full detail. Filter by industry to explore flyers, product packaging, and brand campaigns.
+            Click any design to inspect it in full detail. Filter by industry to explore flyers, packaging, and brand campaigns.
           </p>
         </div>
 
         <div class="filter-bar reveal" id="filterBar" style="justify-content:center;" role="tablist" aria-label="Filter designs by category"></div>
         <div class="works-grid" id="worksGrid"></div>
-
-        <!-- 3-Column Clean Metrics Row (SalesSync Style) -->
-        <div class="sales-metrics-row reveal" id="statsPanel"></div>
-      </div>
-    </section>
-
-    <!-- Services Section (Deep Forest Green Cards + Auto-Flipping Images) -->
-    <section id="services" class="section sales-services-section">
-      <div class="container">
-        <div class="section-head reveal" style="justify-content:center; text-align:center; flex-direction:column; align-items:center;">
-          <span class="sales-pill-kicker">What I Do</span>
-          <h2 class="section-title">Powerful Services to Drive Growth</h2>
-          <p class="section-sub">
-            Tap any service card to explore its flipping gallery, deliverables, and request a consultation.
-          </p>
-        </div>
-
-        <div class="services-grid aurelia-services-grid" id="servicesGrid"></div>
       </div>
     </section>
 
     <!-- About & Credentials Section -->
-    <section id="about" class="section sales-light-section">
+    <section id="about" class="section proto-light-section">
       <div class="container about-grid">
         <div class="about-copy reveal">
-          <span class="sales-pill-kicker">About Me</span>
-          <h2 class="section-title" style="margin-bottom: 16px;">Make Data-Driven &amp; Creative Decisions</h2>
+          <span class="proto-kicker">About Me</span>
+          <h2 class="section-title" style="margin-bottom: 16px;">Creative Precision Meets Technical Reliability</h2>
           <p id="aboutBio1"></p>
           <p id="aboutBio2"></p>
 
@@ -185,44 +228,42 @@
           </div>
         </div>
 
-        <div class="sales-about-card reveal" style="--delay: 140ms;">
-          <div class="sales-about-head">
-            <img src="assets/ernest-banner.jpg" alt="Ernest Boakye Creative & IT" style="width:100%; border-radius:14px; object-fit:cover;">
-          </div>
-          <div style="padding-top:14px; display:flex; justify-content:space-between; align-items:center; gap:12px;">
+        <div class="proto-about-card reveal" style="--delay: 140ms;">
+          <img src="assets/ernest-portrait.jpg" alt="Ernest Boakye" style="width:100%; height:290px; object-fit:cover; object-position:top center; border-radius:16px;">
+          <div style="padding-top:16px; display:flex; justify-content:space-between; align-items:center; gap:12px;">
             <div>
-              <strong style="display:block;">Ernest Boakye</strong>
-              <span style="font-size:0.82rem; color:var(--ink-muted);">Designer &bull; Content Creator &bull; Technical IT</span>
+              <strong style="display:block; font-size:1.05rem;">Ernest Boakye</strong>
+              <span style="font-size:0.84rem; color:var(--ink-muted);">Designer &bull; Content Creator &bull; Technical IT</span>
             </div>
-            <a href="#contact" class="btn-sales-lime">Hire Me</a>
+            <a href="#contact" class="btn-proto-black" style="padding:10px 18px; font-size:0.84rem;">Hire Me &rarr;</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Testimonials Section (Forest Green Band) -->
-    <section id="testimonials" class="section sales-testimonials-band">
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="section proto-testimonials-section">
       <div class="container">
         <div class="section-head reveal">
           <div>
-            <span class="sales-pill-kicker">Client Reviews</span>
-            <h2 class="section-title" style="color:#FFFFFF;">TESTIMONIALS</h2>
+            <span class="proto-kicker">Client Reviews</span>
+            <h2 class="section-title">What Clients Say</h2>
           </div>
-          <p class="section-sub" style="color:rgba(255,255,255,0.82);">Real feedback from clients across graphic design, content creation, and technical IT support.</p>
+          <p class="section-sub">Real feedback across graphic design, content creation, and technical IT support.</p>
         </div>
         <div class="testimonials-grid" id="testimonialsGrid"></div>
       </div>
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" class="section sales-light-section">
+    <section id="contact" class="section proto-light-section">
       <div class="container">
         <div class="section-head reveal">
           <div>
-            <span class="sales-pill-kicker">Get In Touch</span>
-            <h2 class="section-title">Discover How We Can Work Together</h2>
+            <span class="proto-kicker">Get In Touch</span>
+            <h2 class="section-title">Let's Build Something Memorable</h2>
           </div>
-          <p class="section-sub">Need a graphic design, content creator, technical IT/networking setup, or virtual assistant? Reach out directly.</p>
+          <p class="section-sub">Need graphic design, content creation, technical IT/networking setup, or virtual assistance? Reach out directly.</p>
         </div>
 
         <div class="contact-grid">
@@ -295,17 +336,30 @@
     </section>
   </main>
 
-  <!-- Forest Green Footer -->
-  <footer class="footer sales-footer">
-    <div class="container footer-inner">
-      <div style="display:flex; align-items:center; gap:10px;">
-        <span class="brand-mark"><img id="footerLogoImg" src="assets/ernest-portrait.jpg" alt="Ernest Boakye Logo"></span>
-        <p>&copy; <span id="footerYear">2026</span> Ernest Boakye. Crafted with care in Accra, Ghana.</p>
+  <!-- Editorial Prototype Footer -->
+  <footer class="footer proto-footer">
+    <div class="container proto-footer-grid">
+      <div class="proto-footer-left">
+        <div class="proto-signature-wrap">
+          <span class="brand-mark"><img id="footerLogoImg" src="assets/ernest-portrait.jpg" alt="Ernest Boakye Logo"></span>
+          <span class="proto-signature">Ernest Boakye</span>
+        </div>
+        <span class="proto-connect-label">LET'S CONNECT</span>
+        <div class="social-row">
+          <a href="https://www.behance.net/ernestboakye5" target="_blank" rel="noopener" class="social-pill">Behance</a>
+          <a href="https://www.instagram.com/ernestotrends?igsh=MXFvYzUyYWF0eGJ2" target="_blank" rel="noopener" class="social-pill">Instagram</a>
+          <a href="https://www.tiktok.com/@ernestomyguy?_r=1&_t=ZS-9CTMWc68ziA" target="_blank" rel="noopener" class="social-pill">TikTok</a>
+        </div>
       </div>
-      <div class="social-row">
-        <a href="https://www.behance.net/ernestboakye5" target="_blank" rel="noopener" class="social-pill">Behance</a>
-        <a href="https://www.instagram.com/ernestotrends?igsh=MXFvYzUyYWF0eGJ2" target="_blank" rel="noopener" class="social-pill">Instagram</a>
-        <a href="https://www.tiktok.com/@ernestomyguy?_r=1&_t=ZS-9CTMWc68ziA" target="_blank" rel="noopener" class="social-pill">TikTok</a>
+
+      <div class="proto-footer-center">
+        <p class="proto-hand-quote">Turn your goals into <span>growth.</span></p>
+        <p class="proto-copy">&copy; <span id="footerYear">2026</span> Ernest Boakye &bull; Accra, Ghana</p>
+      </div>
+
+      <div class="proto-footer-right">
+        <a href="#contact" class="proto-brush-cta">LET'S CREATE SOMETHING GREAT. &rarr;</a>
+        <span class="proto-remote-tag">&#127760; 100% Remote | Worldwide</span>
       </div>
     </div>
   </footer>
