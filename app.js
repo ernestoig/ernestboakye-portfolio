@@ -232,7 +232,7 @@
     const p = data.profile;
     const companyName = (p.companyName && p.companyName.trim()) ? p.companyName.trim() : 'Nesto Connect';
     const ownerName = (p.name && p.name.trim()) ? p.name.trim() : 'Ernest Boakye';
-    const footerName = (p.footerName && p.footerName.trim()) ? p.footerName.trim() : companyName;
+    const footerName = (p.footerName && p.footerName.trim()) ? p.footerName.trim() : ownerName;
     document.title = `${companyName} — ${ownerName}`;
     const navBrandEl = document.getElementById('navBrandNameText');
     if (navBrandEl) navBrandEl.textContent = companyName;
