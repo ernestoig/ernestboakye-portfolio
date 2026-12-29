@@ -779,10 +779,11 @@
         </div>
 
         <div class="panel-card">
-          <h3>Brand Name, Bio &amp; Stats</h3>
+          <h3>Brand Name, Animated Skills, Bio &amp; Stats</h3>
           <form id="portProfileForm" class="form-grid">
             <div class="field"><label>Brand / Display Name</label><input id="ppName" value="${esc(pr.name || 'Ernest Boakye')}"></div>
             <div class="field"><label>Availability Badge</label><input id="ppAvail" value="${esc(pr.availText || 'Available Remotely')}"></div>
+            <div class="field full-col"><label>Animated Hero Skills (comma-separated, shown above your portrait)</label><input id="ppSkills" value="${esc(Array.isArray(pr.skills) ? pr.skills.join(', ') : (pr.skills || 'Graphic Designer, Content Creator, Technical IT Specialist, Virtual Assistant'))}"></div>
             <div class="field"><label>Role Line (About Card)</label><input id="ppRole" value="${esc(pr.roleLine || 'Designer • Content Creator • Technical IT')}"></div>
             <div class="field"><label>Location Line</label><input id="ppLoc" value="${esc(pr.location)}"></div>
             <div class="field"><label>Badge Subtitle</label><input id="ppBadge" value="${esc(pr.badgeSub)}"></div>
@@ -831,8 +832,10 @@
       document.getElementById('portProfileForm').addEventListener('submit', (e) => {
         e.preventDefault();
         const cur = loadPortfolioData();
-        cur.profile.name = document.getElementById('ppName').value.trim() || 'Ernest Boakye';
+        const newName = document.getElementById('ppName').value.trim() || 'Ernest Boakye';
+        cur.profile.name = newName;
         cur.profile.availText = document.getElementById('ppAvail').value.trim();
+        cur.profile.skills = document.getElementById('ppSkills').value.split(',').map((x) => x.trim()).filter(Boolean);
         cur.profile.roleLine = document.getElementById('ppRole').value.trim();
         cur.profile.location = document.getElementById('ppLoc').value.trim();
         cur.profile.badgeSub = document.getElementById('ppBadge').value.trim();
@@ -849,6 +852,8 @@
           cur.profile.stats[2].value = Number(document.getElementById('ppStat2').value) || 0;
         }
         savePortfolioData(cur, 'Main Portfolio changes published live!');
+        cmsData.settings.storeName = newName;
+        CMS.saveStoreCMS(cmsData);
       });
 
       document.getElementById('addTestForm').addEventListener('submit', (e) => {

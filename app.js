@@ -231,8 +231,11 @@
   function renderPublicSite(data) {
     const p = data.profile;
     const brandName = p.name || 'Ernest Boakye';
+    document.title = `${brandName} — Graphic Designer, Content Creator & Technical IT`;
     const navBrandEl = document.getElementById('navBrandNameText');
     if (navBrandEl) navBrandEl.textContent = brandName;
+    const heroProfileNameEl = document.getElementById('heroProfileName');
+    if (heroProfileNameEl) heroProfileNameEl.textContent = brandName;
     const aboutNameEl = document.getElementById('aboutCardName');
     if (aboutNameEl) aboutNameEl.textContent = brandName;
     const footSigEl = document.getElementById('footerSignatureName');
@@ -241,6 +244,11 @@
     if (availEl && p.availText) availEl.textContent = p.availText;
     const aboutRoleEl = document.getElementById('aboutCardRole');
     if (aboutRoleEl && p.roleLine) aboutRoleEl.textContent = p.roleLine;
+    if (Array.isArray(p.skills) && p.skills.length) {
+      window.__ebHeroSkills = p.skills;
+    } else if (typeof p.skills === 'string' && p.skills.trim()) {
+      window.__ebHeroSkills = p.skills.split(',').map((s) => s.trim()).filter(Boolean);
+    }
 
     document.getElementById('heroLocation').textContent = p.location;
     document.getElementById('heroDesc').textContent = p.heroDesc;
@@ -1207,16 +1215,25 @@
   drawer.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setDrawer(false)));
 
   const roleEl = document.getElementById('roleDynamic');
-  const roles = ['Graphic Designer', 'Content Creator', 'Technical IT Specialist', 'Virtual Assistant'];
+  const heroSkillEl = document.getElementById('heroSkillDynamic');
+  const defaultRoles = ['Graphic Designer', 'Content Creator', 'Technical IT Specialist', 'Virtual Assistant'];
   let rIdx = 0;
   setInterval(() => {
-    roleEl.classList.add('switching');
+    const activeRoles = Array.isArray(window.__ebHeroSkills) && window.__ebHeroSkills.length ? window.__ebHeroSkills : defaultRoles;
+    if (roleEl) roleEl.classList.add('switching');
+    if (heroSkillEl) heroSkillEl.classList.add('switching');
     setTimeout(() => {
-      rIdx = (rIdx + 1) % roles.length;
-      roleEl.textContent = roles[rIdx];
-      roleEl.classList.remove('switching');
+      rIdx = (rIdx + 1) % activeRoles.length;
+      if (roleEl) {
+        roleEl.textContent = activeRoles[rIdx];
+        roleEl.classList.remove('switching');
+      }
+      if (heroSkillEl) {
+        heroSkillEl.textContent = activeRoles[rIdx];
+        heroSkillEl.classList.remove('switching');
+      }
     }, 240);
-  }, 2800);
+  }, 2600);
 
   const portraitFrame = document.getElementById('portraitFrame');
   if (portraitFrame && window.matchMedia('(pointer: fine)').matches) {
